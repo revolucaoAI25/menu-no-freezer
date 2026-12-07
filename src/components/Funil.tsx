@@ -5,7 +5,7 @@ import { ArrowLeft, ArrowRight, Check, ChefHat, ClipboardList, Lock, ShoppingCar
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { ICONES, Logo, Pote } from './Marca';
-import { AvatarChef, Oferta } from './Oferta';
+import { AvatarChef, Depoimentos, Oferta } from './Oferta';
 import { capas, chef } from '@/config/oferta';
 import { PERGUNTAS, economiaMes, numPessoas, perfilDe, um, varios, type Pergunta, type Respostas } from '@/lib/quiz';
 import { track, trackCustom } from '@/lib/tracking';
@@ -238,13 +238,24 @@ function Inicio({ onComecar }: { onComecar: () => void }) {
           <Timer size={14} /> Responda 10 perguntas rápidas · 1 minuto
         </p>
 
-        <div className="mt-6 flex items-center gap-3 rounded-[20px] bg-white p-3.5 shadow-cartao">
-          <AvatarChef tamanho={52} />
-          <div className="min-w-0">
-            <p className="text-[14.5px] font-bold leading-snug text-petroleo/80">“{chef.citacao}”</p>
-            <p className="mt-1 text-[12.5px] font-extrabold text-teal-escuro">
-              {chef.nome} · {chef.papel}
-            </p>
+        <div className="mt-6 overflow-hidden rounded-[20px] bg-white shadow-cartao">
+          {chef.capa && (
+            <div className="relative">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={chef.capa} alt={`${chef.nome} com o caderno de receitas`} width={720} height={900} className="aspect-[5/4] w-full object-cover object-[center_30%]" loading="lazy" />
+              <span className="absolute bottom-3 left-3 rounded-full bg-white/95 px-3 py-1 text-[12.5px] font-extrabold text-teal-escuro shadow">
+                {chef.nome} · {chef.curto.split(' · ')[1] ?? chef.curto}
+              </span>
+            </div>
+          )}
+          <div className="flex items-center gap-3 p-3.5">
+            {!chef.capa && <AvatarChef tamanho={52} />}
+            <div className="min-w-0">
+              <p className="text-[14.5px] font-bold leading-snug text-petroleo/80">“{chef.citacao}”</p>
+              <p className="mt-1 text-[12.5px] font-extrabold text-teal-escuro">
+                {chef.nome} · {chef.papel}
+              </p>
+            </div>
           </div>
         </div>
 
@@ -271,7 +282,7 @@ function Inicio({ onComecar }: { onComecar: () => void }) {
             {[
               [ChefHat, '150 receitas para congelar', 'caseiras, saudáveis e testadas para continuar gostosas'],
               [ClipboardList, 'Cardápio personalizado', 'almoço e jantar do mês, montado para a sua casa'],
-              [ShoppingCart, 'Lista de compras inteligente', 'só o que vai usar, com custo estimado'],
+              [ShoppingCart, 'Lista de compras inteligente', 'só o que vai usar, sem desperdício'],
               [Snowflake, 'Guia de preparo e congelamento', 'cozinhe poucos dias, coma bem o mês todo'],
               [Boxes, 'Freezer organizado', 'cabe até em congelador pequeno'],
             ].map(([I, t, d]) => {
@@ -311,7 +322,12 @@ function Inicio({ onComecar }: { onComecar: () => void }) {
           </ol>
         </section>
 
-        <Botao onClick={comecar} className="mt-7">
+        <section className="mt-9 -mx-4">
+          <h2 className="px-4 text-center font-display text-[22px] font-black leading-tight">Quem já tem o freezer cheio</h2>
+          <Depoimentos />
+        </section>
+
+        <Botao onClick={comecar} className="mt-5">
           Quero minhas receitas
         </Botao>
         <p className="mt-6 text-center text-[12px] leading-relaxed text-petroleo/45">

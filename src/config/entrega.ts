@@ -31,7 +31,7 @@ const semAcento = (t: string) => t.normalize('NFD').replace(/[̀-ͯ]/g, '');
 
 export const ARQUIVOS: Arquivo[] = [
   ...porPerfil('cardapio', 'Meu Cardápio Personalizado de 30 Dias', 'Almoço e jantar do mês, com os dias de preparo.', (n) => `Cardapio 30 Dias - ${semAcento(n)}.pdf`),
-  ...porPerfil('lista', 'Lista de Compras Inteligente', '4 listas semanais + lista do mês, com estimativa de custo.', (n) => `Lista de Compras - ${semAcento(n)}.pdf`),
+  ...porPerfil('lista', 'Lista de Compras Inteligente', '4 listas semanais + lista do mês, por seção do mercado.', (n) => `Lista de Compras - ${semAcento(n)}.pdf`),
   { id: 'receitas', grupo: 'material', titulo: '150 Receitas para Congelar', desc: 'Frango, carne, massas, marmitas, sopas, acompanhamentos, vegetarianas e tradicionais.', arquivo: '150 Receitas para Congelar.pdf' },
   { id: 'preparo', grupo: 'material', titulo: 'Guia de Preparo Otimizado', desc: 'A ordem certa para cozinhar várias receitas no mesmo dia.', arquivo: 'Guia de Preparo Otimizado.pdf' },
   { id: 'congelamento', grupo: 'material', titulo: 'Manual do Congelamento Perfeito', desc: 'Congelar, descongelar e reaquecer do jeito certo.', arquivo: 'Manual do Congelamento Perfeito.pdf' },

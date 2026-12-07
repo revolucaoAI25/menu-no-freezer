@@ -52,7 +52,7 @@ export const entregaveis: Item[] = [
   {
     id: 'lista',
     titulo: 'Lista de Compras Inteligente',
-    desc: '4 listas semanais + a lista do mês, por seção do mercado e com estimativa de custo. Você compra só o que vai usar.',
+    desc: '4 listas semanais + a lista do mês, por seção do mercado. Você compra só o que vai usar, sem desperdício.',
     valor: 27,
     img: capas.lista,
   },
@@ -93,7 +93,16 @@ export const depoimentos: { nome: string; info: string; txt: string; foto?: stri
   { nome: 'Aline F.', info: 'home office', txt: 'O que mais me ajudou foi não ter que pensar no que fazer. Abro o cardápio, vejo o dia e pronto. Minha cabeça agradece.' },
 ];
 /** Prints reais de depoimentos (carrossel). Ex.: { img: '/img/depoimentos/1.webp', w: 1080, h: 1600 } */
-export const depoimentosPrints: { img: string; w: number; h: number }[] = [];
+export const depoimentosPrints: { img: string; w: number; h: number }[] = [
+  { img: '/img/depoimentos/2.webp', w: 768, h: 1366 },
+  { img: '/img/depoimentos/9.webp', w: 768, h: 1112 },
+  { img: '/img/depoimentos/3.webp', w: 768, h: 1021 },
+  { img: '/img/depoimentos/7.webp', w: 768, h: 1366 },
+  { img: '/img/depoimentos/5.webp', w: 768, h: 1191 },
+  { img: '/img/depoimentos/4.webp', w: 768, h: 1021 },
+  { img: '/img/depoimentos/8.webp', w: 768, h: 842 },
+  { img: '/img/depoimentos/6.webp', w: 768, h: 636 },
+];
 
 /** Números de prova social. Vazio = não aparece. Coloque só números reais. */
 export const prova = { pessoas: '', nota: '' };
@@ -124,8 +133,9 @@ export const chef = {
   completo: 'Juliana Prado',
   papel: 'Criadora do Método do Cardápio Sob Medida',
   curto: 'Cozinheira e mãe de 2 · 12 anos cozinhando para congelar',
-  foto: '', // retrato 1:1 (avatar)
-  destaque: '', // vertical 4:5, na cozinha com os potes
+  foto: '/img/chef/retrato.webp', // retrato 1:1 (avatar)
+  destaque: '/img/chef/destaque.webp', // vertical 4:5, na cozinha com os potes
+  capa: '/img/chef/livro.webp', // vertical 4:5, com o caderno de receitas (início do funil)
   citacao: 'Ninguém precisa cozinhar todo dia. Precisa de um plano que caiba na própria casa.',
   historia: [
     'Durante anos eu fui aquela mãe que chegava em casa às 19h, cansada, abria a geladeira e não tinha nada pronto. **O delivery virava rotina** e o dinheiro ia embora sem eu perceber.',
@@ -137,6 +147,6 @@ export const chef = {
 
 /** Fotos de comida (prompts em docs/PROMPTS-IMAGENS.md). Vazio = a seção aparece sem foto. */
 export const fotos = {
-  freezer: '', // freezer organizado com potes etiquetados (16:10)
-  marmitas: '', // marmitas montadas na bancada (16:10)
+  freezer: '/img/fotos/freezer.webp', // freezer organizado com potes etiquetados (16:10)
+  marmitas: '/img/fotos/marmitas.webp', // marmitas montadas na bancada (16:10)
 };
