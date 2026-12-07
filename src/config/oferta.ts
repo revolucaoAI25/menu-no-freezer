@@ -24,19 +24,19 @@ export type Item = { id: string; titulo: string; desc: string; valor: number; im
 
 export const entregaveis: Item[] = [
   {
-    id: 'cardapio',
-    titulo: 'Meu Cardápio Personalizado de 30 Dias',
-    desc: 'Almoço e jantar para o mês inteiro, montados para o seu perfil, com o dia de preparo e o dia de comer cada prato.',
-    valor: 47,
-    img: '/img/marca/cardapio.webp',
-  },
-  {
     id: 'receitas',
     titulo: '150 Receitas Práticas, Saudáveis e Econômicas para Congelar',
     desc: 'Todas testadas para congelar e continuar gostosas, com rendimento, tempo de freezer e como reaquecer.',
     valor: 37,
     img: '/img/marca/livro.webp',
     itens: ['30 de frango', '25 de carne', '20 massas', '25 marmitas', '15 sopas e caldos', '15 acompanhamentos', '10 vegetarianas', '10 tradicionais'],
+  },
+  {
+    id: 'cardapio',
+    titulo: 'Meu Cardápio Personalizado de 30 Dias',
+    desc: 'Almoço e jantar para o mês inteiro, montados para o seu perfil, com o dia de preparo e o dia de comer cada prato.',
+    valor: 47,
+    img: '/img/marca/cardapio.webp',
   },
   {
     id: 'lista',

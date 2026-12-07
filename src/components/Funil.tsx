@@ -3,6 +3,7 @@
 import Image from 'next/image';
 import { ArrowLeft, ArrowRight, Check, ChefHat, ClipboardList, Lock, ShoppingCart, Snowflake, Sparkles, Timer, Wallet, Boxes } from 'lucide-react';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { ICONES, Logo, Pote } from './Marca';
 import { Oferta } from './Oferta';
 import { PERGUNTAS, economiaMes, numPessoas, perfilDe, um, varios, type Pergunta, type Respostas } from '@/lib/quiz';
@@ -67,7 +68,7 @@ export function Funil() {
     if (substituir) history.replaceState(null, '', url);
     else history.pushState(null, '', url);
     setTela(t);
-    window.scrollTo({ top: 0 });
+    window.scrollTo({ top: 0, behavior: 'instant' });
     const i = SEQ.indexOf(t);
     if (t !== 'inicio') trackCustom('QuizEtapa', { etapa: i });
     if (t === 'plano') trackCustom('QuizConcluido');
@@ -149,11 +150,16 @@ function Botao({ children, onClick, className = '' }: { children: React.ReactNod
   );
 }
 
+/** Barra presa no rodapé. Vai direto para o <body> (portal): dentro da tela animada, o "fixed" ficaria preso à animação. */
 function BarraFixa({ children }: { children: React.ReactNode }) {
-  return (
+  const [el, setEl] = useState<HTMLElement | null>(null);
+  useEffect(() => setEl(document.body), []);
+  if (!el) return null;
+  return createPortal(
     <div className="fixed inset-x-0 bottom-0 z-30 border-t border-petroleo/[.06] bg-creme-claro/95 pb-[max(14px,env(safe-area-inset-bottom))] pt-3 backdrop-blur">
       <div className="wrap">{children}</div>
-    </div>
+    </div>,
+    el,
   );
 }
 
@@ -167,7 +173,7 @@ function Inicio({ onComecar }: { onComecar: () => void }) {
   return (
     <div className="min-h-dvh overflow-x-hidden">
       <div className="bg-petroleo py-2 text-center text-[13px] font-bold text-white">
-        <Sparkles size={14} className="mr-1 inline -translate-y-px text-laranja" /> Monte seu cardápio grátis em 1 minuto
+        <Sparkles size={14} className="mr-1 inline -translate-y-px text-laranja" /> 150 receitas para congelar + cardápio sob medida
       </div>
 
       <main className="wrap pb-14 pt-5">
@@ -180,10 +186,10 @@ function Inicio({ onComecar }: { onComecar: () => void }) {
             <ClipboardList size={14} /> Método do Cardápio Sob Medida
           </span>
           <h1 className="mt-3 font-display text-[29px] font-black leading-[1.1] tracking-[-.02em] text-petroleo">
-            Pare de cozinhar todo dia: monte seu <span className="text-teal">cardápio de congelados sob medida</span>
+            Pare de cozinhar todo dia: receba seu <span className="text-teal">cardápio de congelados sob medida</span>
           </h1>
           <p className="mt-3 text-[16.5px] leading-relaxed text-petroleo/75">
-            <b className="text-petroleo">Receitas caseiras e saudáveis</b> para congelar, escolhidas para a sua rotina e o seu bolso. Comida pronta sempre à mão, com mais tempo livre e até{' '}
+            <b className="text-petroleo">150 receitas caseiras e saudáveis</b> para congelar, organizadas num cardápio para a sua rotina e o seu bolso. Comida pronta sempre à mão, com mais tempo livre e até{' '}
             <span className="grifo font-extrabold text-petroleo">R$ 500 a menos</span> de gasto por mês.
           </p>
         </div>
@@ -191,10 +197,10 @@ function Inicio({ onComecar }: { onComecar: () => void }) {
         <Vitrine />
 
         <Botao onClick={comecar} className="mt-6 animate-pulso">
-          Montar meu cardápio
+          Quero meu cardápio
         </Botao>
         <p className="mt-2.5 flex items-center justify-center gap-1.5 text-[13.5px] font-bold text-petroleo/55">
-          <Timer size={14} /> 10 perguntas rápidas · Leva 1 minuto
+          <Timer size={14} /> Responda 10 perguntas rápidas · 1 minuto
         </p>
 
         <ul className="mt-7 grid grid-cols-3 gap-2 text-center">
@@ -214,7 +220,7 @@ function Inicio({ onComecar }: { onComecar: () => void }) {
         </ul>
 
         <section className="mt-9">
-          <p className="rotulo text-center text-laranja">O que você monta agora</p>
+          <p className="rotulo text-center text-laranja">O que você recebe</p>
           <h2 className="mt-1.5 text-center font-display text-[22px] font-black leading-tight">Tudo para ter comida pronta no freezer</h2>
           <div className="mt-4 space-y-2.5">
             {[
@@ -261,7 +267,7 @@ function Inicio({ onComecar }: { onComecar: () => void }) {
         </section>
 
         <Botao onClick={comecar} className="mt-7">
-          Começar agora
+          Quero meu cardápio
         </Botao>
         <p className="mt-6 text-center text-[12px] leading-relaxed text-petroleo/45">
           Não é dieta e não substitui orientação de nutricionista. Valores de economia são estimativas ilustrativas.
@@ -275,16 +281,16 @@ function Vitrine() {
   return (
     <div className="relative mx-auto mt-6 h-[292px] max-w-[360px]">
       <div className="absolute left-0 top-6 w-[42%] -rotate-6 overflow-hidden rounded-2xl shadow-livro ring-4 ring-white">
-        <Image src="/img/marca/livro.webp" alt="Livro de receitas para o freezer" width={306} height={443} className="h-auto w-full" priority />
+        <Image src="/img/marca/cardapio.webp" alt="Cardápio da semana no freezer" width={254} height={443} className="h-auto w-full" priority />
       </div>
       <div className="absolute right-0 top-6 w-[42%] rotate-6 overflow-hidden rounded-2xl shadow-livro ring-4 ring-white">
         <Image src="/img/marca/potes.webp" alt="Potes etiquetados no freezer" width={285} height={443} className="h-auto w-full" priority />
       </div>
       <div className="absolute left-1/2 top-0 z-10 w-[44%] -translate-x-1/2 overflow-hidden rounded-2xl shadow-livro ring-4 ring-white">
-        <Image src="/img/marca/cardapio.webp" alt="Cardápio da semana no freezer" width={254} height={443} className="h-auto w-full" priority />
+        <Image src="/img/marca/livro.webp" alt="Livro com 150 receitas para o freezer" width={306} height={443} className="h-auto w-full" priority />
       </div>
       <span className="absolute -bottom-1 left-1/2 z-20 flex -translate-x-1/2 items-center gap-1.5 whitespace-nowrap rounded-full bg-laranja px-3.5 py-1.5 text-[13px] font-black text-white shadow-laranja">
-        <Check size={15} strokeWidth={3} /> Planeje · Prepare · Congele · Aproveite
+        <ChefHat size={15} strokeWidth={2.6} /> 150 receitas para congelar
       </span>
     </div>
   );

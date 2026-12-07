@@ -99,7 +99,7 @@ export function Oferta({ r, perfil }: { r: Respostas; perfil: PerfilId }) {
       {/* 2. Números do plano */}
       <section className="wrap pt-5">
         <div className="grid grid-cols-2 gap-2.5">
-          <Numero icone={CalendarDays} n="30 dias" t="de almoço e jantar" />
+          <Numero icone={ChefHat} n="150 receitas" t="caseiras, para congelar" />
           <Numero icone={Users} n={`${fmt(porcoesMes(r))} porções`} t={`para ${numPessoas(r) === 1 ? 'você' : `${numPessoas(r) >= 5 ? '5+' : numPessoas(r)} pessoas`}`} />
           <Numero icone={Wallet} n={`até R$ ${fmt(eco)}`} t="de economia por mês*" destaque />
           <Numero icone={ShoppingCart} n={`R$ ${l1}–${l2}`} t="lista da Semana 1*" />
@@ -211,10 +211,10 @@ export function Oferta({ r, perfil }: { r: Respostas; perfil: PerfilId }) {
       <section className="mt-12 bg-white py-10">
         <div className="wrap">
           <p className="rotulo text-center text-laranja">O que você recebe</p>
-          <h2 className="mt-1.5 text-center titulo">Tudo para ter o mês inteiro resolvido</h2>
+          <h2 className="mt-1.5 text-center titulo">150 receitas e um plano para o mês inteiro</h2>
           <div className="mt-6 space-y-4">
             {entregaveis.map((it, i) => (
-              <Entregavel key={it.id} it={it} n={i + 1} perfil={i === 0 ? P.nome : undefined} />
+              <Entregavel key={it.id} it={it} n={i + 1} perfil={it.id === 'cardapio' ? P.nome : undefined} />
             ))}
           </div>
         </div>
@@ -362,7 +362,7 @@ export function Oferta({ r, perfil }: { r: Respostas; perfil: PerfilId }) {
                 <Check size={17} strokeWidth={3} className="mt-px shrink-0 text-teal" />
                 <span className="flex-1 font-bold">
                   {i >= entregaveis.length && <span className="text-laranja">Bônus: </span>}
-                  {i === 0 ? `${it.titulo} (${P.nome})` : it.titulo}
+                  {it.id === 'cardapio' ? `${it.titulo} (${P.nome})` : it.titulo}
                 </span>
                 <span className="shrink-0 text-[13px] font-bold text-petroleo/40 line-through">{brl(it.valor)}</span>
               </li>
@@ -476,7 +476,7 @@ function CaixaPreco({ refEl, comprar }: { refEl?: React.RefObject<HTMLDivElement
   return (
     <div ref={refEl} className="relative overflow-hidden rounded-[24px] bg-white p-5 text-center shadow-suave ring-2 ring-teal">
       <span className="absolute right-0 top-0 rounded-bl-2xl bg-laranja px-3 py-1 text-[12px] font-black text-white">-{desconto}%</span>
-      <p className="text-[13px] font-extrabold uppercase tracking-[.12em] text-petroleo/50">Cardápio + receitas + guias + 4 bônus</p>
+      <p className="text-[13px] font-extrabold uppercase tracking-[.12em] text-petroleo/50">150 receitas + cardápio + guias + 4 bônus</p>
       <p className="mt-2 text-[15px] font-bold text-petroleo/50">
         de <span className="line-through">{brl(valorTotal)}</span> por apenas
       </p>
