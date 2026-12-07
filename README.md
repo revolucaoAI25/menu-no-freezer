@@ -67,7 +67,7 @@ See `.env.example`.
 
 **Testimonials:**
 - The current ones are examples, with the "Depoimentos ilustrativos" notice switched on.
-- Put real prints in `depoimentosPrints`, then set `NEXT_PUBLIC_DEPOIMENTOS_AVISO=0`.
+- Prints go in `depoimentosPrints`. The "Depoimentos ilustrativos" note is off by default (`NEXT_PUBLIC_DEPOIMENTOS_AVISO=1` turns it on).
 - `prova` (rating and number of customers) only shows when filled in with real numbers.
 
 ## Development

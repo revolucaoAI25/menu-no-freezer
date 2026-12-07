@@ -82,9 +82,9 @@ export const valorTotal = [...entregaveis, ...bonus].reduce((s, i) => s + i.valo
 
 /**
  * Depoimentos. Use prints reais (depoimentosPrints) assim que existirem.
- * Enquanto forem exemplos, deixe o aviso ligado (NEXT_PUBLIC_DEPOIMENTOS_AVISO, ligado por padrão; "0" esconde).
+ * Aviso "Depoimentos ilustrativos": desligado por padrão (NEXT_PUBLIC_DEPOIMENTOS_AVISO=1 liga).
  */
-export const depoimentosAviso = (process.env.NEXT_PUBLIC_DEPOIMENTOS_AVISO ?? '1') !== '0';
+export const depoimentosAviso = process.env.NEXT_PUBLIC_DEPOIMENTOS_AVISO === '1';
 export const depoimentos: { nome: string; info: string; txt: string; foto?: string }[] = [
   { nome: 'Camila R.', info: 'mãe de 2, trabalha fora', txt: 'Domingo eu cozinho, segunda a sexta eu só esquento. Parei de chegar em casa e pedir lanche porque não tinha nada pronto. Só no delivery já sobrou dinheiro.' },
   { nome: 'Juliana M.', info: 'mora sozinha', txt: 'Eu jogava muita comida fora porque fazia pra 4 e comia sozinha. Agora congelo em porção individual e tenho comida de verdade todo dia.' },
@@ -101,7 +101,6 @@ export const depoimentosPrints: { img: string; w: number; h: number }[] = [
   { img: '/img/depoimentos/5.webp', w: 768, h: 1191 },
   { img: '/img/depoimentos/4.webp', w: 768, h: 1021 },
   { img: '/img/depoimentos/8.webp', w: 768, h: 842 },
-  { img: '/img/depoimentos/6.webp', w: 768, h: 636 },
 ];
 
 /** Números de prova social. Vazio = não aparece. Coloque só números reais. */

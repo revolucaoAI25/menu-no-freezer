@@ -90,7 +90,7 @@ export function Oferta({ r, perfil }: { r: Respostas; perfil: PerfilId }) {
           <BadgeCheck size={15} /> Seu kit personalizado está pronto
         </span>
         <h1 className="mt-3 font-display text-[28px] font-black leading-[1.12] tracking-[-.02em]">
-          Suas <span className="text-teal">150 receitas para congelar</span> estão prontas e organizadas para a sua casa
+          Seu <span className="text-teal">cardápio personalizado</span> e suas <span className="text-teal">150 receitas para congelar</span> estão prontos
         </h1>
         <p className="mt-2.5 text-[15.5px] leading-relaxed text-petroleo/70">
           Escolhidas e organizadas com as suas {PERGUNTAS.length} respostas, no Cardápio Sob Medida <b className="text-teal-escuro">{P.nome}</b>. {P.resumo}
