@@ -534,33 +534,18 @@ function Estrelas({ size = 15 }: { size?: number }) {
 }
 
 export function Depoimentos() {
-  const [aberto, setAberto] = useState<number | null>(null);
   if (depoimentosPrints.length) {
     const lista = [...depoimentosPrints, ...depoimentosPrints];
-    const atual = aberto === null ? null : depoimentosPrints[aberto % depoimentosPrints.length];
     return (
-      <>
-        <div className="carrossel mt-6" style={{ ['--dur' as string]: `${depoimentosPrints.length * 7}s` }}>
-          <div className="carrossel-trilho !items-start">
-            {lista.map((d, i) => (
-              <button key={i} type="button" onClick={() => setAberto(i)} aria-label="Ampliar depoimento" className="w-[262px] shrink-0 overflow-hidden rounded-[22px] bg-white p-1.5 shadow-cartao ring-1 ring-petroleo/[.06]">
-                <Image src={d.img} alt="Print de depoimento no WhatsApp" width={d.w} height={d.h} sizes="262px" className="h-auto w-full rounded-[17px]" loading="lazy" />
-              </button>
-            ))}
-          </div>
+      <div className="carrossel mt-6" style={{ ['--dur' as string]: `${depoimentosPrints.length * 7}s` }}>
+        <div className="carrossel-trilho !items-start">
+          {lista.map((d, i) => (
+            <div key={i} className="pointer-events-none w-[262px] shrink-0 select-none overflow-hidden rounded-[22px] bg-white p-1.5 shadow-cartao ring-1 ring-petroleo/[.06]">
+              <Image src={d.img} alt="Print de depoimento no WhatsApp" width={d.w} height={d.h} sizes="262px" draggable={false} className="h-auto w-full rounded-[17px]" loading="lazy" />
+            </div>
+          ))}
         </div>
-        <p className="wrap -mt-1 text-center text-[12.5px] font-bold text-petroleo/50">
-          Toque em um print para ampliar{depoimentosAviso ? ' · Depoimentos ilustrativos' : ''}
-        </p>
-        {atual && (
-          <div className="fixed inset-0 z-[60] grid place-items-center bg-petroleo/80 p-4 backdrop-blur-sm" onClick={() => setAberto(null)}>
-            <button aria-label="Fechar" className="absolute right-3 top-3 grid h-10 w-10 place-items-center rounded-full bg-white/90 text-petroleo">
-              <X size={22} />
-            </button>
-            <Image src={atual.img} alt="Print de depoimento no WhatsApp" width={atual.w} height={atual.h} loading="eager" sizes="(max-width: 768px) 100vw, 768px" className="max-h-[88vh] w-auto max-w-full rounded-2xl shadow-suave" />
-          </div>
-        )}
-      </>
+      </div>
     );
   }
   return (
