@@ -180,11 +180,11 @@ function Inicio({ onComecar }: { onComecar: () => void }) {
             <ClipboardList size={14} /> Método do Cardápio Sob Medida
           </span>
           <h1 className="mt-3 font-display text-[29px] font-black leading-[1.1] tracking-[-.02em] text-petroleo">
-            Tenha <span className="text-teal">30 dias de almoço e jantar</span> prontos no freezer, planejados para a sua casa
+            Pare de cozinhar todo dia: monte seu <span className="text-teal">cardápio de congelados sob medida</span>
           </h1>
           <p className="mt-3 text-[16.5px] leading-relaxed text-petroleo/75">
-            Responda 10 perguntas rápidas e monte um cardápio feito para <b className="text-petroleo">sua rotina, seus gostos e seu bolso</b>. Economize até <span className="grifo font-extrabold text-petroleo">R$ 500 por mês</span>{' '}
-            sem cozinhar todo dia.
+            <b className="text-petroleo">Receitas caseiras e saudáveis</b> para congelar, escolhidas para a sua rotina e o seu bolso. Comida pronta sempre à mão, com mais tempo livre e até{' '}
+            <span className="grifo font-extrabold text-petroleo">R$ 500 a menos</span> de gasto por mês.
           </p>
         </div>
 
@@ -194,7 +194,7 @@ function Inicio({ onComecar }: { onComecar: () => void }) {
           Montar meu cardápio
         </Botao>
         <p className="mt-2.5 flex items-center justify-center gap-1.5 text-[13.5px] font-bold text-petroleo/55">
-          <Timer size={14} /> Leva 1 minuto · Sem cadastro
+          <Timer size={14} /> 10 perguntas rápidas · Leva 1 minuto
         </p>
 
         <ul className="mt-7 grid grid-cols-3 gap-2 text-center">
@@ -215,11 +215,11 @@ function Inicio({ onComecar }: { onComecar: () => void }) {
 
         <section className="mt-9">
           <p className="rotulo text-center text-laranja">O que você monta agora</p>
-          <h2 className="mt-1.5 text-center font-display text-[22px] font-black leading-tight">Seu plano completo de 30 dias</h2>
+          <h2 className="mt-1.5 text-center font-display text-[22px] font-black leading-tight">Tudo para ter comida pronta no freezer</h2>
           <div className="mt-4 space-y-2.5">
             {[
-              [ClipboardList, 'Cardápio de 30 dias', 'almoço e jantar, do seu jeito'],
-              [ChefHat, '150 receitas para congelar', 'testadas para continuar gostosas'],
+              [ChefHat, '150 receitas para congelar', 'caseiras, saudáveis e testadas para continuar gostosas'],
+              [ClipboardList, 'Cardápio personalizado', 'almoço e jantar do mês, montado para a sua casa'],
               [ShoppingCart, 'Lista de compras inteligente', 'só o que vai usar, com custo estimado'],
               [Snowflake, 'Guia de preparo e congelamento', 'cozinhe poucos dias, coma bem o mês todo'],
               [Boxes, 'Freezer organizado', 'cabe até em congelador pequeno'],

@@ -12,11 +12,11 @@ const pixelId = utmifyPixel ? '' : (process.env.NEXT_PUBLIC_META_PIXEL_ID || '')
 
 export const metadata: Metadata = {
   metadataBase: new URL(site),
-  title: 'Menu no Freezer · Monte seu cardápio de 30 dias',
-  description: 'Responda 10 perguntas e monte um cardápio de 30 dias de refeições caseiras para congelar, feito para a sua rotina, seus gostos e seu bolso.',
+  title: 'Menu no Freezer · Monte seu cardápio de congelados sob medida',
+  description: 'Pare de cozinhar todo dia: receitas caseiras e saudáveis para congelar, num cardápio montado para a sua rotina e o seu bolso.',
   openGraph: {
     title: 'Menu no Freezer',
-    description: 'Mais praticidade, mais economia, mais sabor. Monte seu cardápio de 30 dias para congelar.',
+    description: 'Mais praticidade, mais economia, mais sabor. Monte seu cardápio de congelados sob medida.',
     images: ['/img/og.jpg'],
     locale: 'pt_BR',
     type: 'website',
