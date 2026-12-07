@@ -16,7 +16,7 @@ export default async function Acesso({ searchParams }: { searchParams: Promise<{
         <Logo />
         <h1 className="mt-8 font-display text-[26px] font-black">Link de acesso inválido</h1>
         <p className="mt-3 text-[16px] leading-relaxed text-petroleo/75">
-          Use o botão do e-mail que você recebeu depois da compra (assunto “Seu Cardápio de 30 Dias chegou”). Não encontrou? Confira o spam e a aba Promoções, ou fale com a gente: <b>{marca.suporte}</b>.
+          Use o botão do e-mail que você recebeu depois da compra (assunto “Suas 150 receitas + Cardápio… chegaram”). Não encontrou? Confira o spam e a aba Promoções, ou fale com a gente: <b>{marca.suporte}</b>.
         </p>
       </main>
     );

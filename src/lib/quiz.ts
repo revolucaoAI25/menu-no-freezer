@@ -53,7 +53,7 @@ export const PERGUNTAS: Pergunta[] = [
   {
     id: 'orcamento',
     titulo: 'Quanto vocês gastam, mais ou menos, com mercado por mês?',
-    sub: 'Seu cardápio usa ingredientes que cabem nesse valor.',
+    sub: 'Suas receitas usam ingredientes que cabem nesse valor.',
     opcoes: [
       { v: 'ate500', t: 'Até R$ 500' },
       { v: '500-900', t: 'De R$ 500 a R$ 900' },
@@ -73,7 +73,7 @@ export const PERGUNTAS: Pergunta[] = [
   },
   {
     id: 'gosta',
-    titulo: 'O que não pode faltar no seu cardápio?',
+    titulo: 'O que não pode faltar na sua mesa?',
     sub: 'Pode marcar várias.',
     multi: true,
     opcoes: [
@@ -88,7 +88,7 @@ export const PERGUNTAS: Pergunta[] = [
   {
     id: 'evita',
     titulo: 'Tem algo que vocês não comem?',
-    sub: 'Seu cardápio vem com as trocas certas para isso.',
+    sub: 'Suas receitas vêm com as trocas certas para isso.',
     multi: true,
     exclusiva: 'nada',
     opcoes: [
@@ -381,8 +381,6 @@ export function feitoPara(r: Respostas): string[] {
   const out = [p === '1' ? '1 pessoa' : p === '2' ? '2 pessoas' : p === '5+' ? '5 ou mais pessoas' : '3 a 4 pessoas'];
   const est = ({ caseira: 'comida caseira', leve: 'comida leve', fit: 'mais proteína', variado: 'cardápio variado' } as Record<string, string>)[um(r, 'estilo')];
   if (est) out.push(est);
-  const orc = ({ ate500: 'mercado até R$ 500', '500-900': 'mercado de R$ 500 a 900', '900-1400': 'mercado de R$ 900 a 1.400', '1400+': 'mercado acima de R$ 1.400' } as Record<string, string>)[um(r, 'orcamento')];
-  if (orc) out.push(orc);
   const rot = ({ fds: 'cozinha no fim de semana', alguns: 'cozinha em alguns dias', cansada: 'rotina cansativa', zero: 'quase sem tempo' } as Record<string, string>)[um(r, 'rotina')];
   if (rot) out.push(rot);
   const fz = ({ pequeno: 'freezer pequeno', medio: 'freezer médio', grande: 'freezer grande' } as Record<string, string>)[um(r, 'freezer')];

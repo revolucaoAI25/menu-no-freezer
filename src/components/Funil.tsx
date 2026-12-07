@@ -147,10 +147,10 @@ function SaidaQuiz({ pct }: { pct: number }) {
     <div className="fixed inset-0 z-50 grid place-items-center bg-petroleo/60 p-3 backdrop-blur-sm" onClick={() => setAberto(false)}>
       <div className="wrap animate-entra !px-0" onClick={(e) => e.stopPropagation()}>
         <div className="rounded-[24px] bg-white p-5 text-center shadow-suave">
-          <p className="font-display text-[22px] font-black leading-tight">Seu cardápio já está {pct}% pronto!</p>
-          <p className="mt-2 text-[15px] leading-relaxed text-petroleo/70">Faltam só algumas perguntas para a {chef.nome} montar o plano da sua casa. Leva menos de 1 minuto.</p>
+          <p className="font-display text-[22px] font-black leading-tight">Suas receitas já estão {pct}% prontas!</p>
+          <p className="mt-2 text-[15px] leading-relaxed text-petroleo/70">Faltam só algumas perguntas para a {chef.nome} separar as suas 150 receitas e montar o plano da sua casa. Leva menos de 1 minuto.</p>
           <button onClick={() => setAberto(false)} className="btn-cta btn-brilho mt-4">
-            Terminar meu cardápio <ArrowRight size={20} strokeWidth={2.6} />
+            Terminar agora <ArrowRight size={20} strokeWidth={2.6} />
           </button>
         </div>
       </div>
@@ -232,7 +232,7 @@ function Inicio({ onComecar }: { onComecar: () => void }) {
         <Vitrine />
 
         <Botao onClick={comecar} className="mt-6 animate-pulso">
-          Quero meu cardápio
+          Quero minhas receitas
         </Botao>
         <p className="mt-2.5 flex items-center justify-center gap-1.5 text-[13.5px] font-bold text-petroleo/55">
           <Timer size={14} /> Responda 10 perguntas rápidas · 1 minuto
@@ -295,7 +295,7 @@ function Inicio({ onComecar }: { onComecar: () => void }) {
           <p className="rotulo text-suave">Como funciona</p>
           <ol className="mt-3 space-y-3">
             {[
-              ['Planeje', 'Você responde o quiz e recebe o cardápio do mês.'],
+              ['Planeje', 'Você responde o quiz e recebe as 150 receitas com o cardápio do mês.'],
               ['Compre', 'Vai ao mercado com a lista pronta, sem gastar à toa.'],
               ['Prepare', 'Cozinha em poucos dias, várias receitas de uma vez.'],
               ['Congele', 'Porciona, etiqueta e guarda do jeito certo.'],
@@ -312,7 +312,7 @@ function Inicio({ onComecar }: { onComecar: () => void }) {
         </section>
 
         <Botao onClick={comecar} className="mt-7">
-          Quero meu cardápio
+          Quero minhas receitas
         </Botao>
         <p className="mt-6 text-center text-[12px] leading-relaxed text-petroleo/45">
           Não é dieta e não substitui orientação de nutricionista. Valores de economia são estimativas ilustrativas.
@@ -426,12 +426,12 @@ function TelaEconomia({ r, onSeguir }: { r: Respostas; onSeguir: () => void }) {
       </div>
 
       <div className="mt-4 rounded-[22px] bg-petroleo p-5 text-center text-white">
-        <p className="text-[14.5px] text-white/75">Para {numPessoas(r) === 1 ? 'você' : `${numPessoas(r) >= 5 ? '5 ou mais' : numPessoas(r)} pessoas`}, seu cardápio pode economizar</p>
+        <p className="text-[14.5px] text-white/75">Para {numPessoas(r) === 1 ? 'você' : `${numPessoas(r) >= 5 ? '5 ou mais' : numPessoas(r)} pessoas`}, o Menu no Freezer pode economizar</p>
         <p className="mt-1 font-display text-[42px] font-black leading-none text-suave">até R$ {fmt(eco)}</p>
         <p className="mt-1 text-[14.5px] font-bold text-white/80">por mês · cerca de R$ {fmt(eco * 12)} em um ano</p>
       </div>
       <p className="mt-4 text-center text-[15px] leading-snug text-petroleo/70">
-        Uma única refeição que você deixa de pedir <b className="text-petroleo">já paga o seu cardápio</b>.
+        Uma única refeição que você deixa de pedir <b className="text-petroleo">já paga as suas 150 receitas</b>.
       </p>
       <Botao onClick={onSeguir} className="mt-5">
         Continuar montando
@@ -537,7 +537,7 @@ function Analise({ r, onFim }: { r: Respostas; onFim: () => void }) {
           </svg>
           <span className="absolute inset-0 grid place-items-center font-display text-[32px] font-black text-teal">{pct}%</span>
         </div>
-        <h1 className="mt-5 titulo">Montando o seu cardápio sob medida</h1>
+        <h1 className="mt-5 titulo">Separando as suas receitas e montando o seu plano</h1>
         <p className="mt-2 flex items-center justify-center gap-2 text-[14.5px] font-bold text-petroleo/60">
           <AvatarChef tamanho={28} /> Método da {chef.nome}, com as suas {PERGUNTAS.length} respostas
         </p>

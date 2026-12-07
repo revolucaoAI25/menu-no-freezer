@@ -12,17 +12,16 @@ import {
   bonus, brl, checkout, depoimentos, depoimentosAviso, depoimentosPrints, entregaveis, faq, garantiaDias, marca, preco, prova,
   capas, chef, fotos, reservaMinutos, valorTotal, type Item,
 } from '@/config/oferta';
-import { CATS, PERFIS, PERGUNTAS, ajustes, economiaMes, feitoPara, listaSemana1, mapaDoMes, numPessoas, porcoesMes, type Cat, type PerfilId, type Respostas } from '@/lib/quiz';
+import { CATS, PERFIS, PERGUNTAS, ajustes, economiaMes, feitoPara, mapaDoMes, numPessoas, porcoesMes, type Cat, type PerfilId, type Respostas } from '@/lib/quiz';
 import { comPerfil, destinoCheckout, track } from '@/lib/tracking';
 
 const DIAS = ['S', 'T', 'Q', 'Q', 'S', 'S', 'D'];
 const fmt = (n: number) => n.toLocaleString('pt-BR');
-const CTA = 'Quero meu cardápio personalizado';
+const CTA = 'Quero minhas 150 receitas';
 
 export function Oferta({ r, perfil }: { r: Respostas; perfil: PerfilId }) {
   const P = PERFIS[perfil];
   const eco = economiaMes(r);
-  const [l1, l2] = listaSemana1(r);
   const precoRef = useRef<HTMLDivElement>(null);
   const [barra, setBarra] = useState(false);
   const [popup, setPopup] = useState(false);
@@ -88,13 +87,13 @@ export function Oferta({ r, perfil }: { r: Respostas; perfil: PerfilId }) {
       {/* 1. Resultado */}
       <section className="wrap pt-4 text-center">
         <span className="chip animate-pop !bg-suave-bg !text-teal-escuro">
-          <BadgeCheck size={15} /> Seu plano personalizado está pronto
+          <BadgeCheck size={15} /> Seu kit personalizado está pronto
         </span>
         <h1 className="mt-3 font-display text-[28px] font-black leading-[1.12] tracking-[-.02em]">
-          Seu Cardápio Sob Medida: <span className="text-teal">{P.nome}</span>
+          Suas <span className="text-teal">150 receitas para congelar</span> estão prontas e organizadas para a sua casa
         </h1>
         <p className="mt-2.5 text-[15.5px] leading-relaxed text-petroleo/70">
-          Montado com as suas {PERGUNTAS.length} respostas. {P.resumo}
+          Escolhidas e organizadas com as suas {PERGUNTAS.length} respostas, no Cardápio Sob Medida <b className="text-teal-escuro">{P.nome}</b>. {P.resumo}
         </p>
         <div className="mt-3 flex flex-wrap justify-center gap-1.5">
           <span className="text-[12.5px] font-extrabold uppercase tracking-[.08em] text-petroleo/45">Feito para:</span>
@@ -116,11 +115,11 @@ export function Oferta({ r, perfil }: { r: Respostas; perfil: PerfilId }) {
           <Numero icone={ChefHat} n="150 receitas" t="caseiras, para congelar" />
           <Numero icone={Users} n={`${fmt(porcoesMes(r))} porções`} t={`para ${numPessoas(r) === 1 ? 'você' : `${numPessoas(r) >= 5 ? '5+' : numPessoas(r)} pessoas`}`} />
           <Numero icone={Wallet} n={`até R$ ${fmt(eco)}`} t="de economia por mês*" destaque />
-          <Numero icone={ShoppingCart} n={`R$ ${l1}–${l2}`} t="lista da Semana 1*" />
+          <Numero icone={CalendarDays} n={`${mapaDoMes(r, perfil).preparo.length} dias`} t="de preparo no mês inteiro" />
         </div>
         {ajs.length > 0 && (
           <div className="cartao mt-3 p-4">
-            <p className="text-[12.5px] font-extrabold uppercase tracking-[.1em] text-petroleo/50">Ajustes aplicados ao seu cardápio</p>
+            <p className="text-[12.5px] font-extrabold uppercase tracking-[.1em] text-petroleo/50">Ajustes aplicados às suas receitas e ao seu plano</p>
             <ul className="mt-2.5 space-y-1.5">
               {ajs.map((a) => (
                 <li key={a} className="flex items-start gap-2 text-[14.5px] font-bold leading-snug">
@@ -226,7 +225,7 @@ export function Oferta({ r, perfil }: { r: Respostas; perfil: PerfilId }) {
       <section className="wrap pt-12">
         <p className="rotulo text-center text-laranja">Faça as contas</p>
         <h2 className="mt-1.5 text-center titulo">
-          O cardápio se paga na <span className="grifo">primeira refeição</span>
+          O Menu no Freezer se paga na <span className="grifo">primeira refeição</span>
         </h2>
         <div className="cartao mt-5 overflow-hidden">
           <table className="w-full text-[14.5px]">
@@ -258,7 +257,7 @@ export function Oferta({ r, perfil }: { r: Respostas; perfil: PerfilId }) {
           </table>
         </div>
         <p className="mt-3 text-center text-[14.5px] leading-snug text-petroleo/70">
-          Uma única refeição trocada já economiza R$ 26, mais do que os <b className="text-petroleo">{brl(preco)}</b> do cardápio.
+          Uma única refeição trocada já economiza R$ 26, mais do que os <b className="text-petroleo">{brl(preco)}</b> do kit completo.
         </p>
         <p className="mt-1.5 text-center text-[11.5px] text-petroleo/45">*Cenário ilustrativo com preços médios. A economia real depende dos seus hábitos e da sua região.</p>
       </section>
@@ -275,7 +274,7 @@ export function Oferta({ r, perfil }: { r: Respostas; perfil: PerfilId }) {
         {fotos.freezer && <Image src={fotos.freezer} alt="Freezer organizado com potes etiquetados" width={1000} height={625} className="mt-5 aspect-[16/10] w-full rounded-[22px] object-cover shadow-suave" />}
         <div className="relative mt-6 space-y-3 before:absolute before:bottom-6 before:left-[21px] before:top-6 before:w-0.5 before:bg-teal/20">
           {[
-            [ClipboardList, 'Personalização', 'Seu cardápio foi montado com as suas respostas: porções, gostos, rotina e orçamento.'],
+            [ClipboardList, 'Personalização', 'As receitas e o cardápio foram escolhidos com as suas respostas: porções, gostos, rotina e orçamento.'],
             [ShoppingCart, 'Compra inteligente', 'Uma lista por semana, por seção do mercado. Sem esquecer nada e sem levar o que não vai usar.'],
             [ChefHat, 'Preparo otimizado', 'Você cozinha várias receitas no mesmo dia, na ordem certa, aproveitando panela e forno.'],
             [Snowflake, 'Congelamento estratégico', 'Porções certas, embalagem certa e etiqueta com data. A comida mantém sabor e textura.'],
@@ -393,7 +392,7 @@ export function Oferta({ r, perfil }: { r: Respostas; perfil: PerfilId }) {
             <p className="font-display text-[22px] font-black text-teal">{brl(preco)}</p>
           </div>
           <a href={checkout || '#preco'} onClick={comprar} className="btn-cta btn-brilho !min-h-[50px] !text-[14.5px]">
-            Liberar meu cardápio <ArrowRight size={18} strokeWidth={2.6} />
+            Liberar minhas receitas <ArrowRight size={18} strokeWidth={2.6} />
           </a>
         </div>
       </div>
@@ -462,7 +461,7 @@ function CaixaPreco({ refEl, comprar }: { refEl?: React.RefObject<HTMLDivElement
           <AlarmClock size={15} />
           {tempo > 0 ? (
             <>
-              Seu cardápio fica reservado por{' '}
+              Seu kit fica reservado por{' '}
               <span className="tabular-nums">
                 {String(Math.floor(tempo / 60)).padStart(2, '0')}:{String(tempo % 60).padStart(2, '0')}
               </span>
@@ -578,13 +577,13 @@ function PopupSaida({ perfil, onFechar, comprar }: { perfil: string; onFechar: (
           <span className="mx-auto grid h-14 w-14 place-items-center rounded-full bg-laranja-bg text-laranja">
             <Leaf size={26} />
           </span>
-          <p className="mt-3 font-display text-[22px] font-black leading-tight">Espera! Seu cardápio já está pronto</p>
+          <p className="mt-3 font-display text-[22px] font-black leading-tight">Espera! Suas 150 receitas já estão separadas</p>
           <p className="mt-2 text-[15px] leading-relaxed text-petroleo/70">
-            O cardápio <b className="text-petroleo">{perfil}</b> foi montado com as suas respostas. Se sair agora, ele não fica salvo. Por {brl(preco)}, menos que um único delivery, seu mês fica resolvido.
+            As 150 receitas para congelar e o cardápio <b className="text-petroleo">{perfil}</b> foram montados com as suas respostas. Se sair agora, nada fica salvo. Por {brl(preco)}, menos que um único delivery, seu mês fica resolvido.
           </p>
-          <Cta comprar={comprar} texto="Liberar meu cardápio agora" className="mt-4" />
+          <Cta comprar={comprar} texto="Liberar minhas receitas agora" className="mt-4" />
           <button onClick={onFechar} className="mt-3 text-[13.5px] font-bold text-petroleo/45 underline">
-            Não, prefiro continuar sem cardápio
+            Não, prefiro continuar cozinhando todo dia
           </button>
         </div>
       </div>
@@ -616,7 +615,7 @@ function KitPronto({ perfil, compacto = false }: { perfil: string; compacto?: bo
       {!compacto && (
         <div className="mt-4 text-center">
           <p className="inline-flex items-center gap-1.5 rounded-full bg-petroleo px-3.5 py-1.5 text-[13px] font-black text-white shadow-lg">
-            <Lock size={14} strokeWidth={2.6} /> Kit {perfil}: pronto, falta só liberar
+            <Lock size={14} strokeWidth={2.6} /> 150 receitas + cardápio {perfil}: falta só liberar
           </p>
         </div>
       )}

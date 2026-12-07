@@ -80,10 +80,10 @@ function html(a: Acesso, t: string): string {
     : '';
   return (
     topo(
-      `${primeiro ? `${esc(primeiro)}, seu` : 'Seu'} cardápio chegou! ❄️`,
+      `${primeiro ? `${esc(primeiro)}, suas` : 'Suas'} 150 receitas chegaram! ❄️`,
       perfil
-        ? `Aqui está o seu <b>Cardápio Personalizado de 30 Dias: ${esc(perfil.nome)}</b>, com a lista de compras, as 150 receitas, os guias e os 4 bônus. Os links ficam sempre disponíveis: guarde este e-mail.`
-        : 'Aqui estão o seu cardápio personalizado, as 150 receitas, os guias e os 4 bônus. Os links ficam sempre disponíveis: guarde este e-mail.',
+        ? `Aqui estão as suas <b>150 receitas para congelar</b> e o seu <b>Cardápio Sob Medida: ${esc(perfil.nome)}</b>, com a lista de compras, os guias e os 4 bônus. Os links ficam sempre disponíveis: guarde este e-mail.`
+        : 'Aqui estão as suas 150 receitas para congelar, o seu cardápio personalizado, os guias e os 4 bônus. Os links ficam sempre disponíveis: guarde este e-mail.',
     ) +
     botao(linkAcesso(t), 'Abrir minha área de downloads') +
     `<tr><td style="padding-top:22px;font-size:15px;line-height:1.55;background:${C.suave};border-radius:14px;padding:14px 16px"><b>Por onde começar:</b> abra o cardápio e veja a <b>Semana 1</b>. Depois faça a lista de compras da semana e separe um dia para o primeiro preparo, seguindo o Guia de Preparo Otimizado.</td></tr>` +
@@ -124,7 +124,7 @@ async function enviar(to: string, subject: string, corpo: string, chave?: string
 /** E-mail com o acesso. `chave` evita e-mail repetido quando a Kiwify manda o mesmo aviso de novo. */
 export async function enviarAcesso(a: Acesso, chave?: string): Promise<{ ok: boolean; erro?: string }> {
   if (!process.env.RESEND_API_KEY || !process.env.EMAIL_FROM) return { ok: false, erro: 'RESEND_API_KEY ou EMAIL_FROM não configurados' };
-  const assunto = a.p ? `Seu Cardápio de 30 Dias chegou: ${PERFIS[a.p].nome} ❄️` : 'Seu Cardápio Personalizado de 30 Dias chegou ❄️';
+  const assunto = a.p ? `Suas 150 receitas + Cardápio ${PERFIS[a.p].nome} chegaram ❄️` : 'Suas 150 receitas + Cardápio Personalizado chegaram ❄️';
   return enviar(a.e, assunto, html(a, criarToken(a)), chave);
 }
 
@@ -140,7 +140,7 @@ export async function enviarBump(a: Acesso, bumpId: string, chave?: string): Pro
     topo(`${primeiro ? `${esc(primeiro)}, seu` : 'Seu'} material extra chegou ❄️`, `<b>${esc(bump.nome)}</b>`) +
     arqs.map((f) => linhaArquivo(linkArquivo(f.id, t), f.titulo, f.desc)).join('') +
     botao(linkAcesso(t), 'Abrir minha área de downloads') +
-    `<tr><td style="padding-top:18px;font-size:13px;color:${C.cinza};line-height:1.5">O cardápio, as receitas e os bônus chegam em outro e-mail (“Seu Cardápio de 30 Dias chegou”). Guarde os dois.</td></tr>` +
+    `<tr><td style="padding-top:18px;font-size:13px;color:${C.cinza};line-height:1.5">O cardápio, as receitas e os bônus chegam em outro e-mail (“Suas 150 receitas + Cardápio… chegaram”). Guarde os dois.</td></tr>` +
     fim();
   return enviar(a.e, `Seu material extra chegou: ${bump.nome} ❄️`, corpo, chave);
 }
