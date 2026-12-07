@@ -1,0 +1,104 @@
+/**
+ * Conteúdo editável da oferta: marca, preço, checkout, entregáveis, bônus, depoimentos e FAQ.
+ */
+
+export const marca = {
+  nome: 'Menu no Freezer',
+  metodo: 'Método do Cardápio Sob Medida',
+  slogan: 'Mais praticidade, mais economia, mais sabor.',
+  suporte: process.env.NEXT_PUBLIC_SUPORTE_EMAIL || 'suporte@menunofreezer.com.br',
+};
+
+/** Checkout da Kiwify (NEXT_PUBLIC_CHECKOUT na Vercel). Vazio = os botões levam para o bloco de preço. */
+export const checkout = process.env.NEXT_PUBLIC_CHECKOUT ?? '';
+
+export const preco = 19.9;
+export const garantiaDias = 7;
+/** Minutos do contador "seu cardápio fica reservado" (0 = sem contador). */
+export const reservaMinutos = 15;
+
+export const valorBR = (n: number) => (Number.isInteger(n) ? String(n) : n.toFixed(2).replace('.', ','));
+export const brl = (n: number) => `R$ ${valorBR(n)}`;
+
+export type Item = { id: string; titulo: string; desc: string; valor: number; img?: string; itens?: string[] };
+
+export const entregaveis: Item[] = [
+  {
+    id: 'cardapio',
+    titulo: 'Meu Cardápio Personalizado de 30 Dias',
+    desc: 'Almoço e jantar para o mês inteiro, montados para o seu perfil, com o dia de preparo e o dia de comer cada prato.',
+    valor: 47,
+    img: '/img/marca/cardapio.webp',
+  },
+  {
+    id: 'receitas',
+    titulo: '150 Receitas Práticas, Saudáveis e Econômicas para Congelar',
+    desc: 'Todas testadas para congelar e continuar gostosas, com rendimento, tempo de freezer e como reaquecer.',
+    valor: 37,
+    img: '/img/marca/livro.webp',
+    itens: ['30 de frango', '25 de carne', '20 massas', '25 marmitas', '15 sopas e caldos', '15 acompanhamentos', '10 vegetarianas', '10 tradicionais'],
+  },
+  {
+    id: 'lista',
+    titulo: 'Lista de Compras Inteligente',
+    desc: '4 listas semanais + a lista do mês, por seção do mercado e com estimativa de custo. Você compra só o que vai usar.',
+    valor: 27,
+    img: '/img/marca/lista.webp',
+  },
+  {
+    id: 'preparo',
+    titulo: 'Guia de Preparo Otimizado',
+    desc: 'A ordem certa para cozinhar várias receitas no mesmo dia, aproveitando panela, forno e ingredientes.',
+    valor: 19,
+  },
+  {
+    id: 'congelamento',
+    titulo: 'Manual do Congelamento Perfeito',
+    desc: 'Como congelar, quanto tempo dura, como descongelar e reaquecer para a comida ficar com cara de feita na hora.',
+    valor: 17,
+    img: '/img/marca/potes.webp',
+  },
+];
+
+export const bonus: Item[] = [
+  { id: 'substituicoes', titulo: 'Guia de Substituições Econômicas', desc: 'Ingrediente caro, em falta ou que alguém não come? Troque sem errar a receita.', valor: 17 },
+  { id: 'etiquetas', titulo: 'Kit de Etiquetas para Freezer', desc: 'Etiquetas prontas para imprimir: nome do prato, data e validade. Nada de pote misterioso.', valor: 12 },
+  { id: 'temperos', titulo: '20 Temperos e Marinadas Caseiras', desc: 'Temperos prontos para congelar em porções e dar sabor de restaurante em minutos.', valor: 19 },
+  { id: 'freezer', titulo: 'Guia do Freezer Organizado', desc: 'Como arrumar o freezer, mesmo pequeno, para caber o mês e achar tudo rápido.', valor: 15 },
+];
+
+export const valorTotal = [...entregaveis, ...bonus].reduce((s, i) => s + i.valor, 0);
+
+/**
+ * Depoimentos. Use prints reais (depoimentosPrints) assim que existirem.
+ * Enquanto forem exemplos, deixe o aviso ligado (NEXT_PUBLIC_DEPOIMENTOS_AVISO, ligado por padrão; "0" esconde).
+ */
+export const depoimentosAviso = (process.env.NEXT_PUBLIC_DEPOIMENTOS_AVISO ?? '1') !== '0';
+export const depoimentos: { nome: string; info: string; txt: string; foto?: string }[] = [
+  { nome: 'Camila R.', info: 'mãe de 2, trabalha fora', txt: 'Domingo eu cozinho, segunda a sexta eu só esquento. Parei de chegar em casa e pedir lanche porque não tinha nada pronto. Só no delivery já sobrou dinheiro.' },
+  { nome: 'Juliana M.', info: 'mora sozinha', txt: 'Eu jogava muita comida fora porque fazia pra 4 e comia sozinha. Agora congelo em porção individual e tenho comida de verdade todo dia.' },
+  { nome: 'Patrícia S.', info: 'casada, 3 filhos', txt: 'A lista de compras mudou meu mês. Vou no mercado com tudo certinho, não compro besteira e não falta nada na semana.' },
+  { nome: 'Renata A.', info: 'iniciante na cozinha', txt: 'Achei que congelada ia ficar ruim. O manual ensina o jeito certo de reaquecer e o escondidinho fica igual de feito na hora.' },
+  { nome: 'Aline F.', info: 'home office', txt: 'O que mais me ajudou foi não ter que pensar no que fazer. Abro o cardápio, vejo o dia e pronto. Minha cabeça agradece.' },
+];
+/** Prints reais de depoimentos (carrossel). Ex.: { img: '/img/depoimentos/1.webp', w: 1080, h: 1600 } */
+export const depoimentosPrints: { img: string; w: number; h: number }[] = [];
+
+/** Números de prova social. Vazio = não aparece. Coloque só números reais. */
+export const prova = { pessoas: '', nota: '' };
+
+export const faq: { p: string; r: string }[] = [
+  { p: 'Como recebo o material?', r: 'Logo depois da confirmação do pagamento você recebe um e-mail com o seu cardápio personalizado, as 150 receitas, os guias e os bônus. Tudo em PDF, para abrir no celular, no computador ou imprimir. O acesso é imediato e vale para sempre.' },
+  { p: 'Não tenho tempo. Vou conseguir seguir?', r: 'Foi feito justamente para quem não tem tempo. Você cozinha em poucos dias do mês, seguindo o Guia de Preparo Otimizado, e nos outros dias só tira do freezer e esquenta.' },
+  { p: 'Não sei cozinhar muito bem. É para mim?', r: 'Sim. As receitas são simples, com passo a passo, ingredientes de mercado comum e sem técnica complicada. Se você respondeu que é iniciante, o seu cardápio prioriza as receitas mais fáceis.' },
+  { p: 'Comida congelada fica gostosa mesmo?', r: 'Fica, quando é feita para congelar. Todas as receitas foram escolhidas por isso e o Manual do Congelamento Perfeito mostra o ponto de cozimento, a embalagem e o jeito certo de reaquecer para manter textura e sabor.' },
+  { p: 'Meu freezer é pequeno. Funciona?', r: 'Funciona. O plano usa porções planas e empilháveis e o Guia do Freezer Organizado mostra como dividir o mês em etapas para caber em congelador de geladeira comum.' },
+  { p: 'Moro sozinha. Serve para mim?', r: 'Serve, e é onde mais se economiza: você para de jogar comida fora. O cardápio para 1 ou 2 pessoas usa porções individuais e receitas que não sobram.' },
+  { p: 'Minha família é exigente. E se não gostarem?', r: 'O cardápio é de comida caseira brasileira, aquela que todo mundo já come: frango, carne de panela, escondidinho, lasanha, sopas. E com o Guia de Substituições você troca o que alguém não gosta sem perder a receita.' },
+  { p: 'Vou enjoar de comer sempre a mesma coisa?', r: 'Não. São 30 dias de cardápio com variedade de proteínas e preparos, e você tem 150 receitas para trocar qualquer prato quando quiser.' },
+  { p: 'Quanto tempo a comida dura no freezer?', r: 'Cada receita informa o tempo de freezer. A maioria dura de 1 a 3 meses. O Kit de Etiquetas ajuda a marcar a data e saber o que usar primeiro.' },
+  { p: 'O cardápio é rígido? Posso trocar os dias?', r: 'Pode. O cardápio é um guia, não uma regra: dá para trocar a ordem dos dias, repetir um prato que a família amou ou trocar por outra receita do livro.' },
+  { p: 'É uma dieta?', r: 'Não. É um plano de refeições caseiras, práticas e equilibradas. Não substitui orientação de nutricionista ou médico. Se você tem alguma restrição de saúde, siga a orientação do seu profissional.' },
+  { p: 'Tem mensalidade?', r: `Não. É pagamento único de ${brl(preco)}, sem mensalidade e sem renovação automática. O acesso é para sempre.` },
+  { p: 'E se eu não gostar?', r: `Você tem ${garantiaDias} dias de garantia. Se achar que não é para você, pede o reembolso dentro desse prazo e recebe 100% do valor de volta, sem perguntas.` },
+];

@@ -1,0 +1,329 @@
+/**
+ * Perguntas do quiz e os 5 cardápios prontos (perfis).
+ * As respostas ficam só no navegador da pessoa (sessionStorage / localStorage): nada é enviado nem salvo no servidor.
+ * O perfil escolhido vai no link do checkout (sck=mnf-<perfil>) para o e-mail de entrega mandar o cardápio certo.
+ *
+ * IMPORTANTE: a "Semana 1" de cada perfil aparece na prévia. Mantenha igual ao PDF do cardápio daquele perfil.
+ */
+
+export type Opcao = { v: string; t: string; d?: string; icone?: string };
+export type Pergunta = {
+  id: string;
+  titulo: string;
+  sub?: string;
+  multi?: boolean;
+  /** valor que limpa as outras opções (ex.: "comemos de tudo") */
+  exclusiva?: string;
+  opcoes: Opcao[];
+};
+
+export const PERGUNTAS: Pergunta[] = [
+  {
+    id: 'pessoas',
+    titulo: 'Para quantas pessoas você cozinha?',
+    sub: 'Assim calculamos as porções e a lista de compras certinhas.',
+    opcoes: [
+      { v: '1', t: 'Só para mim', icone: 'user' },
+      { v: '2', t: 'Para 2 pessoas', icone: 'users' },
+      { v: '3-4', t: '3 a 4 pessoas', icone: 'family' },
+      { v: '5+', t: '5 ou mais', icone: 'home' },
+    ],
+  },
+  {
+    id: 'objetivo',
+    titulo: 'O que você mais quer mudar na alimentação da sua casa?',
+    opcoes: [
+      { v: 'economia', t: 'Gastar menos no mercado e no delivery', icone: 'wallet' },
+      { v: 'tempo', t: 'Parar de cozinhar todo santo dia', icone: 'clock' },
+      { v: 'saude', t: 'Comer de forma mais saudável', icone: 'leaf' },
+      { v: 'mental', t: 'Parar de pensar "o que eu faço hoje?"', icone: 'brain' },
+    ],
+  },
+  {
+    id: 'delivery',
+    titulo: 'Quantas vezes por semana vocês pedem comida ou compram pronta?',
+    sub: 'Delivery, marmita, lanche, salgado na rua... vale tudo.',
+    opcoes: [
+      { v: '0', t: 'Quase nunca', icone: 'check' },
+      { v: '1-2', t: '1 a 2 vezes', icone: 'bike' },
+      { v: '3-4', t: '3 a 4 vezes', icone: 'bike' },
+      { v: '5+', t: '5 vezes ou mais', icone: 'alert' },
+    ],
+  },
+  {
+    id: 'orcamento',
+    titulo: 'Quanto vocês gastam, mais ou menos, com mercado por mês?',
+    sub: 'Seu cardápio usa ingredientes que cabem nesse valor.',
+    opcoes: [
+      { v: 'ate500', t: 'Até R$ 500' },
+      { v: '500-900', t: 'De R$ 500 a R$ 900' },
+      { v: '900-1400', t: 'De R$ 900 a R$ 1.400' },
+      { v: '1400+', t: 'Mais de R$ 1.400' },
+    ],
+  },
+  {
+    id: 'estilo',
+    titulo: 'Qual estilo de comida tem mais a cara da sua casa?',
+    opcoes: [
+      { v: 'caseira', t: 'Comida caseira, de panela', d: 'arroz, feijão, carne de panela, escondidinho', icone: 'pot' },
+      { v: 'leve', t: 'Mais leve e equilibrada', d: 'legumes, sopas, preparos com menos gordura', icone: 'salad' },
+      { v: 'fit', t: 'Fit, com mais proteína', d: 'frango, carne magra, marmitas montadas', icone: 'dumbbell' },
+      { v: 'variado', t: 'Um pouco de tudo', d: 'variedade para ninguém enjoar', icone: 'sparkles' },
+    ],
+  },
+  {
+    id: 'gosta',
+    titulo: 'O que não pode faltar no seu cardápio?',
+    sub: 'Pode marcar várias.',
+    multi: true,
+    opcoes: [
+      { v: 'frango', t: 'Frango', icone: 'drumstick' },
+      { v: 'carne', t: 'Carne', icone: 'beef' },
+      { v: 'massas', t: 'Massas e lasanhas', icone: 'wheat' },
+      { v: 'sopas', t: 'Sopas e caldos', icone: 'soup' },
+      { v: 'marmitas', t: 'Marmitas completas', icone: 'box' },
+      { v: 'vegetariano', t: 'Pratos sem carne', icone: 'carrot' },
+    ],
+  },
+  {
+    id: 'evita',
+    titulo: 'Tem algo que vocês não comem?',
+    sub: 'Seu cardápio vem com as trocas certas para isso.',
+    multi: true,
+    exclusiva: 'nada',
+    opcoes: [
+      { v: 'porco', t: 'Carne de porco' },
+      { v: 'vermelha', t: 'Carne vermelha' },
+      { v: 'pimenta', t: 'Pimenta' },
+      { v: 'lactose', t: 'Leite e derivados' },
+      { v: 'cebola', t: 'Cebola aparente' },
+      { v: 'nada', t: 'Comemos de tudo' },
+    ],
+  },
+  {
+    id: 'rotina',
+    titulo: 'Como é a sua rotina para cozinhar?',
+    opcoes: [
+      { v: 'fds', t: 'Só consigo cozinhar no fim de semana', icone: 'calendar' },
+      { v: 'alguns', t: 'Consigo um pouco em alguns dias', icone: 'clock' },
+      { v: 'cansada', t: 'Tenho tempo, mas chego cansada demais', icone: 'battery' },
+      { v: 'zero', t: 'Quase não tenho tempo nenhum', icone: 'alert' },
+    ],
+  },
+  {
+    id: 'cozinha',
+    titulo: 'Como você se sente na cozinha?',
+    opcoes: [
+      { v: 'iniciante', t: 'Sou iniciante', d: 'quero receitas bem explicadas', icone: 'sprout' },
+      { v: 'medio', t: 'Me viro bem', d: 'faço o básico do dia a dia', icone: 'chef' },
+      { v: 'ama', t: 'Amo cozinhar', d: 'só falta organização', icone: 'heart' },
+    ],
+  },
+  {
+    id: 'freezer',
+    titulo: 'E o espaço do seu freezer?',
+    sub: 'Organizamos as porções para caber no que você tem.',
+    opcoes: [
+      { v: 'pequeno', t: 'Pequeno', d: 'congelador de geladeira comum', icone: 'snow' },
+      { v: 'medio', t: 'Médio', d: 'geladeira duplex', icone: 'snow' },
+      { v: 'grande', t: 'Grande', d: 'freezer separado', icone: 'snow' },
+    ],
+  },
+];
+
+export type Respostas = Partial<Record<string, string | string[]>>;
+
+export const um = (r: Respostas, id: string) => (typeof r[id] === 'string' ? (r[id] as string) : '');
+export const varios = (r: Respostas, id: string) => (Array.isArray(r[id]) ? (r[id] as string[]) : []);
+
+/* ------------------------------------------------------------------ perfis */
+
+export type PerfilId = 'economica' | 'corrida' | 'pratico' | 'equilibrado' | 'caseira';
+
+export type Perfil = {
+  id: PerfilId;
+  nome: string;
+  /** frase curta que aparece no resultado */
+  resumo: string;
+  foco: string[];
+  semana: [string, string][]; // 7 dias: [almoço, jantar]
+};
+
+export const PERFIS: Record<PerfilId, Perfil> = {
+  economica: {
+    id: 'economica',
+    nome: 'Família Econômica',
+    resumo: 'Pratos que rendem muito, com ingredientes baratos e que se repetem de forma inteligente na lista de compras: nada sobra, nada estraga.',
+    foco: ['Ingredientes que rendem', 'Aproveitamento total', 'Porções família'],
+    semana: [
+      ['Frango desfiado ao molho, arroz e feijão', 'Sopa de feijão com legumes'],
+      ['Escondidinho de mandioca com carne moída', 'Omelete de forno com legumes'],
+      ['Almôndegas ao sugo com macarrão', 'Canja de galinha'],
+      ['Sobrecoxa assada com batatas', 'Panqueca de carne moída'],
+      ['Arroz carreteiro', 'Caldo verde'],
+      ['Strogonoff de frango', 'Torta de liquidificador de frango'],
+      ['Macarronada de forno', 'Sopa de legumes com macarrão'],
+    ],
+  },
+  corrida: {
+    id: 'corrida',
+    nome: 'Família com Rotina Corrida',
+    resumo: 'Refeições completas que saem do freezer direto para a mesa: preparo concentrado em poucos dias e marmitas prontas para a semana toda.',
+    foco: ['Preparo concentrado', 'Marmitas completas', 'Do freezer para a mesa'],
+    semana: [
+      ['Frango cremoso com arroz e brócolis', 'Sopa cremosa de abóbora com frango'],
+      ['Carne de panela com batata e cenoura', 'Panqueca de frango'],
+      ['Escondidinho de frango', 'Caldo de mandioca com carne'],
+      ['Strogonoff de carne com arroz', 'Omelete de forno com espinafre'],
+      ['Lasanha de frango', 'Sopa de legumes'],
+      ['Almôndegas ao sugo com purê', 'Torta de frango de liquidificador'],
+      ['Arroz de forno', 'Canja de galinha'],
+    ],
+  },
+  pratico: {
+    id: 'pratico',
+    nome: 'Prático para 1 ou 2 Pessoas',
+    resumo: 'Porções individuais e receitas que não sobram na geladeira: você cozinha pouco, congela certo e come bem todos os dias, sem desperdício.',
+    foco: ['Porções individuais', 'Zero desperdício', 'Variedade sem sobra'],
+    semana: [
+      ['Frango xadrez com arroz', 'Sopa de lentilha com legumes'],
+      ['Escondidinho de batata-doce com carne', 'Panqueca de frango'],
+      ['Risoto de frango', 'Caldo de abóbora'],
+      ['Carne moída com abobrinha e arroz', 'Omelete de forno'],
+      ['Nhoque ao sugo', 'Sopa de legumes com frango'],
+      ['Strogonoff de frango', 'Quibe de forno'],
+      ['Lasanha de berinjela', 'Canja de galinha'],
+    ],
+  },
+  equilibrado: {
+    id: 'equilibrado',
+    nome: 'Alimentação Equilibrada',
+    resumo: 'Pratos leves e nutritivos, com proteína, legumes e menos gordura, montados para você comer bem sem depender de força de vontade.',
+    foco: ['Mais proteína e legumes', 'Menos fritura', 'Marmitas montadas'],
+    semana: [
+      ['Frango grelhado com legumes assados', 'Sopa de abóbora com gengibre'],
+      ['Carne moída com abobrinha e arroz integral', 'Omelete de forno com espinafre'],
+      ['Frango ao curry com arroz', 'Caldo de legumes com frango'],
+      ['Almôndegas de frango ao sugo', 'Sopa de lentilha'],
+      ['Escondidinho de batata-doce com frango', 'Wrap de forno de carne'],
+      ['Carne de panela magra com legumes', 'Creme de couve-flor com frango'],
+      ['Lasanha de abobrinha', 'Sopa de legumes'],
+    ],
+  },
+  caseira: {
+    id: 'caseira',
+    nome: 'Comida Caseira Tradicional',
+    resumo: 'O sabor de comida de casa, de panela, com as receitas que todo mundo gosta, preparadas de um jeito que congela e continua gostoso.',
+    foco: ['Sabor de comida de vó', 'Receitas que todos aprovam', 'Feijão e arroz no ponto'],
+    semana: [
+      ['Carne de panela com batatas, arroz e feijão', 'Caldo de feijão'],
+      ['Galinhada', 'Sopa de legumes com carne'],
+      ['Escondidinho de carne seca', 'Panqueca de frango'],
+      ['Frango ensopado com polenta', 'Canja de galinha'],
+      ['Feijão tropeiro com arroz', 'Caldo verde'],
+      ['Bife à rolê com purê', 'Torta de frango'],
+      ['Lasanha à bolonhesa', 'Sopa de mandioca com carne'],
+    ],
+  },
+};
+
+export const ORDEM_PERFIS: PerfilId[] = ['economica', 'corrida', 'pratico', 'equilibrado', 'caseira'];
+export const ehPerfil = (p: unknown): p is PerfilId => typeof p === 'string' && p in PERFIS;
+
+/** Escolhe o cardápio pronto mais parecido com as respostas. */
+export function perfilDe(r: Respostas): PerfilId {
+  const pessoas = um(r, 'pessoas');
+  const objetivo = um(r, 'objetivo');
+  const estilo = um(r, 'estilo');
+  const orc = um(r, 'orcamento');
+  if (estilo === 'leve' || estilo === 'fit' || (objetivo === 'saude' && estilo !== 'caseira')) return 'equilibrado';
+  if (pessoas === '1' || pessoas === '2') return 'pratico';
+  if (objetivo === 'economia' || orc === 'ate500') return 'economica';
+  if (objetivo === 'tempo' || objetivo === 'mental') return 'corrida';
+  return 'caseira';
+}
+
+/* ------------------------------------------------------- números do plano */
+
+export const numPessoas = (r: Respostas) => ({ '1': 1, '2': 2, '3-4': 4, '5+': 5 })[um(r, 'pessoas')] ?? 3;
+
+/**
+ * Economia estimada por mês (cenário ilustrativo): cada refeição de fora trocada por uma do freezer
+ * economiza ~R$ 26 por pessoa (R$ 35 fora × R$ 9 em casa). Limitado ao que a página promete (até R$ 500).
+ */
+export function economiaMes(r: Respostas): number {
+  const vezes = ({ '0': 0, '1-2': 1.5, '3-4': 3.5, '5+': 5 } as Record<string, number>)[um(r, 'delivery')] ?? 1.5;
+  const pessoas = Math.min(numPessoas(r), 4);
+  const fora = vezes * 4 * pessoas * 26 * 0.6; // nem toda refeição de fora vira refeição do freezer
+  const desperdicio = 60 + pessoas * 15; // compra planejada: menos comida estragada
+  const total = Math.round((fora + desperdicio) / 10) * 10;
+  return Math.max(90, Math.min(500, total));
+}
+
+/** Refeições por mês no plano (almoço + jantar, 30 dias, porções para a casa). */
+export const porcoesMes = (r: Respostas) => 60 * numPessoas(r);
+
+/** Faixa estimada da lista de compras da Semana 1 (cenário ilustrativo). */
+export function listaSemana1(r: Respostas): [number, number] {
+  const base = ({ ate500: 32, '500-900': 38, '900-1400': 44, '1400+': 50 } as Record<string, number>)[um(r, 'orcamento')] ?? 40;
+  const p = numPessoas(r);
+  const v = base * (p === 1 ? 1.3 : p);
+  return [Math.round((v * 0.9) / 10) * 10, Math.round((v * 1.1) / 10) * 10];
+}
+
+const ROTULO_EVITA: Record<string, string> = {
+  porco: 'Sem carne de porco',
+  vermelha: 'Trocas para quem não come carne vermelha',
+  pimenta: 'Tudo sem pimenta',
+  lactose: 'Trocas sem leite e derivados',
+  cebola: 'Cebola batidinha, sem pedaços',
+};
+const ROTULO_GOSTA: Record<string, string> = {
+  frango: 'frango',
+  carne: 'carne',
+  massas: 'massas',
+  sopas: 'sopas',
+  marmitas: 'marmitas',
+  vegetariano: 'pratos sem carne',
+};
+
+/** Nome do prato na prévia já com a troca do Guia de Substituições (quem não come carne vermelha / porco). */
+export function prato(nome: string, r: Respostas): string {
+  const ev = varios(r, 'evita');
+  let n = nome;
+  if (ev.includes('vermelha')) {
+    n = n
+      .replace(/Bife à rolê/i, 'Rolê de frango')
+      .replace(/à bolonhesa/i, 'de frango')
+      .replace(/carne seca/i, 'frango')
+      .replace(/carne moída/gi, 'frango moído')
+      .replace(/Carne de panela magra/i, 'Frango de panela')
+      .replace(/Carne de panela/i, 'Frango de panela')
+      .replace(/Strogonoff de carne/i, 'Strogonoff de frango')
+      .replace(/Almôndegas ao sugo/i, 'Almôndegas de frango ao sugo')
+      .replace(/Quibe de forno/i, 'Quibe de abóbora')
+      .replace(/ de carne/i, ' de frango')
+      .replace(/com carne/i, 'com frango');
+  }
+  if (ev.includes('porco')) n = n.replace(/Caldo verde/i, 'Caldo verde com frango').replace(/Feijão tropeiro/i, 'Feijão tropeiro sem bacon');
+  return n;
+}
+
+/** Ajustes que aparecem como "aplicados ao seu cardápio". */
+export function ajustes(r: Respostas): string[] {
+  const out: string[] = [];
+  const g = varios(r, 'gosta').map((x) => ROTULO_GOSTA[x]).filter(Boolean);
+  if (g.length) out.push(`Mais ${g.slice(0, 3).join(', ').replace(/, ([^,]*)$/, ' e $1')}`);
+  out.push(...varios(r, 'evita').map((x) => ROTULO_EVITA[x]).filter(Boolean));
+  const rot = um(r, 'rotina');
+  if (rot === 'fds') out.push('Preparo concentrado no fim de semana');
+  if (rot === 'alguns') out.push('Preparo dividido em 2 dias da semana');
+  if (rot === 'cansada' || rot === 'zero') out.push('Só esquentar e servir nos dias corridos');
+  if (um(r, 'cozinha') === 'iniciante') out.push('Receitas passo a passo para iniciantes');
+  const fz = um(r, 'freezer');
+  if (fz === 'pequeno') out.push('Porções planas que cabem em freezer pequeno');
+  if (fz === 'grande') out.push('Estoque para o mês inteiro');
+  const orc = um(r, 'orcamento');
+  if (orc === 'ate500' || orc === '500-900') out.push('Ingredientes baratos e da estação');
+  return out;
+}

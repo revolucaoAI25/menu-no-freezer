@@ -1,0 +1,618 @@
+'use client';
+
+import Image from 'next/image';
+import Link from 'next/link';
+import {
+  AlarmClock, ArrowRight, BadgeCheck, CalendarDays, Check, ChefHat, ChevronDown, ClipboardList, CreditCard, Gift, Lock, Mail, QrCode,
+  ShieldCheck, ShoppingCart, Snowflake, Sparkles, Star, Tag, Users, Wallet, X, Boxes, Flame, Leaf,
+} from 'lucide-react';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { Logo } from './Marca';
+import {
+  bonus, brl, checkout, depoimentos, depoimentosAviso, depoimentosPrints, entregaveis, faq, garantiaDias, marca, preco, prova,
+  reservaMinutos, valorTotal, type Item,
+} from '@/config/oferta';
+import { PERFIS, ajustes, economiaMes, listaSemana1, numPessoas, porcoesMes, prato, type PerfilId, type Respostas } from '@/lib/quiz';
+import { comPerfil, destinoCheckout, track } from '@/lib/tracking';
+
+const DIAS = ['Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb', 'Dom'];
+const fmt = (n: number) => n.toLocaleString('pt-BR');
+const CTA = 'Quero meu cardápio personalizado';
+
+export function Oferta({ r, perfil }: { r: Respostas; perfil: PerfilId }) {
+  const P = PERFIS[perfil];
+  const eco = economiaMes(r);
+  const [l1, l2] = listaSemana1(r);
+  const precoRef = useRef<HTMLDivElement>(null);
+  const [barra, setBarra] = useState(false);
+  const [popup, setPopup] = useState(false);
+  const popupMostrado = useRef(false);
+
+  useEffect(() => {
+    track('ViewContent', { content_name: 'Oferta Menu no Freezer', value: preco, currency: 'BRL' });
+  }, []);
+
+  useEffect(() => {
+    const el = precoRef.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([e]) => setBarra(!e.isIntersecting && e.boundingClientRect.top < 0));
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  // Popup de saída: no botão voltar (celular) e quando o mouse sai pela parte de cima (computador). Uma vez só.
+  useEffect(() => {
+    const abrir = () => {
+      if (popupMostrado.current) return false;
+      popupMostrado.current = true;
+      setPopup(true);
+      return true;
+    };
+    history.pushState({ mnfSaida: 1 }, '', location.href);
+    const onPop = () => {
+      if (location.hash === '#plano' && abrir()) history.pushState({ mnfSaida: 1 }, '', location.href);
+    };
+    const onLeave = (e: MouseEvent) => {
+      if (e.clientY <= 0) abrir();
+    };
+    addEventListener('popstate', onPop);
+    document.addEventListener('mouseleave', onLeave);
+    return () => {
+      removeEventListener('popstate', onPop);
+      document.removeEventListener('mouseleave', onLeave);
+    };
+  }, []);
+
+  const comprar = useCallback(
+    (e: React.MouseEvent<HTMLAnchorElement>) => {
+      if (!checkout) {
+        e.preventDefault();
+        precoRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return;
+      }
+      e.preventDefault();
+      track('InitiateCheckout', { value: preco, currency: 'BRL', content_name: 'Menu no Freezer', content_category: perfil });
+      location.href = comPerfil(destinoCheckout(checkout, e.currentTarget.href), perfil);
+    },
+    [perfil],
+  );
+
+  const ajs = ajustes(r);
+
+  return (
+    <div className="min-h-dvh overflow-x-hidden pb-28">
+      <header className="flex justify-center pt-4">
+        <Logo tamanho={34} />
+      </header>
+
+      {/* 1. Resultado */}
+      <section className="wrap pt-4 text-center">
+        <span className="chip animate-pop !bg-suave-bg !text-teal-escuro">
+          <BadgeCheck size={15} /> Seu cardápio está pronto
+        </span>
+        <h1 className="mt-3 font-display text-[28px] font-black leading-[1.12] tracking-[-.02em]">
+          Seu Cardápio Sob Medida: <span className="text-teal">{P.nome}</span>
+        </h1>
+        <p className="mt-2.5 text-[15.5px] leading-relaxed text-petroleo/70">{P.resumo}</p>
+      </section>
+
+      {/* 2. Números do plano */}
+      <section className="wrap pt-5">
+        <div className="grid grid-cols-2 gap-2.5">
+          <Numero icone={CalendarDays} n="30 dias" t="de almoço e jantar" />
+          <Numero icone={Users} n={`${fmt(porcoesMes(r))} porções`} t={`para ${numPessoas(r) === 1 ? 'você' : `${numPessoas(r) >= 5 ? '5+' : numPessoas(r)} pessoas`}`} />
+          <Numero icone={Wallet} n={`até R$ ${fmt(eco)}`} t="de economia por mês*" destaque />
+          <Numero icone={ShoppingCart} n={`R$ ${l1}–${l2}`} t="lista da Semana 1*" />
+        </div>
+        {ajs.length > 0 && (
+          <div className="cartao mt-3 p-4">
+            <p className="text-[12.5px] font-extrabold uppercase tracking-[.1em] text-petroleo/50">Ajustes aplicados ao seu cardápio</p>
+            <ul className="mt-2.5 space-y-1.5">
+              {ajs.map((a) => (
+                <li key={a} className="flex items-start gap-2 text-[14.5px] font-bold leading-snug">
+                  <Check size={17} strokeWidth={3} className="mt-px shrink-0 text-teal" /> {a}
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+      </section>
+
+      {/* 3. Prévia bloqueada */}
+      <section className="wrap pt-6">
+        <div className="overflow-hidden rounded-[22px] bg-white shadow-suave ring-1 ring-petroleo/[.06]">
+          <div className="flex items-center justify-between bg-teal px-4 py-3 text-white">
+            <div>
+              <p className="text-[11px] font-extrabold uppercase tracking-[.14em] text-white/70">Prévia do seu cardápio</p>
+              <p className="font-display text-[17px] font-black leading-tight">Semana 1</p>
+            </div>
+            <Snowflake size={26} className="text-white/80" />
+          </div>
+          <div className="relative">
+            <table className="w-full text-left text-[13.5px]">
+              <thead>
+                <tr className="bg-teal-bg/70 text-[11.5px] font-extrabold uppercase tracking-[.06em] text-teal-escuro">
+                  <th className="w-12 px-3 py-2">Dia</th>
+                  <th className="px-2 py-2">Almoço</th>
+                  <th className="px-2 py-2">Jantar</th>
+                </tr>
+              </thead>
+              <tbody>
+                {P.semana.map(([a, j], i) => (
+                  <tr key={i} className={`border-t border-petroleo/[.06] ${i >= 2 ? 'borrado' : ''}`} aria-hidden={i >= 2}>
+                    <td className="px-3 py-2.5 font-display font-black text-laranja">{DIAS[i]}</td>
+                    <td className="px-2 py-2.5 font-bold leading-snug">{prato(a, r)}</td>
+                    <td className="px-2 py-2.5 font-bold leading-snug">{prato(j, r)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            <div className="pointer-events-none absolute inset-x-0 bottom-0 top-[38%] bg-gradient-to-b from-white/0 via-white/70 to-white" />
+            <div className="absolute inset-x-0 bottom-4 flex flex-col items-center px-4 text-center">
+              <span className="flex items-center gap-1.5 rounded-full bg-petroleo px-3.5 py-1.5 text-[13px] font-black text-white shadow-lg">
+                <Lock size={14} strokeWidth={2.6} /> Pronto, falta só liberar
+              </span>
+            </div>
+          </div>
+          <div className="space-y-2 border-t border-petroleo/[.06] p-4">
+            {[
+              [CalendarDays, 'Semanas 2, 3 e 4 do cardápio'],
+              [ShoppingCart, 'Lista de compras das 4 semanas, com custo'],
+              [Flame, 'Dias de preparo e ordem das receitas'],
+              [Boxes, 'Mapa do freezer para o seu espaço'],
+            ].map(([I, t]) => {
+              const Ic = I as typeof Lock;
+              return (
+                <div key={t as string} className="flex items-center gap-3 rounded-xl bg-creme-claro px-3 py-2.5">
+                  <Ic size={18} className="shrink-0 text-teal" />
+                  <span className="flex-1 text-[14px] font-bold">{t as string}</span>
+                  <Lock size={15} className="text-petroleo/35" />
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* 4. Preço */}
+      <section id="preco" className="wrap scroll-mt-6 pt-6">
+        <CaixaPreco refEl={precoRef} comprar={comprar} />
+      </section>
+
+      {/* 5. Identificação */}
+      <section className="wrap pt-12">
+        <p className="rotulo text-center text-laranja">Isso parece familiar?</p>
+        <h2 className="mt-1.5 text-center titulo">A pergunta que cansa mais do que cozinhar</h2>
+        <p className="mt-2 text-center texto">“O que eu faço hoje?” Todo dia, duas vezes por dia.</p>
+        <ul className="mt-5 space-y-2.5">
+          {[
+            'Você chega cansada e acaba pedindo delivery ou fazendo miojo, ovo, lanche...',
+            'Vai ao mercado sem lista, gasta mais do que devia e ainda falta coisa na semana.',
+            'Compra verdura e carne que estragam na geladeira antes de virar comida.',
+            'Quer comer melhor, mas não tem tempo nem cabeça para planejar.',
+          ].map((t) => (
+            <li key={t} className="flex gap-3 rounded-2xl bg-white p-3.5 shadow-cartao">
+              <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-alerta-claro text-alerta">
+                <X size={14} strokeWidth={3} />
+              </span>
+              <span className="text-[15px] font-semibold leading-snug">{t}</span>
+            </li>
+          ))}
+        </ul>
+        <div className="mt-5 rounded-[22px] bg-teal p-5 text-white">
+          <p className="font-display text-[19px] font-black leading-snug">O problema não é falta de vontade. É falta de um plano feito para a sua casa.</p>
+          <p className="mt-2 text-[15px] leading-relaxed text-white/85">
+            Com o {marca.metodo}, você decide o mês inteiro de uma vez, compra só o necessário, cozinha em poucos dias e tem comida de verdade sempre à mão.
+          </p>
+        </div>
+      </section>
+
+      {/* 6. Entregáveis */}
+      <section className="mt-12 bg-white py-10">
+        <div className="wrap">
+          <p className="rotulo text-center text-laranja">O que você recebe</p>
+          <h2 className="mt-1.5 text-center titulo">Tudo para ter o mês inteiro resolvido</h2>
+          <div className="mt-6 space-y-4">
+            {entregaveis.map((it, i) => (
+              <Entregavel key={it.id} it={it} n={i + 1} perfil={i === 0 ? P.nome : undefined} />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 7. Bônus */}
+      <section className="padrao py-10">
+        <div className="wrap">
+          <p className="rotulo text-center text-laranja">
+            <Gift size={14} className="mr-1 inline -translate-y-px" /> Bônus de hoje
+          </p>
+          <h2 className="mt-1.5 text-center titulo">+ 4 bônus para facilitar ainda mais</h2>
+          <div className="mt-6 grid grid-cols-2 gap-3">
+            {bonus.map((b, i) => (
+              <div key={b.id} className="flex flex-col rounded-[20px] bg-white p-4 shadow-cartao">
+                <span className="text-[11px] font-black uppercase tracking-[.1em] text-laranja">Bônus {i + 1}</span>
+                <p className="mt-1 font-display text-[15.5px] font-black leading-tight">{b.titulo}</p>
+                <p className="mt-1.5 flex-1 text-[13px] leading-snug text-petroleo/65">{b.desc}</p>
+                <p className="mt-3 text-[12.5px] font-extrabold">
+                  <span className="text-petroleo/40 line-through">{brl(b.valor)}</span> <span className="ml-1 rounded-md bg-suave px-1.5 py-0.5 text-teal-escuro">GRÁTIS</span>
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 8. Economia */}
+      <section className="wrap pt-12">
+        <p className="rotulo text-center text-laranja">Faça as contas</p>
+        <h2 className="mt-1.5 text-center titulo">
+          O cardápio se paga na <span className="grifo">primeira refeição</span>
+        </h2>
+        <div className="cartao mt-5 overflow-hidden">
+          <table className="w-full text-[14.5px]">
+            <thead>
+              <tr className="bg-petroleo text-[12px] font-extrabold uppercase tracking-[.06em] text-white">
+                <th className="px-3 py-2.5 text-left"> </th>
+                <th className="px-2 py-2.5">Comprando pronto</th>
+                <th className="px-2 py-2.5 text-suave">Menu no Freezer</th>
+              </tr>
+            </thead>
+            <tbody className="text-center font-bold">
+              <tr className="border-b border-petroleo/[.06]">
+                <td className="px-3 py-3 text-left">Por refeição</td>
+                <td className="text-alerta">R$ 35</td>
+                <td className="text-teal">R$ 9</td>
+              </tr>
+              <tr className="border-b border-petroleo/[.06]">
+                <td className="px-3 py-3 text-left">20 refeições no mês</td>
+                <td className="text-alerta">R$ 700</td>
+                <td className="text-teal">R$ 180</td>
+              </tr>
+              <tr className="bg-suave-bg">
+                <td className="px-3 py-3 text-left font-black">Sobra no seu bolso</td>
+                <td colSpan={2} className="font-display text-[17px] font-black text-teal-escuro">
+                  R$ 520 por mês · R$ 6.240 por ano
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p className="mt-3 text-center text-[14.5px] leading-snug text-petroleo/70">
+          Uma única refeição trocada já economiza R$ 26, mais do que os <b className="text-petroleo">{brl(preco)}</b> do cardápio.
+        </p>
+        <p className="mt-1.5 text-center text-[11.5px] text-petroleo/45">*Cenário ilustrativo com preços médios. A economia real depende dos seus hábitos e da sua região.</p>
+      </section>
+
+      {/* 9. Como funciona */}
+      <section className="wrap pt-12">
+        <p className="rotulo text-center text-laranja">{marca.metodo}</p>
+        <h2 className="mt-1.5 text-center titulo">Como o seu mês fica resolvido</h2>
+        <div className="relative mt-6 space-y-3 before:absolute before:bottom-6 before:left-[21px] before:top-6 before:w-0.5 before:bg-teal/20">
+          {[
+            [ClipboardList, 'Personalização', 'Seu cardápio foi montado com as suas respostas: porções, gostos, rotina e orçamento.'],
+            [ShoppingCart, 'Compra inteligente', 'Uma lista por semana, por seção do mercado. Sem esquecer nada e sem levar o que não vai usar.'],
+            [ChefHat, 'Preparo otimizado', 'Você cozinha várias receitas no mesmo dia, na ordem certa, aproveitando panela e forno.'],
+            [Snowflake, 'Congelamento estratégico', 'Porções certas, embalagem certa e etiqueta com data. A comida mantém sabor e textura.'],
+            [Sparkles, 'Comida sempre à mão', 'Nos outros dias é só tirar do freezer e esquentar. Acabou o “o que eu faço hoje?”.'],
+          ].map(([I, t, d]) => {
+            const Ic = I as typeof Lock;
+            return (
+              <div key={t as string} className="relative flex gap-3.5">
+                <span className="z-10 grid h-11 w-11 shrink-0 place-items-center rounded-full bg-teal text-white shadow-cta">
+                  <Ic size={20} />
+                </span>
+                <div className="flex-1 rounded-2xl bg-white p-3.5 shadow-cartao">
+                  <p className="font-display text-[16px] font-black">{t as string}</p>
+                  <p className="mt-0.5 text-[14px] leading-snug text-petroleo/70">{d as string}</p>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* 10. Depoimentos */}
+      <section className="mt-12 bg-white py-10">
+        <div className="wrap">
+          <p className="rotulo text-center text-laranja">Quem já usa</p>
+          <h2 className="mt-1.5 text-center titulo">Casas que saíram do sufoco da cozinha</h2>
+          {prova.nota && (
+            <p className="mt-2 flex items-center justify-center gap-1.5 text-[14px] font-bold text-petroleo/70">
+              <Estrelas /> {prova.nota} {prova.pessoas && `· ${prova.pessoas} pessoas`}
+            </p>
+          )}
+        </div>
+        <Depoimentos />
+      </section>
+
+      {/* 11. Para quem é */}
+      <section className="wrap pt-12">
+        <h2 className="text-center titulo">Funciona para a sua casa, seja ela como for</h2>
+        <div className="mt-5 flex flex-wrap justify-center gap-2">
+          {['Família econômica', 'Rotina corrida', 'Casal prático', 'Quem mora sozinho', 'Alimentação equilibrada', 'Comida caseira tradicional', 'Família com crianças', 'Iniciante na cozinha'].map((t) => (
+            <span key={t} className="chip !bg-white !text-petroleo shadow-cartao">
+              <Check size={14} strokeWidth={3} className="text-teal" /> {t}
+            </span>
+          ))}
+        </div>
+      </section>
+
+      {/* 12. Garantia */}
+      <section className="wrap pt-12">
+        <div className="flex gap-4 rounded-[22px] border-2 border-dashed border-teal/40 bg-white p-5">
+          <span className="grid h-16 w-16 shrink-0 place-items-center rounded-full bg-teal text-white shadow-cta">
+            <ShieldCheck size={32} />
+          </span>
+          <div>
+            <p className="font-display text-[19px] font-black leading-tight">Garantia de {garantiaDias} dias</p>
+            <p className="mt-1.5 text-[14.5px] leading-relaxed text-petroleo/75">
+              Baixe, leia, cozinhe. Se em {garantiaDias} dias você achar que não é para você, pede o reembolso e recebe 100% de volta, sem perguntas. O risco é todo nosso.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* 13. Resumo + preço */}
+      <section className="wrap pt-12">
+        <h2 className="text-center titulo">Recapitulando o que você leva hoje</h2>
+        <div className="cartao mt-5 p-4">
+          <ul className="space-y-2">
+            {[...entregaveis, ...bonus].map((it, i) => (
+              <li key={it.id} className="flex items-start gap-2 text-[14.5px] leading-snug">
+                <Check size={17} strokeWidth={3} className="mt-px shrink-0 text-teal" />
+                <span className="flex-1 font-bold">
+                  {i >= entregaveis.length && <span className="text-laranja">Bônus: </span>}
+                  {i === 0 ? `${it.titulo} (${P.nome})` : it.titulo}
+                </span>
+                <span className="shrink-0 text-[13px] font-bold text-petroleo/40 line-through">{brl(it.valor)}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div className="mt-4">
+          <CaixaPreco comprar={comprar} />
+        </div>
+      </section>
+
+      {/* 14. FAQ */}
+      <section className="wrap pt-12">
+        <p className="rotulo text-center text-laranja">Dúvidas</p>
+        <h2 className="mt-1.5 text-center titulo">Perguntas frequentes</h2>
+        <div className="mt-5 space-y-2.5">
+          {faq.map((f) => (
+            <details key={f.p} className="group rounded-2xl bg-white shadow-cartao [&_summary::-webkit-details-marker]:hidden">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-3 p-4 font-display text-[15.5px] font-extrabold leading-snug">
+                {f.p}
+                <ChevronDown size={19} className="shrink-0 text-teal transition group-open:rotate-180" />
+              </summary>
+              <p className="px-4 pb-4 text-[14.5px] leading-relaxed text-petroleo/75">{f.r}</p>
+            </details>
+          ))}
+        </div>
+        <Cta comprar={comprar} className="mt-7" />
+      </section>
+
+      <footer className="wrap mt-12 border-t border-petroleo/10 pt-6 text-center text-[12px] leading-relaxed text-petroleo/50">
+        <Logo tamanho={26} className="opacity-80" />
+        <p className="mt-3">
+          {marca.slogan} O cardápio não é uma dieta e não substitui orientação de nutricionista ou médico. Valores de economia são cenários ilustrativos.
+        </p>
+        <p className="mt-2 space-x-3">
+          <Link href="/termos" className="underline">
+            Termos de uso
+          </Link>
+          <Link href="/privacidade" className="underline">
+            Privacidade
+          </Link>
+          <a href={`mailto:${marca.suporte}`} className="underline">
+            Suporte
+          </a>
+        </p>
+      </footer>
+
+      {/* Barra fixa */}
+      <div className={`fixed inset-x-0 bottom-0 z-40 border-t border-petroleo/10 bg-white/95 pb-[max(10px,env(safe-area-inset-bottom))] pt-2.5 backdrop-blur transition-transform duration-300 ${barra ? 'translate-y-0' : 'translate-y-full'}`}>
+        <div className="wrap flex items-center gap-3">
+          <div className="shrink-0 leading-tight">
+            <p className="text-[11.5px] font-bold text-petroleo/45 line-through">{brl(valorTotal)}</p>
+            <p className="font-display text-[22px] font-black text-teal">{brl(preco)}</p>
+          </div>
+          <a href={checkout || '#preco'} onClick={comprar} className="btn-cta btn-brilho !min-h-[50px] !text-[14.5px]">
+            Liberar meu cardápio <ArrowRight size={18} strokeWidth={2.6} />
+          </a>
+        </div>
+      </div>
+
+      {popup && <PopupSaida perfil={P.nome} onFechar={() => setPopup(false)} comprar={comprar} />}
+    </div>
+  );
+}
+
+/* ------------------------------------------------------------- peças */
+
+function Numero({ icone: Ic, n, t, destaque = false }: { icone: typeof Lock; n: string; t: string; destaque?: boolean }) {
+  return (
+    <div className={`rounded-2xl p-3.5 shadow-cartao ${destaque ? 'bg-petroleo text-white' : 'bg-white'}`}>
+      <Ic size={19} className={destaque ? 'text-suave' : 'text-teal'} />
+      <p className={`mt-1.5 font-display text-[19px] font-black leading-none ${destaque ? 'text-suave' : ''}`}>{n}</p>
+      <p className={`mt-1 text-[12.5px] font-bold leading-tight ${destaque ? 'text-white/70' : 'text-petroleo/55'}`}>{t}</p>
+    </div>
+  );
+}
+
+function useReserva() {
+  const [s, setS] = useState<number | null>(null);
+  useEffect(() => {
+    if (!reservaMinutos) return;
+    let ini = Date.now();
+    try {
+      const v = Number(sessionStorage.getItem('mnf:reserva'));
+      if (v && Date.now() - v < reservaMinutos * 60000) ini = v;
+      else sessionStorage.setItem('mnf:reserva', String(ini));
+    } catch {
+      /* ignore */
+    }
+    const tick = () => setS(Math.max(0, Math.round((ini + reservaMinutos * 60000 - Date.now()) / 1000)));
+    tick();
+    const t = setInterval(tick, 1000);
+    return () => clearInterval(t);
+  }, []);
+  return s;
+}
+
+type Comprar = (e: React.MouseEvent<HTMLAnchorElement>) => void;
+
+function Cta({ comprar, texto = CTA, className = '' }: { comprar: Comprar; texto?: string; className?: string }) {
+  return (
+    <a href={checkout || '#preco'} onClick={comprar} className={`btn-cta btn-brilho ${className}`}>
+      {texto} <ArrowRight size={20} strokeWidth={2.6} className="shrink-0" />
+    </a>
+  );
+}
+
+function CaixaPreco({ refEl, comprar }: { refEl?: React.RefObject<HTMLDivElement | null>; comprar: Comprar }) {
+  const tempo = useReserva();
+  const desconto = Math.round((1 - preco / valorTotal) * 100);
+  return (
+    <div ref={refEl} className="relative overflow-hidden rounded-[24px] bg-white p-5 text-center shadow-suave ring-2 ring-teal">
+      <span className="absolute right-0 top-0 rounded-bl-2xl bg-laranja px-3 py-1 text-[12px] font-black text-white">-{desconto}%</span>
+      <p className="text-[13px] font-extrabold uppercase tracking-[.12em] text-petroleo/50">Cardápio + receitas + guias + 4 bônus</p>
+      <p className="mt-2 text-[15px] font-bold text-petroleo/50">
+        de <span className="line-through">{brl(valorTotal)}</span> por apenas
+      </p>
+      <p className="font-display text-[54px] font-black leading-none tracking-[-.02em] text-teal">{brl(preco)}</p>
+      <p className="mt-1 text-[14px] font-bold text-petroleo/60">pagamento único · sem mensalidade</p>
+      {tempo !== null && (
+        <p className={`mx-auto mt-3 flex w-fit items-center gap-1.5 rounded-full px-3 py-1.5 text-[13px] font-extrabold ${tempo > 0 ? 'bg-laranja-bg text-laranja-escuro' : 'bg-alerta-claro text-alerta'}`}>
+          <AlarmClock size={15} />
+          {tempo > 0 ? (
+            <>
+              Seu cardápio fica reservado por{' '}
+              <span className="tabular-nums">
+                {String(Math.floor(tempo / 60)).padStart(2, '0')}:{String(tempo % 60).padStart(2, '0')}
+              </span>
+            </>
+          ) : (
+            'Garanta agora, antes que a condição acabe'
+          )}
+        </p>
+      )}
+      <Cta comprar={comprar} className="mt-4 !text-[16px]" />
+      <div className="mt-3 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-[12.5px] font-bold text-petroleo/55">
+        <span className="flex items-center gap-1">
+          <QrCode size={14} /> Pix
+        </span>
+        <span className="flex items-center gap-1">
+          <CreditCard size={14} /> Cartão
+        </span>
+        <span className="flex items-center gap-1">
+          <Mail size={14} /> Acesso imediato
+        </span>
+        <span className="flex items-center gap-1">
+          <ShieldCheck size={14} /> {garantiaDias} dias de garantia
+        </span>
+      </div>
+    </div>
+  );
+}
+
+function Entregavel({ it, n, perfil }: { it: Item; n: number; perfil?: string }) {
+  return (
+    <div className="flex gap-3.5 rounded-[20px] bg-creme-claro p-3.5 ring-1 ring-petroleo/[.05]">
+      <div className="relative w-[92px] shrink-0">
+        {it.img ? (
+          <Image src={it.img} alt="" width={184} height={280} className="h-[132px] w-full rounded-xl object-cover object-top shadow-livro" />
+        ) : (
+          <div className="grid h-[132px] w-full place-items-center rounded-xl bg-gradient-to-br from-teal to-teal-escuro p-2 text-center shadow-livro">
+            <div>
+              <Image src="/img/marca/icone-sm.png" alt="" width={48} height={32} className="mx-auto brightness-0 invert" />
+              <p className="mt-2 font-display text-[11px] font-black leading-tight text-white">{it.titulo}</p>
+            </div>
+          </div>
+        )}
+        <span className="absolute -left-1.5 -top-1.5 grid h-7 w-7 place-items-center rounded-full bg-laranja font-display text-[13px] font-black text-white shadow">{n}</span>
+      </div>
+      <div className="min-w-0 flex-1">
+        <p className="font-display text-[16px] font-black leading-tight">{it.titulo}</p>
+        {perfil && (
+          <span className="mt-1 inline-flex items-center gap-1 rounded-md bg-teal-bg px-1.5 py-0.5 text-[11.5px] font-extrabold text-teal-escuro">
+            <Tag size={11} /> {perfil}
+          </span>
+        )}
+        <p className="mt-1 text-[13.5px] leading-snug text-petroleo/70">{it.desc}</p>
+        {it.itens && <p className="mt-1.5 text-[12px] font-bold leading-snug text-teal-escuro">{it.itens.join(' · ')}</p>}
+        <p className="mt-1.5 text-[12.5px] font-bold text-petroleo/40">
+          Valor: <span className="line-through">{brl(it.valor)}</span>
+        </p>
+      </div>
+    </div>
+  );
+}
+
+function Estrelas({ size = 15 }: { size?: number }) {
+  return (
+    <span className="flex text-laranja">
+      {Array.from({ length: 5 }, (_, i) => (
+        <Star key={i} size={size} fill="currentColor" strokeWidth={0} />
+      ))}
+    </span>
+  );
+}
+
+function Depoimentos() {
+  if (depoimentosPrints.length) {
+    const lista = [...depoimentosPrints, ...depoimentosPrints];
+    return (
+      <div className="carrossel mt-6" style={{ ['--dur' as string]: `${depoimentosPrints.length * 6}s` }}>
+        <div className="carrossel-trilho">
+          {lista.map((d, i) => (
+            <Image key={i} src={d.img} alt="Depoimento de cliente" width={d.w} height={d.h} className="h-[380px] w-auto rounded-2xl shadow-cartao" />
+          ))}
+        </div>
+      </div>
+    );
+  }
+  return (
+    <div className="wrap mt-6 space-y-3">
+      {depoimentos.map((d) => (
+        <figure key={d.nome} className="rounded-[20px] bg-creme-claro p-4 ring-1 ring-petroleo/[.05]">
+          <Estrelas />
+          <blockquote className="mt-2 text-[15px] leading-relaxed">“{d.txt}”</blockquote>
+          <figcaption className="mt-3 flex items-center gap-2.5">
+            <span className="grid h-9 w-9 place-items-center rounded-full bg-teal font-display text-[15px] font-black text-white">{d.nome[0]}</span>
+            <span className="leading-tight">
+              <b className="block text-[14px]">{d.nome}</b>
+              <span className="text-[12.5px] text-petroleo/55">{d.info}</span>
+            </span>
+          </figcaption>
+        </figure>
+      ))}
+      {depoimentosAviso && <p className="text-center text-[11.5px] text-petroleo/45">Depoimentos ilustrativos.</p>}
+    </div>
+  );
+}
+
+function PopupSaida({ perfil, onFechar, comprar }: { perfil: string; onFechar: () => void; comprar: Comprar }) {
+  return (
+    <div className="fixed inset-0 z-50 grid place-items-end bg-petroleo/60 p-3 backdrop-blur-sm sm:place-items-center" onClick={onFechar}>
+      <div className="wrap animate-entra !px-0" onClick={(e) => e.stopPropagation()}>
+        <div className="relative rounded-[24px] bg-white p-5 text-center shadow-suave">
+          <button onClick={onFechar} aria-label="Fechar" className="absolute right-3 top-3 grid h-9 w-9 place-items-center rounded-full text-petroleo/50 hover:bg-petroleo/5">
+            <X size={20} />
+          </button>
+          <span className="mx-auto grid h-14 w-14 place-items-center rounded-full bg-laranja-bg text-laranja">
+            <Leaf size={26} />
+          </span>
+          <p className="mt-3 font-display text-[22px] font-black leading-tight">Espera! Seu cardápio já está pronto</p>
+          <p className="mt-2 text-[15px] leading-relaxed text-petroleo/70">
+            O cardápio <b className="text-petroleo">{perfil}</b> foi montado com as suas respostas. Se sair agora, ele não fica salvo. Por {brl(preco)}, menos que um único delivery, seu mês fica resolvido.
+          </p>
+          <Cta comprar={comprar} texto="Liberar meu cardápio agora" className="mt-4" />
+          <button onClick={onFechar} className="mt-3 text-[13.5px] font-bold text-petroleo/45 underline">
+            Não, prefiro continuar sem cardápio
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}
