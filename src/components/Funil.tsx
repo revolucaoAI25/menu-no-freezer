@@ -5,7 +5,8 @@ import { ArrowLeft, ArrowRight, Check, ChefHat, ClipboardList, Lock, ShoppingCar
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { ICONES, Logo, Pote } from './Marca';
-import { Oferta } from './Oferta';
+import { AvatarChef, Oferta } from './Oferta';
+import { capas, chef } from '@/config/oferta';
 import { PERGUNTAS, economiaMes, numPessoas, perfilDe, um, varios, type Pergunta, type Respostas } from '@/lib/quiz';
 import { track, trackCustom } from '@/lib/tracking';
 
@@ -109,6 +110,7 @@ export function Funil() {
 
   return (
     <div className="min-h-dvh pb-32">
+      <SaidaQuiz pct={pct} />
       <Topo pct={pct} onVoltar={() => history.back()} />
       <main key={tela} className="wrap animate-entra pt-5">
         {tela === 'economia' ? (
@@ -119,6 +121,39 @@ export function Funil() {
           <PerguntaTela p={PERG[tela]} n={PERGUNTAS.findIndex((p) => p.id === tela) + 1} valor={r[tela]} onResponder={responder} onSeguir={() => proxima(tela)} />
         )}
       </main>
+    </div>
+  );
+}
+
+/** Popup quando o mouse sai da página no meio do quiz (computador). Uma vez por visita. */
+function SaidaQuiz({ pct }: { pct: number }) {
+  const [aberto, setAberto] = useState(false);
+  useEffect(() => {
+    const onLeave = (e: MouseEvent) => {
+      if (e.clientY > 0) return;
+      try {
+        if (sessionStorage.getItem('mnf:saida-quiz')) return;
+        sessionStorage.setItem('mnf:saida-quiz', '1');
+      } catch {
+        /* ignore */
+      }
+      setAberto(true);
+    };
+    document.addEventListener('mouseleave', onLeave);
+    return () => document.removeEventListener('mouseleave', onLeave);
+  }, []);
+  if (!aberto) return null;
+  return (
+    <div className="fixed inset-0 z-50 grid place-items-center bg-petroleo/60 p-3 backdrop-blur-sm" onClick={() => setAberto(false)}>
+      <div className="wrap animate-entra !px-0" onClick={(e) => e.stopPropagation()}>
+        <div className="rounded-[24px] bg-white p-5 text-center shadow-suave">
+          <p className="font-display text-[22px] font-black leading-tight">Seu cardápio já está {pct}% pronto!</p>
+          <p className="mt-2 text-[15px] leading-relaxed text-petroleo/70">Faltam só algumas perguntas para a {chef.nome} montar o plano da sua casa. Leva menos de 1 minuto.</p>
+          <button onClick={() => setAberto(false)} className="btn-cta btn-brilho mt-4">
+            Terminar meu cardápio <ArrowRight size={20} strokeWidth={2.6} />
+          </button>
+        </div>
+      </div>
     </div>
   );
 }
@@ -203,6 +238,16 @@ function Inicio({ onComecar }: { onComecar: () => void }) {
           <Timer size={14} /> Responda 10 perguntas rápidas · 1 minuto
         </p>
 
+        <div className="mt-6 flex items-center gap-3 rounded-[20px] bg-white p-3.5 shadow-cartao">
+          <AvatarChef tamanho={52} />
+          <div className="min-w-0">
+            <p className="text-[14.5px] font-bold leading-snug text-petroleo/80">“{chef.citacao}”</p>
+            <p className="mt-1 text-[12.5px] font-extrabold text-teal-escuro">
+              {chef.nome} · {chef.papel}
+            </p>
+          </div>
+        </div>
+
         <ul className="mt-7 grid grid-cols-3 gap-2 text-center">
           {[
             ['Sem ingredientes caros', Wallet],
@@ -279,15 +324,15 @@ function Inicio({ onComecar }: { onComecar: () => void }) {
 
 function Vitrine() {
   return (
-    <div className="relative mx-auto mt-6 h-[292px] max-w-[360px]">
-      <div className="absolute left-0 top-6 w-[42%] -rotate-6 overflow-hidden rounded-2xl shadow-livro ring-4 ring-white">
-        <Image src="/img/marca/cardapio.webp" alt="Cardápio da semana no freezer" width={254} height={443} className="h-auto w-full" priority />
+    <div className="relative mx-auto mt-6 h-[300px] max-w-[360px]">
+      <div className="absolute left-0 top-9 w-[38%] -rotate-6 overflow-hidden rounded-2xl shadow-livro ring-4 ring-white">
+        <Image src={capas.cardapio} alt="Cardápio personalizado" width={300} height={420} className="aspect-[3/4.2] w-full object-cover object-top" priority />
       </div>
-      <div className="absolute right-0 top-6 w-[42%] rotate-6 overflow-hidden rounded-2xl shadow-livro ring-4 ring-white">
-        <Image src="/img/marca/potes.webp" alt="Potes etiquetados no freezer" width={285} height={443} className="h-auto w-full" priority />
+      <div className="absolute right-0 top-9 w-[38%] rotate-6 overflow-hidden rounded-2xl shadow-livro ring-4 ring-white">
+        <Image src={capas.congelamento} alt="Potes etiquetados no freezer" width={300} height={420} className="aspect-[3/4.2] w-full object-cover object-top" priority />
       </div>
-      <div className="absolute left-1/2 top-0 z-10 w-[44%] -translate-x-1/2 overflow-hidden rounded-2xl shadow-livro ring-4 ring-white">
-        <Image src="/img/marca/livro.webp" alt="Livro com 150 receitas para o freezer" width={306} height={443} className="h-auto w-full" priority />
+      <div className="absolute left-1/2 top-0 z-10 w-[52%] -translate-x-1/2 overflow-hidden rounded-2xl shadow-livro ring-4 ring-white">
+        <Image src={capas.receitas} alt="Livro com 150 receitas para o freezer" width={380} height={530} className="aspect-[3/4.2] w-full object-cover object-top" priority />
       </div>
       <span className="absolute -bottom-1 left-1/2 z-20 flex -translate-x-1/2 items-center gap-1.5 whitespace-nowrap rounded-full bg-laranja px-3.5 py-1.5 text-[13px] font-black text-white shadow-laranja">
         <ChefHat size={15} strokeWidth={2.6} /> 150 receitas para congelar
@@ -493,7 +538,9 @@ function Analise({ r, onFim }: { r: Respostas; onFim: () => void }) {
           <span className="absolute inset-0 grid place-items-center font-display text-[32px] font-black text-teal">{pct}%</span>
         </div>
         <h1 className="mt-5 titulo">Montando o seu cardápio sob medida</h1>
-        <p className="mt-1.5 text-[15px] text-petroleo/60">Usando as suas {PERGUNTAS.length} respostas</p>
+        <p className="mt-2 flex items-center justify-center gap-2 text-[14.5px] font-bold text-petroleo/60">
+          <AvatarChef tamanho={28} /> Método da {chef.nome}, com as suas {PERGUNTAS.length} respostas
+        </p>
         <ul className="mt-6 w-full space-y-2.5 text-left">
           {passos.map((p, k) => (
             <li key={p} className={`flex items-center gap-3 rounded-2xl bg-white p-3 shadow-cartao transition ${k <= i ? 'opacity-100' : 'opacity-35'}`}>

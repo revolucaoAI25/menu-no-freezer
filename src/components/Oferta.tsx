@@ -10,12 +10,12 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { Logo } from './Marca';
 import {
   bonus, brl, checkout, depoimentos, depoimentosAviso, depoimentosPrints, entregaveis, faq, garantiaDias, marca, preco, prova,
-  reservaMinutos, valorTotal, type Item,
+  capas, chef, fotos, reservaMinutos, valorTotal, type Item,
 } from '@/config/oferta';
-import { PERFIS, ajustes, economiaMes, listaSemana1, numPessoas, porcoesMes, prato, type PerfilId, type Respostas } from '@/lib/quiz';
+import { CATS, PERFIS, PERGUNTAS, ajustes, economiaMes, feitoPara, listaSemana1, mapaDoMes, numPessoas, porcoesMes, type Cat, type PerfilId, type Respostas } from '@/lib/quiz';
 import { comPerfil, destinoCheckout, track } from '@/lib/tracking';
 
-const DIAS = ['Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb', 'Dom'];
+const DIAS = ['S', 'T', 'Q', 'Q', 'S', 'S', 'D'];
 const fmt = (n: number) => n.toLocaleString('pt-BR');
 const CTA = 'Quero meu cardápio personalizado';
 
@@ -88,12 +88,26 @@ export function Oferta({ r, perfil }: { r: Respostas; perfil: PerfilId }) {
       {/* 1. Resultado */}
       <section className="wrap pt-4 text-center">
         <span className="chip animate-pop !bg-suave-bg !text-teal-escuro">
-          <BadgeCheck size={15} /> Seu cardápio está pronto
+          <BadgeCheck size={15} /> Seu plano personalizado está pronto
         </span>
         <h1 className="mt-3 font-display text-[28px] font-black leading-[1.12] tracking-[-.02em]">
           Seu Cardápio Sob Medida: <span className="text-teal">{P.nome}</span>
         </h1>
-        <p className="mt-2.5 text-[15.5px] leading-relaxed text-petroleo/70">{P.resumo}</p>
+        <p className="mt-2.5 text-[15.5px] leading-relaxed text-petroleo/70">
+          Montado com as suas {PERGUNTAS.length} respostas. {P.resumo}
+        </p>
+        <div className="mt-3 flex flex-wrap justify-center gap-1.5">
+          <span className="text-[12.5px] font-extrabold uppercase tracking-[.08em] text-petroleo/45">Feito para:</span>
+          {feitoPara(r).map((t) => (
+            <span key={t} className="rounded-full bg-white px-2.5 py-0.5 text-[12.5px] font-extrabold text-petroleo/75 shadow-cartao">
+              {t}
+            </span>
+          ))}
+        </div>
+      </section>
+
+      <section className="wrap pt-5">
+        <KitPronto perfil={P.nome} />
       </section>
 
       {/* 2. Números do plano */}
@@ -118,65 +132,28 @@ export function Oferta({ r, perfil }: { r: Respostas; perfil: PerfilId }) {
         )}
       </section>
 
-      {/* 3. Prévia bloqueada */}
+      {/* 3. Prévia: o mês, sem mostrar os pratos */}
       <section className="wrap pt-6">
-        <div className="overflow-hidden rounded-[22px] bg-white shadow-suave ring-1 ring-petroleo/[.06]">
-          <div className="flex items-center justify-between bg-teal px-4 py-3 text-white">
-            <div>
-              <p className="text-[11px] font-extrabold uppercase tracking-[.14em] text-white/70">Prévia do seu cardápio</p>
-              <p className="font-display text-[17px] font-black leading-tight">Semana 1</p>
-            </div>
-            <Snowflake size={26} className="text-white/80" />
-          </div>
-          <div className="relative">
-            <table className="w-full text-left text-[13.5px]">
-              <thead>
-                <tr className="bg-teal-bg/70 text-[11.5px] font-extrabold uppercase tracking-[.06em] text-teal-escuro">
-                  <th className="w-12 px-3 py-2">Dia</th>
-                  <th className="px-2 py-2">Almoço</th>
-                  <th className="px-2 py-2">Jantar</th>
-                </tr>
-              </thead>
-              <tbody>
-                {P.semana.map(([a, j], i) => (
-                  <tr key={i} className={`border-t border-petroleo/[.06] ${i >= 2 ? 'borrado' : ''}`} aria-hidden={i >= 2}>
-                    <td className="px-3 py-2.5 font-display font-black text-laranja">{DIAS[i]}</td>
-                    <td className="px-2 py-2.5 font-bold leading-snug">{prato(a, r)}</td>
-                    <td className="px-2 py-2.5 font-bold leading-snug">{prato(j, r)}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-            <div className="pointer-events-none absolute inset-x-0 bottom-0 top-[38%] bg-gradient-to-b from-white/0 via-white/70 to-white" />
-            <div className="absolute inset-x-0 bottom-4 flex flex-col items-center px-4 text-center">
-              <span className="flex items-center gap-1.5 rounded-full bg-petroleo px-3.5 py-1.5 text-[13px] font-black text-white shadow-lg">
-                <Lock size={14} strokeWidth={2.6} /> Pronto, falta só liberar
-              </span>
-            </div>
-          </div>
-          <div className="space-y-2 border-t border-petroleo/[.06] p-4">
-            {[
-              [CalendarDays, 'Semanas 2, 3 e 4 do cardápio'],
-              [ShoppingCart, 'Lista de compras das 4 semanas, com custo'],
-              [Flame, 'Dias de preparo e ordem das receitas'],
-              [Boxes, 'Mapa do freezer para o seu espaço'],
-            ].map(([I, t]) => {
-              const Ic = I as typeof Lock;
-              return (
-                <div key={t as string} className="flex items-center gap-3 rounded-xl bg-creme-claro px-3 py-2.5">
-                  <Ic size={18} className="shrink-0 text-teal" />
-                  <span className="flex-1 text-[14px] font-bold">{t as string}</span>
-                  <Lock size={15} className="text-petroleo/35" />
-                </div>
-              );
-            })}
-          </div>
-        </div>
+        <MapaMes r={r} perfil={perfil} />
       </section>
 
       {/* 4. Preço */}
       <section id="preco" className="wrap scroll-mt-6 pt-6">
         <CaixaPreco refEl={precoRef} comprar={comprar} />
+      </section>
+
+      {/* 10. Depoimentos */}
+      <section className="mt-10 bg-white py-10">
+        <div className="wrap">
+          <p className="rotulo text-center text-laranja">Quem já usa</p>
+          <h2 className="mt-1.5 text-center titulo">Casas que saíram do sufoco da cozinha</h2>
+          {prova.nota && (
+            <p className="mt-2 flex items-center justify-center gap-1.5 text-[14px] font-bold text-petroleo/70">
+              <Estrelas /> {prova.nota} {prova.pessoas && `· ${prova.pessoas} pessoas`}
+            </p>
+          )}
+        </div>
+        <Depoimentos />
       </section>
 
       {/* 5. Identificação */}
@@ -199,11 +176,14 @@ export function Oferta({ r, perfil }: { r: Respostas; perfil: PerfilId }) {
             </li>
           ))}
         </ul>
-        <div className="mt-5 rounded-[22px] bg-teal p-5 text-white">
+        <div className="mt-5 overflow-hidden rounded-[22px] bg-teal text-white">
+          {fotos.marmitas && <Image src={fotos.marmitas} alt="Marmitas prontas para congelar" width={1000} height={625} className="aspect-[16/10] w-full object-cover" />}
+          <div className="p-5">
           <p className="font-display text-[19px] font-black leading-snug">O problema não é falta de vontade. É falta de um plano feito para a sua casa.</p>
           <p className="mt-2 text-[15px] leading-relaxed text-white/85">
             Com o {marca.metodo}, você decide o mês inteiro de uma vez, compra só o necessário, cozinha em poucos dias e tem comida de verdade sempre à mão.
           </p>
+          </div>
         </div>
       </section>
 
@@ -283,10 +263,16 @@ export function Oferta({ r, perfil }: { r: Respostas; perfil: PerfilId }) {
         <p className="mt-1.5 text-center text-[11.5px] text-petroleo/45">*Cenário ilustrativo com preços médios. A economia real depende dos seus hábitos e da sua região.</p>
       </section>
 
+      {/* Chef */}
+      <section className="wrap pt-12">
+        <Chef />
+      </section>
+
       {/* 9. Como funciona */}
       <section className="wrap pt-12">
         <p className="rotulo text-center text-laranja">{marca.metodo}</p>
         <h2 className="mt-1.5 text-center titulo">Como o seu mês fica resolvido</h2>
+        {fotos.freezer && <Image src={fotos.freezer} alt="Freezer organizado com potes etiquetados" width={1000} height={625} className="mt-5 aspect-[16/10] w-full rounded-[22px] object-cover shadow-suave" />}
         <div className="relative mt-6 space-y-3 before:absolute before:bottom-6 before:left-[21px] before:top-6 before:w-0.5 before:bg-teal/20">
           {[
             [ClipboardList, 'Personalização', 'Seu cardápio foi montado com as suas respostas: porções, gostos, rotina e orçamento.'],
@@ -309,20 +295,6 @@ export function Oferta({ r, perfil }: { r: Respostas; perfil: PerfilId }) {
             );
           })}
         </div>
-      </section>
-
-      {/* 10. Depoimentos */}
-      <section className="mt-12 bg-white py-10">
-        <div className="wrap">
-          <p className="rotulo text-center text-laranja">Quem já usa</p>
-          <h2 className="mt-1.5 text-center titulo">Casas que saíram do sufoco da cozinha</h2>
-          {prova.nota && (
-            <p className="mt-2 flex items-center justify-center gap-1.5 text-[14px] font-bold text-petroleo/70">
-              <Estrelas /> {prova.nota} {prova.pessoas && `· ${prova.pessoas} pessoas`}
-            </p>
-          )}
-        </div>
-        <Depoimentos />
       </section>
 
       {/* 11. Para quem é */}
@@ -355,6 +327,9 @@ export function Oferta({ r, perfil }: { r: Respostas; perfil: PerfilId }) {
       {/* 13. Resumo + preço */}
       <section className="wrap pt-12">
         <h2 className="text-center titulo">Recapitulando o que você leva hoje</h2>
+        <div className="mt-5">
+          <KitPronto perfil={P.nome} compacto />
+        </div>
         <div className="cartao mt-5 p-4">
           <ul className="space-y-2">
             {[...entregaveis, ...bonus].map((it, i) => (
@@ -612,6 +587,141 @@ function PopupSaida({ perfil, onFechar, comprar }: { perfil: string; onFechar: (
             Não, prefiro continuar sem cardápio
           </button>
         </div>
+      </div>
+    </div>
+  );
+}
+
+/* ----------------------------------------------------- kit, mapa, chef */
+
+function KitPronto({ perfil, compacto = false }: { perfil: string; compacto?: boolean }) {
+  const itens: [string, string][] = [
+    [capas.cardapio, 'Cardápio'],
+    [capas.receitas, '150 receitas'],
+    [capas.lista, 'Lista de compras'],
+    [capas.congelamento, 'Congelamento'],
+  ];
+  return (
+    <div className={`padrao relative overflow-hidden rounded-[24px] px-3 ${compacto ? 'pb-4 pt-5' : 'pb-5 pt-6'}`}>
+      <div className="flex items-end justify-center">
+        {itens.map(([img, t], i) => (
+          <div
+            key={t}
+            className={`relative overflow-hidden rounded-xl bg-white shadow-livro ring-2 ring-white ${i === 1 ? 'z-10 w-[34%]' : 'w-[24%]'} ${i === 0 ? 'translate-x-3 -rotate-6' : i === 2 ? '-translate-x-2 rotate-3' : i === 3 ? '-translate-x-4 rotate-6' : ''}`}
+          >
+            <Image src={img} alt={t} width={300} height={440} className="aspect-[3/4.4] w-full object-cover object-top" />
+          </div>
+        ))}
+      </div>
+      {!compacto && (
+        <div className="mt-4 text-center">
+          <p className="inline-flex items-center gap-1.5 rounded-full bg-petroleo px-3.5 py-1.5 text-[13px] font-black text-white shadow-lg">
+            <Lock size={14} strokeWidth={2.6} /> Kit {perfil}: pronto, falta só liberar
+          </p>
+        </div>
+      )}
+    </div>
+  );
+}
+
+function MapaMes({ r, perfil }: { r: Respostas; perfil: PerfilId }) {
+  const m = mapaDoMes(r, perfil);
+  const cats = (Object.keys(m.contagem) as Cat[]).filter((c) => m.contagem[c] > 0).sort((a, b) => m.contagem[b] - m.contagem[a]);
+  return (
+    <div className="overflow-hidden rounded-[22px] bg-white shadow-suave ring-1 ring-petroleo/[.06]">
+      <div className="flex items-center justify-between bg-teal px-4 py-3 text-white">
+        <div>
+          <p className="text-[11px] font-extrabold uppercase tracking-[.14em] text-white/70">Prévia do seu plano</p>
+          <p className="font-display text-[17px] font-black leading-tight">Seu mês no freezer</p>
+        </div>
+        <CalendarDays size={26} className="text-white/80" />
+      </div>
+      <div className="p-4">
+        <p className="text-[13.5px] leading-snug text-petroleo/65">60 refeições distribuídas para a sua casa: cada quadrado é um dia, com o almoço e o jantar.</p>
+        <div className="mt-3 grid grid-cols-7 gap-1.5 text-center">
+          {DIAS.map((d, i) => (
+            <span key={i} className="text-[10.5px] font-extrabold text-petroleo/40">
+              {d}
+            </span>
+          ))}
+          {m.dias.map(([a, b], d) => {
+            const prep = m.preparo.includes(d + 1);
+            return (
+              <div key={d} className={`relative rounded-lg p-1 ${prep ? 'bg-laranja-bg ring-1 ring-laranja/50' : 'bg-creme-claro'}`}>
+                <span className="block text-[10px] font-extrabold leading-none text-petroleo/45">{d + 1}</span>
+                <span className="mt-1 flex justify-center gap-0.5">
+                  <i className="h-2.5 w-2.5 rounded-full" style={{ background: CATS[a].cor }} />
+                  <i className="h-2.5 w-2.5 rounded-full" style={{ background: CATS[b].cor }} />
+                </span>
+                {prep && <ChefHat size={11} className="absolute -right-1 -top-1 rounded-full bg-laranja p-[1px] text-white" />}
+              </div>
+            );
+          })}
+        </div>
+        <div className="mt-3 flex flex-wrap gap-x-3 gap-y-1.5">
+          {cats.map((c) => (
+            <span key={c} className="flex items-center gap-1.5 text-[12.5px] font-bold">
+              <i className="h-2.5 w-2.5 rounded-full" style={{ background: CATS[c].cor }} /> {CATS[c].t} · {m.contagem[c]}
+            </span>
+          ))}
+          <span className="flex items-center gap-1.5 text-[12.5px] font-bold text-laranja-escuro">
+            <ChefHat size={13} /> {m.preparo.length} dias de preparo
+          </span>
+        </div>
+      </div>
+      <div className="space-y-2 border-t border-petroleo/[.06] p-4">
+        {[
+          [ClipboardList, 'O prato de cada dia, com a receita'],
+          [ShoppingCart, 'Lista de compras das 4 semanas, com custo'],
+          [Flame, 'O que cozinhar em cada dia de preparo'],
+          [Boxes, 'Mapa do freezer para o seu espaço'],
+        ].map(([I, t]) => {
+          const Ic = I as typeof Lock;
+          return (
+            <div key={t as string} className="flex items-center gap-3 rounded-xl bg-creme-claro px-3 py-2.5">
+              <Ic size={18} className="shrink-0 text-teal" />
+              <span className="flex-1 text-[14px] font-bold">{t as string}</span>
+              <Lock size={15} className="text-petroleo/35" />
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
+const negrito = (t: string) => t.split(/\*\*(.+?)\*\*/g).map((x, i) => (i % 2 ? <b key={i} className="text-petroleo">{x}</b> : x));
+
+export function AvatarChef({ tamanho = 44, className = '' }: { tamanho?: number; className?: string }) {
+  return chef.foto ? (
+    <Image src={chef.foto} alt={chef.nome} width={tamanho * 2} height={tamanho * 2} className={`shrink-0 rounded-full object-cover ring-2 ring-white ${className}`} style={{ width: tamanho, height: tamanho }} />
+  ) : (
+    <span className={`grid shrink-0 place-items-center rounded-full bg-teal font-display font-black text-white ring-2 ring-white ${className}`} style={{ width: tamanho, height: tamanho, fontSize: tamanho * 0.36 }}>
+      {chef.nome.replace(/^Chef\s+/i, '').slice(0, 2)}
+    </span>
+  );
+}
+
+function Chef() {
+  return (
+    <div className="overflow-hidden rounded-[24px] bg-white shadow-suave ring-1 ring-petroleo/[.06]">
+      {chef.destaque && <Image src={chef.destaque} alt={`${chef.nome} na cozinha`} width={800} height={1000} className="aspect-[4/5] w-full object-cover" />}
+      <div className="p-5">
+        <p className="rotulo text-laranja">Quem criou o método</p>
+        <div className="mt-2 flex items-center gap-3">
+          {!chef.destaque && <AvatarChef tamanho={58} />}
+          <div>
+            <p className="font-display text-[24px] font-black leading-tight">{chef.nome}</p>
+            <p className="text-[13.5px] font-bold text-petroleo/55">{chef.curto}</p>
+          </div>
+        </div>
+        <div className="mt-4 space-y-3 text-[15px] leading-relaxed text-petroleo/75">
+          {chef.historia.map((p, i) => (
+            <p key={i}>{negrito(p)}</p>
+          ))}
+        </div>
+        <blockquote className="mt-4 rounded-2xl bg-teal-bg p-4 font-display text-[16.5px] font-black leading-snug text-teal-escuro">“{chef.citacao}”</blockquote>
+        <p className="mt-2 text-right font-display text-[15px] font-black text-petroleo/70">{chef.nome}</p>
       </div>
     </div>
   );

@@ -327,3 +327,66 @@ export function ajustes(r: Respostas): string[] {
   if (orc === 'ate500' || orc === '500-900') out.push('Ingredientes baratos e da estação');
   return out;
 }
+
+/* ------------------------------------------------ mapa do mês (prévia) */
+
+export type Cat = 'frango' | 'carne' | 'massas' | 'sopas' | 'marmitas' | 'vegetariano';
+export const CATS: Record<Cat, { t: string; cor: string }> = {
+  frango: { t: 'Frango', cor: '#F08A3C' },
+  carne: { t: 'Carne', cor: '#B94A33' },
+  massas: { t: 'Massas', cor: '#E3B23C' },
+  sopas: { t: 'Sopas e caldos', cor: '#6FA35A' },
+  marmitas: { t: 'Marmitas', cor: '#008A76' },
+  vegetariano: { t: 'Sem carne', cor: '#9CC7B8' },
+};
+const PESOS: Record<PerfilId, Record<Cat, number>> = {
+  economica: { frango: 4, carne: 2, massas: 2, sopas: 3, marmitas: 1, vegetariano: 1 },
+  corrida: { frango: 3, carne: 2, massas: 2, sopas: 2, marmitas: 3, vegetariano: 1 },
+  pratico: { frango: 3, carne: 2, massas: 2, sopas: 2, marmitas: 2, vegetariano: 1 },
+  equilibrado: { frango: 4, carne: 2, massas: 1, sopas: 3, marmitas: 3, vegetariano: 2 },
+  caseira: { frango: 3, carne: 3, massas: 2, sopas: 2, marmitas: 1, vegetariano: 1 },
+};
+
+/**
+ * Prévia do mês sem mostrar pratos: a distribuição de almoços e jantares por tipo de prato e os dias de preparo,
+ * calculados com o perfil e as respostas (gostos, restrições e rotina).
+ */
+export function mapaDoMes(r: Respostas, perfil: PerfilId) {
+  const w = { ...PESOS[perfil] };
+  for (const g of varios(r, 'gosta')) if (g in w) w[g as Cat] += 2;
+  if (varios(r, 'evita').includes('vermelha')) w.carne = 0;
+  const cats = Object.keys(w) as Cat[];
+  const soma = cats.reduce((s, c) => s + w[c], 0);
+  const total = 60;
+  const cont = Object.fromEntries(cats.map((c) => [c, Math.floor((total * w[c]) / soma)])) as Record<Cat, number>;
+  let falta = total - cats.reduce((s, c) => s + cont[c], 0);
+  for (const c of [...cats].sort((a, b) => w[b] - w[a])) if (falta-- > 0) cont[c]++;
+  const resto = { ...cont };
+  const refeicoes: Cat[] = [];
+  for (let i = 0; i < total; i++) {
+    const evitar = new Set([refeicoes[i - 1], refeicoes[i - 2]]);
+    const ord = [...cats].filter((c) => resto[c] > 0).sort((a, b) => resto[b] - resto[a]);
+    const c = ord.find((x) => !evitar.has(x)) ?? ord[0];
+    refeicoes.push(c);
+    resto[c]--;
+  }
+  const rot = um(r, 'rotina');
+  const preparo = rot === 'alguns' ? [3, 7, 10, 14, 17, 21, 24, 28] : rot === 'zero' ? [7, 21] : [7, 14, 21, 28];
+  return { dias: Array.from({ length: 30 }, (_, d) => [refeicoes[d * 2], refeicoes[d * 2 + 1]] as [Cat, Cat]), contagem: cont, preparo };
+}
+
+/** Resumo das respostas: "Feito para..." */
+export function feitoPara(r: Respostas): string[] {
+  const p = um(r, 'pessoas');
+  const out = [p === '1' ? '1 pessoa' : p === '2' ? '2 pessoas' : p === '5+' ? '5 ou mais pessoas' : '3 a 4 pessoas'];
+  const est = ({ caseira: 'comida caseira', leve: 'comida leve', fit: 'mais proteína', variado: 'cardápio variado' } as Record<string, string>)[um(r, 'estilo')];
+  if (est) out.push(est);
+  const orc = ({ ate500: 'mercado até R$ 500', '500-900': 'mercado de R$ 500 a 900', '900-1400': 'mercado de R$ 900 a 1.400', '1400+': 'mercado acima de R$ 1.400' } as Record<string, string>)[um(r, 'orcamento')];
+  if (orc) out.push(orc);
+  const rot = ({ fds: 'cozinha no fim de semana', alguns: 'cozinha em alguns dias', cansada: 'rotina cansativa', zero: 'quase sem tempo' } as Record<string, string>)[um(r, 'rotina')];
+  if (rot) out.push(rot);
+  const fz = ({ pequeno: 'freezer pequeno', medio: 'freezer médio', grande: 'freezer grande' } as Record<string, string>)[um(r, 'freezer')];
+  if (fz) out.push(fz);
+  if (um(r, 'cozinha') === 'iniciante') out.push('iniciante na cozinha');
+  return out;
+}

@@ -20,6 +20,17 @@ export const reservaMinutos = 15;
 export const valorBR = (n: number) => (Number.isInteger(n) ? String(n) : n.toFixed(2).replace('.', ','));
 export const brl = (n: number) => `R$ ${valorBR(n)}`;
 
+/**
+ * Capas dos materiais (retrato 3:4). Enquanto não existirem, usa as imagens da identidade visual.
+ * Quando os PDFs ficarem prontos, troque pelas capas reais (public/img/capas/...).
+ */
+export const capas = {
+  receitas: '/img/marca/livro.webp',
+  cardapio: '/img/marca/cardapio.webp',
+  lista: '/img/marca/lista.webp',
+  congelamento: '/img/marca/potes.webp',
+};
+
 export type Item = { id: string; titulo: string; desc: string; valor: number; img?: string; itens?: string[] };
 
 export const entregaveis: Item[] = [
@@ -28,7 +39,7 @@ export const entregaveis: Item[] = [
     titulo: '150 Receitas Práticas, Saudáveis e Econômicas para Congelar',
     desc: 'Todas testadas para congelar e continuar gostosas, com rendimento, tempo de freezer e como reaquecer.',
     valor: 37,
-    img: '/img/marca/livro.webp',
+    img: capas.receitas,
     itens: ['30 de frango', '25 de carne', '20 massas', '25 marmitas', '15 sopas e caldos', '15 acompanhamentos', '10 vegetarianas', '10 tradicionais'],
   },
   {
@@ -36,14 +47,14 @@ export const entregaveis: Item[] = [
     titulo: 'Meu Cardápio Personalizado de 30 Dias',
     desc: 'Almoço e jantar para o mês inteiro, montados para o seu perfil, com o dia de preparo e o dia de comer cada prato.',
     valor: 47,
-    img: '/img/marca/cardapio.webp',
+    img: capas.cardapio,
   },
   {
     id: 'lista',
     titulo: 'Lista de Compras Inteligente',
     desc: '4 listas semanais + a lista do mês, por seção do mercado e com estimativa de custo. Você compra só o que vai usar.',
     valor: 27,
-    img: '/img/marca/lista.webp',
+    img: capas.lista,
   },
   {
     id: 'preparo',
@@ -56,7 +67,7 @@ export const entregaveis: Item[] = [
     titulo: 'Manual do Congelamento Perfeito',
     desc: 'Como congelar, quanto tempo dura, como descongelar e reaquecer para a comida ficar com cara de feita na hora.',
     valor: 17,
-    img: '/img/marca/potes.webp',
+    img: capas.congelamento,
   },
 ];
 
@@ -102,3 +113,30 @@ export const faq: { p: string; r: string }[] = [
   { p: 'Tem mensalidade?', r: `Não. É pagamento único de ${brl(preco)}, sem mensalidade e sem renovação automática. O acesso é para sempre.` },
   { p: 'E se eu não gostar?', r: `Você tem ${garantiaDias} dias de garantia. Se achar que não é para você, pede o reembolso dentro desse prazo e recebe 100% do valor de volta, sem perguntas.` },
 ];
+
+/**
+ * Especialista (personagem da marca). Fotos em /public/img/chef/ (prompts em docs/PROMPTS-IMAGENS.md).
+ * Autoridade pela experiência. Não atribua formação que ela não tem (nutricionista, escola de gastronomia).
+ * Foto vazia = a página mostra as iniciais no lugar (nada quebra).
+ */
+export const chef = {
+  nome: 'Chef Ju',
+  completo: 'Juliana Prado',
+  papel: 'Criadora do Método do Cardápio Sob Medida',
+  curto: 'Cozinheira e mãe de 2 · 12 anos cozinhando para congelar',
+  foto: '', // retrato 1:1 (avatar)
+  destaque: '', // vertical 4:5, na cozinha com os potes
+  citacao: 'Ninguém precisa cozinhar todo dia. Precisa de um plano que caiba na própria casa.',
+  historia: [
+    'Durante anos eu fui aquela mãe que chegava em casa às 19h, cansada, abria a geladeira e não tinha nada pronto. **O delivery virava rotina** e o dinheiro ia embora sem eu perceber.',
+    'Comecei a cozinhar aos domingos e congelar. No começo errei muito: arroz empapado, molho que talhava, pote misterioso no fundo do freezer. Fui testando **receita por receita**, anotando o que congelava bem, quanto tempo durava e o jeito certo de reaquecer.',
+    'Depois vieram as encomendas de marmitas congeladas para vizinhas e amigas, cada casa com uma rotina, um orçamento e um gosto diferente. Foi aí que nasceu o **Método do Cardápio Sob Medida**: um plano montado para a casa de cada pessoa, e não um cardápio genérico.',
+    'Hoje eu cozinho poucos dias no mês e tenho comida de verdade todos os dias. **É isso que eu quero para você.**',
+  ],
+};
+
+/** Fotos de comida (prompts em docs/PROMPTS-IMAGENS.md). Vazio = a seção aparece sem foto. */
+export const fotos = {
+  freezer: '', // freezer organizado com potes etiquetados (16:10)
+  marmitas: '', // marmitas montadas na bancada (16:10)
+};
