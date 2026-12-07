@@ -6,20 +6,74 @@ const TROCA = { lactose: 'Sem lactose', vermelha: 'Sem carne vermelha', porco: '
 const meses = (m) => (m === 1 ? '1 mês' : `${m} meses`);
 const porcoes = (r) => r.rend || `${r.p} porções`;
 
-export const capaLivro = ({ titulo, sub, foto, faixa, selo }) => `<section class="pg" style="background:${C.cremeCl}">
-  <img src="${img(foto)}" style="position:absolute;inset:0;width:148mm;height:210mm;object-fit:cover"/>
-  <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(21,36,48,.05) 30%,rgba(21,36,48,.55) 58%,rgba(21,36,48,.94) 82%)"></div>
-  <div style="position:absolute;left:12mm;top:11mm;display:flex;align-items:center;gap:2.4mm;background:#fffffff2;border-radius:10mm;padding:1.6mm 4mm 1.6mm 2.4mm;box-shadow:0 1mm 3mm rgba(0,0,0,.15)">
-    <img src="${img('logo-icone.png')}" style="height:7.5mm"/><span style="font-weight:900;font-size:9.5pt;line-height:1;color:${C.petroleo}">Menu no<br><span style="color:${C.teal}">Freezer</span></span></div>
-  ${selo ? `<div style="position:absolute;right:11mm;top:10mm;width:27mm;height:27mm;border-radius:50%;background:${C.laranja};color:#fff;display:grid;place-items:center;text-align:center;font-weight:900;line-height:1;box-shadow:0 1.4mm 4mm rgba(0,0,0,.25);transform:rotate(8deg)"><div><div style="font-size:19pt">${selo[0]}</div><div style="font-size:6.4pt;letter-spacing:.08em;margin-top:.8mm">${selo[1]}</div></div></div>` : ''}
-  <div style="position:absolute;left:12mm;right:12mm;bottom:20mm;color:#fff">
-    <p style="font-weight:900;font-size:7.4pt;letter-spacing:.24em;text-transform:uppercase;color:${C.mel}">${faixa}</p>
-    <h1 style="color:#fff;font-size:30pt;line-height:1;margin-top:2mm;letter-spacing:-.025em">${titulo}</h1>
-    <p style="margin-top:3mm;font-size:10pt;line-height:1.45;color:#ffffffe6;font-weight:600">${sub}</p>
+/**
+ * Capa editorial. titulo aceita <br> e [palavra] para o destaque com pincelada.
+ * itens: até 3 pares [icone, texto] da faixa "o que tem dentro". cor: cor de acento do documento.
+ * kicker: frase manuscrita acima do título. pos: object-position da foto.
+ */
+export const capaLivro = ({ titulo, sub, foto, faixa, selo, itens = [], cor = C.laranja, kicker = 'feito pela Chef Ju', pos = 'center 35%' }) => {
+  const tit = titulo.replace(/\[(.+?)\]/g, `<span class="cv-hl"><span>$1</span><svg viewBox="0 0 200 24" preserveAspectRatio="none"><path d="M3 15 C40 6 90 20 130 11 S185 8 197 13 L196 21 C150 17 100 24 60 20 S12 22 4 22Z" fill="${C.mel}"/></svg></span>`);
+  const pontos = Array.from({ length: 30 }, (_, i) => `<circle cx="${(i % 6) * 9 + 3}" cy="${Math.floor(i / 6) * 9 + 3}" r="1.3"/>`).join('');
+  return `<section class="pg cv" style="background:${C.cremeCl};--cv:${cor}">
+  <div class="cv-foto"><img src="${img(foto)}" style="object-position:${pos}"/></div>
+  <div class="cv-veu"></div>
+  <svg class="cv-onda" viewBox="0 0 600 70" preserveAspectRatio="none">
+    <path d="M0 34 C110 8 210 52 330 30 S520 2 600 22 V70 H0Z" fill="${cor}" opacity=".9"/>
+    <path d="M0 44 C130 22 240 62 360 42 S530 22 600 36 V70 H0Z" fill="${C.cremeCl}"/>
+  </svg>
+  <div class="cv-logo"><img src="${img('logo-icone.png')}"/><span>Menu no<br><b>Freezer</b></span></div>
+  ${selo ? `<div class="cv-selo"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="${cor}"/><circle cx="50" cy="50" r="41" fill="none" stroke="#fff" stroke-width="1.4" stroke-dasharray="3 3" opacity=".85"/></svg><div><b>${selo[0]}</b><span>${selo[1]}</span></div></div>` : ''}
+  <svg class="cv-pontos" viewBox="0 0 54 45" fill="${cor}" opacity=".35">${pontos}</svg>
+  <div class="cv-txt">
+    <p class="cv-faixa"><i></i>${faixa}</p>
+    <p class="pincel cv-kicker">${kicker}</p>
+    <h1>${tit}</h1>
+    <p class="cv-sub">${sub}</p>
+    ${itens.length ? `<div class="cv-itens">${itens.map(([ic, t]) => `<div><span>${icone(ic, '#fff')}</span><p>${t}</p></div>`).join('')}</div>` : ''}
   </div>
-  <div style="position:absolute;left:0;right:0;bottom:0;height:11mm;background:${C.teal};display:flex;align-items:center;justify-content:space-between;padding:0 12mm;color:#fff;font-size:6.6pt;font-weight:800;letter-spacing:.06em">
-    <span>Método do Cardápio Sob Medida · Chef Ju</span><span style="opacity:.85">Uso pessoal · proibida a distribuição</span></div>
+  <div class="cv-pe">
+    <div class="cv-ass"><img src="${img('chef-retrato.webp')}"/><span>por <b>Chef Ju</b><br>Método do Cardápio Sob Medida</span></div>
+    <span class="cv-uso">Uso pessoal<br>proibida a distribuição</span>
+  </div>
 </section>`;
+};
+
+export const CSS_CAPA = /* css */ `
+.cv{overflow:hidden}
+.cv-foto{position:absolute;left:0;top:0;width:148mm;height:121mm;overflow:hidden}
+.cv-foto img{width:100%;height:100%;object-fit:cover}
+.cv-veu{position:absolute;left:0;top:0;width:148mm;height:34mm;background:linear-gradient(180deg,rgba(21,36,48,.45),rgba(21,36,48,0))}
+.cv-onda{position:absolute;left:0;top:105mm;width:148mm;height:17mm;display:block}
+.cv-logo{position:absolute;left:11mm;top:10mm;display:flex;align-items:center;gap:2.2mm;background:#fffffff5;border-radius:10mm;padding:1.5mm 4mm 1.5mm 2.2mm;box-shadow:0 1mm 3mm rgba(0,0,0,.18)}
+.cv-logo img{height:7.2mm}
+.cv-logo span{font-weight:900;font-size:9.2pt;line-height:1;color:${C.petroleo}}
+.cv-logo b{color:${C.teal}}
+.cv-selo{position:absolute;right:10mm;top:93mm;width:30mm;height:30mm;transform:rotate(-8deg);filter:drop-shadow(0 1.2mm 2.4mm rgba(0,0,0,.28));z-index:3}
+.cv-selo svg{position:absolute;inset:0;width:100%;height:100%}
+.cv-selo div{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;text-align:center;line-height:1}
+.cv-selo b{font-weight:900;font-size:20pt;letter-spacing:-.03em}
+.cv-selo span{font-weight:900;font-size:6.2pt;letter-spacing:.14em;margin-top:.9mm}
+.cv-pontos{position:absolute;right:10mm;bottom:19mm;width:19mm;height:16mm}
+.cv-txt{position:absolute;left:12mm;right:12mm;top:122mm}
+.cv-faixa{display:flex;align-items:center;gap:2mm;font-weight:900;font-size:6.6pt;letter-spacing:.22em;text-transform:uppercase;color:${C.petroleo}99}
+.cv-faixa i{width:7mm;height:.6mm;border-radius:1mm;background:var(--cv)}
+.cv-kicker{font-size:13pt;color:var(--cv);margin-top:2.4mm;line-height:1;filter:brightness(.88)}
+.cv h1{font-size:30pt;line-height:1;letter-spacing:-.03em;color:${C.petroleo};margin-top:1.4mm;max-width:104mm}
+.cv-hl{position:relative;display:inline-block;z-index:0}
+.cv-hl svg{position:absolute;left:-1.2mm;right:-1.2mm;bottom:-.6mm;height:4.6mm;width:calc(100% + 2.4mm);z-index:-1}
+.cv-sub{margin-top:2.8mm;font-size:9.2pt;line-height:1.48;color:${C.petroleo}d0;font-weight:600;max-width:112mm}
+.cv-itens{display:flex;gap:2mm;margin-top:3.6mm}
+.cv-itens>div{flex:1;display:flex;align-items:center;gap:1.8mm;background:#fff;border:.3mm solid ${C.cremeEsc};border-radius:2.6mm;padding:1.6mm 2mm}
+.cv-itens span{flex-shrink:0;width:6.4mm;height:6.4mm;border-radius:50%;background:var(--cv);display:grid;place-items:center}
+.cv-itens .icn{width:3.6mm;height:3.6mm;vertical-align:0}
+.cv-itens p{font-size:6.8pt;line-height:1.2;font-weight:800;color:${C.petroleo}}
+.cv-pe{position:absolute;left:0;right:0;bottom:0;height:14mm;background:${C.petroleo};display:flex;align-items:center;justify-content:space-between;padding:0 12mm;color:#fff}
+.cv-pe::before{content:'';position:absolute;left:0;right:0;top:0;height:1mm;background:linear-gradient(90deg,${C.teal} 0 33%,${C.laranja} 33% 66%,${C.mel} 66%)}
+.cv-ass{display:flex;align-items:center;gap:2.2mm;font-size:6.6pt;line-height:1.3;color:#ffffffcc;font-weight:700}
+.cv-ass b{color:#fff;font-weight:900}
+.cv-ass img{width:8.4mm;height:8.4mm;border-radius:50%;object-fit:cover;border:.5mm solid ${C.mel}}
+.cv-uso{font-size:5.8pt;line-height:1.35;text-align:right;letter-spacing:.06em;text-transform:uppercase;color:#ffffff88;font-weight:800}
+`;
 
 function paginaReceita(r, n) {
   const cat = CAT[r.cat];
@@ -84,7 +138,7 @@ export function livro() {
     for (const r of c.recs) r.pg = n++;
   }
 
-  pags.push(capaLivro({ titulo: `${total} Receitas<br>para Congelar`, sub: 'Práticas, saudáveis e econômicas. Cada uma com rendimento, tempo de freezer e o jeito certo de reaquecer.', foto: 'capa-livro.jpg', faixa: 'Menu no Freezer · Livro de receitas', selo: [String(total), 'RECEITAS'] }));
+  pags.push(capaLivro({ titulo: `${total} Receitas<br>para [Congelar]`, sub: 'Práticas, saudáveis e econômicas. Cada uma com rendimento, tempo de freezer e o jeito certo de reaquecer.', foto: 'capa-livro.jpg', faixa: 'Livro de receitas', selo: [String(total), 'RECEITAS'], kicker: 'o caderno da Chef Ju', cor: C.laranja, itens: [['livro', '8 capítulos, do frango às sopas'], ['floco', 'Tempo de freezer em cada uma'], ['troca', 'Trocas para restrições']] }));
 
   pags.push(pagina(`
     <img class="foto" src="${img('chef-livro.webp')}" style="height:74mm;object-position:center 28%"/>
@@ -151,7 +205,7 @@ export function livro() {
   return pags;
 }
 
-export const CSS_LIVRO = /* css */ `
+export const CSS_LIVRO = CSS_CAPA + /* css */ `
 .sumario{columns:2;column-gap:5mm;font-size:7.1pt;line-height:1.32}
 .sumario .sm{display:flex;gap:1.4mm;break-inside:avoid;margin:0 0 .55mm}
 .sumario .sm b{min-width:5mm;color:${C.petroleo}80;font-weight:800}

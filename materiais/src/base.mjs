@@ -133,6 +133,14 @@ const P = {
   nivel: '<path d="M5 20V14M10 20V10M15 20V6M20 20V3"/>',
   pote: '<rect x="4" y="9" width="16" height="11" rx="2.5"/><path d="M3 9h18M8 6h8"/>',
   check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+  livro: '<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/>',
+  calendario: '<rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
+  carrinho: '<path d="M3 4h2.5l2.2 11h10.8l2-8H6.6"/><circle cx="9" cy="19.5" r="1.5"/><circle cx="17" cy="19.5" r="1.5"/>',
+  etiqueta: '<path d="M3 12.2V4.5A1.5 1.5 0 0 1 4.5 3h7.7l8.8 8.8-9.2 9.2z"/><circle cx="8" cy="8" r="1.5"/>',
+  folha: '<path d="M5 19c0-9 5.5-14 15-15-1 9.5-6 15-15 15z"/><path d="M5 19l8-8"/>',
+  troca: '<path d="M4 8h13l-3.5-3.5M20 16H7l3.5 3.5"/>',
+  estrela: '<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>',
+  lista: '<path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6h.01M4 12h.01M4 18h.01"/>',
 };
 export const icone = (n, cor = 'currentColor') => `<svg class="icn" viewBox="0 0 24 24" fill="none" stroke="${cor}" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">${P[n]}</svg>`;
 

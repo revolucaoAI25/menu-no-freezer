@@ -322,7 +322,7 @@ export function ajustes(r: Respostas): string[] {
   if (um(r, 'cozinha') === 'iniciante') out.push('Receitas passo a passo para iniciantes');
   const fz = um(r, 'freezer');
   if (fz === 'pequeno') out.push('Porções planas que cabem em freezer pequeno');
-  if (fz === 'grande') out.push('Estoque para o mês inteiro');
+  if (fz === 'grande') out.push('Opção de adiantar 2 semanas num só preparo');
   const orc = um(r, 'orcamento');
   if (orc === 'ate500' || orc === '500-900') out.push('Ingredientes baratos e da estação');
   return out;
@@ -371,7 +371,8 @@ export function mapaDoMes(r: Respostas, perfil: PerfilId) {
     resto[c]--;
   }
   const rot = um(r, 'rotina');
-  const preparo = rot === 'alguns' ? [3, 7, 10, 14, 17, 21, 24, 28] : rot === 'zero' ? [7, 21] : [7, 14, 21, 28];
+  // igual ao cardápio em PDF: 1 dia de preparo por semana; quem cozinha em alguns dias usa o Dia A e o Dia B (noite do 2º dia)
+  const preparo = rot === 'alguns' ? [2, 7, 9, 14, 16, 21, 23, 28] : [7, 14, 21, 28];
   return { dias: Array.from({ length: 30 }, (_, d) => [refeicoes[d * 2], refeicoes[d * 2 + 1]] as [Cat, Cat]), contagem: cont, preparo };
 }
 

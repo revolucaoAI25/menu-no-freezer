@@ -15,7 +15,7 @@ const fim = (titulo, texto, n, foto = 'chef-destaque.webp') =>
 export function substituicoes() {
   const p = [];
   let n = 1;
-  p.push(capaLivro({ titulo: 'Guia de<br>Substituições<br>Econômicas', sub: 'Faltou um ingrediente, está caro ou alguém em casa não pode comer? Troque sem errar a receita.', foto: 'cap/cap-sopas.jpg', faixa: 'Menu no Freezer · Bônus 1', selo: ['B1', 'BÔNUS'] }));
+  p.push(capaLivro({ titulo: 'Guia de<br>Substituições<br>[Econômicas]', sub: 'Faltou um ingrediente, está caro ou alguém em casa não pode comer? Troque sem errar a receita.', foto: 'cap/cap-sopas.jpg', faixa: 'Bônus 1', selo: ['B1', 'BÔNUS'], kicker: 'faltou? tem troca', cor: '#6FA35A', itens: [['troca', 'Trocas que dão certo'], ['carrinho', 'Opções mais baratas'], ['check', 'Para cada restrição']] }));
   n++;
 
   p.push(pagina(`
@@ -165,7 +165,7 @@ const etiqueta = (cor, titulo = '', cat = '') => `<div class="et" style="--ac:${
 export function etiquetas() {
   const p = [];
   let n = 1;
-  p.push(capaLivro({ titulo: 'Kit de<br>Etiquetas<br>para Freezer', sub: 'Etiquetas coloridas por tipo de prato, já com os campos certos. Imprima, recorte e cole: você acha tudo no freezer em segundos.', foto: 'freezer.webp', faixa: 'Menu no Freezer · Bônus 2', selo: ['B2', 'BÔNUS'] }));
+  p.push(capaLivro({ titulo: 'Kit de<br>Etiquetas<br>para [Freezer]', sub: 'Etiquetas coloridas por tipo de prato, já com os campos certos. Imprima, recorte e cole: você acha tudo no freezer em segundos.', foto: 'chef-destaque.webp', pos: 'center 30%', faixa: 'Bônus 2', selo: ['B2', 'BÔNUS'], kicker: 'imprima, recorte e cole', cor: '#C45A8A', itens: [['etiqueta', 'Cores por tipo de prato'], ['lista', 'Já preenchidas e em branco'], ['pote', 'Inventário do freezer']] }));
   n++;
 
   p.push(pagina(`
@@ -277,7 +277,7 @@ const recTempero = ([t, tipo, rend, fz, ing, prep, usar], i) => `<div class="tp"
 export function temperos() {
   const p = [];
   let n = 1;
-  p.push(capaLivro({ titulo: '20 Temperos<br>e Marinadas<br>Caseiras', sub: 'Caldos, bases, temperos secos e marinadas para congelar em porções. Comida com gosto de casa e sem tablete de caldo.', foto: 'cap/cap-veg.jpg', faixa: 'Menu no Freezer · Bônus 3', selo: ['20', 'RECEITAS'] }));
+  p.push(capaLivro({ titulo: '20 Temperos<br>e Marinadas<br>[Caseiras]', sub: 'Caldos, bases, temperos secos e marinadas para congelar em porções. Comida com gosto de casa e sem tablete de caldo.', foto: 'cap/cap-veg.jpg', faixa: 'Bônus 3', selo: ['20', 'RECEITAS'], kicker: 'o segredo do sabor', cor: '#8A5A3B', itens: [['folha', 'Caldos e bases'], ['estrela', 'Temperos secos'], ['floco', 'Porções em cubos']] }));
   n++;
   p.push(pagina(`
     ${cabeca('Antes de começar', 'O sabor da comida congelada vem daqui', 'Um bom caldo e um bom tempero fazem o prato chegar do freezer à mesa com gosto de feito na hora. Faça 2 ou 3 destas receitas num dia de preparo e tenha tempero pronto o mês todo.')}
@@ -301,7 +301,7 @@ export function temperos() {
 export function freezerOrganizado() {
   const p = [];
   let n = 1;
-  p.push(capaLivro({ titulo: 'Guia do<br>Freezer<br>Organizado', sub: 'Arrume o freezer para caber o mês inteiro, achar tudo em segundos e nunca mais jogar comida esquecida fora.', foto: 'marmitas.webp', faixa: 'Menu no Freezer · Bônus 4', selo: ['B4', 'BÔNUS'] }));
+  p.push(capaLivro({ titulo: 'Guia do<br>Freezer<br>[Organizado]', sub: 'Arrume o freezer para caber o mês inteiro, achar tudo em segundos e nunca mais jogar comida esquecida fora.', foto: 'marmitas.webp', faixa: 'Bônus 4', selo: ['B4', 'BÔNUS'], kicker: 'tudo à vista, nada perdido', cor: C.teal, itens: [['pote', 'Mapa por gavetas'], ['etiqueta', 'Sistema de cores'], ['calendario', 'Primeiro que entra, sai']] }));
   n++;
 
   p.push(pagina(`

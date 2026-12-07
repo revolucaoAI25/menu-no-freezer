@@ -17,7 +17,7 @@ const caixa = (cor, titulo, corpo) => `<div class="box ${cor}"><h3 style="margin
 export function guiaPreparo() {
   const p = [];
   let n = 1;
-  p.push(capaLivro({ titulo: 'Guia de Preparo<br>Otimizado', sub: 'A ordem certa para cozinhar a semana inteira em uma manhã: o que começa primeiro, o que roda sozinho e como sair da cozinha com tudo congelado.', foto: 'chef-preparo.jpg', faixa: 'Menu no Freezer · Guia de preparo', selo: ['1', 'MANHÃ'] }));
+  p.push(capaLivro({ titulo: 'Guia de Preparo<br>[Otimizado]', sub: 'A ordem certa para cozinhar a semana inteira em uma manhã: o que começa primeiro, o que roda sozinho e como sair da cozinha com tudo congelado.', foto: 'chef-preparo.jpg', pos: 'center 30%', faixa: 'Guia de preparo', selo: ['1', 'MANHÃ'], kicker: 'a semana pronta em poucas horas', cor: C.teal, itens: [['relogio', 'Linha do tempo da manhã'], ['lista', 'Ordem certa das panelas'], ['pote', 'Esfriar e porcionar']] }));
   n++;
 
   p.push(pagina(`
@@ -176,7 +176,7 @@ export function guiaPreparo() {
 export function manualCongelamento() {
   const p = [];
   let n = 1;
-  p.push(capaLivro({ titulo: 'Manual do<br>Congelamento<br>Perfeito', sub: 'Como congelar, descongelar e reaquecer para a comida sair do freezer com gosto de feita na hora. E com segurança.', foto: 'freezer.webp', faixa: 'Menu no Freezer · Manual do congelamento', selo: ['−18', '°C'] }));
+  p.push(capaLivro({ titulo: 'Manual do<br>Congelamento<br>[Perfeito]', sub: 'Como congelar, descongelar e reaquecer para a comida sair do freezer com gosto de feita na hora. E com segurança.', foto: 'freezer.webp', faixa: 'Manual do congelamento', selo: ['−18', '°C'], kicker: 'gosto de comida feita na hora', cor: '#4F86B5', itens: [['floco', 'Tabela de tempos no freezer'], ['chama', 'Como reaquecer cada prato'], ['check', 'Regras de segurança']] }));
   n++;
 
   p.push(pagina(`

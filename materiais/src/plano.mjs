@@ -4,14 +4,14 @@
 // para 4 pessoas, então cada prato aparece 2 vezes na semana (14 refeições). O prato D fecha um jantar.
 // Acompanhamentos (arroz, feijão, purê…) são feitos no mesmo dia de preparo.
 // Prático para 1 ou 2 pessoas: tudo pela metade (fator 0,5).
-import { C, CAT, cabeca, callout, chefDiz, esc, img, lista, md, pagina, tabela } from './base.mjs';
+import { C, CAT, cabeca, callout, chefDiz, esc, icone, img, lista, md, pagina, tabela } from './base.mjs';
 import { ING, SECOES } from './ingredientes.mjs';
 import { capaLivro } from './livro.mjs';
 import { partes, porId } from './receitas/index.mjs';
 
 export const PLANOS = {
   economica: {
-    nome: 'Família Econômica', fator: 1, pessoas: '4 pessoas', capa: 'cap/cap-acomp.jpg',
+    nome: 'Família Econômica', fator: 1, pessoas: '4 pessoas', capa: 'cap/cap-frango.jpg',
     resumo: 'Pratos que rendem muito, com ingredientes baratos que se repetem de forma inteligente na lista de compras: nada sobra, nada estraga.',
     foco: ['Ingredientes que rendem', 'Aproveitamento total', 'Porções família'],
     semanas: [
@@ -44,7 +44,7 @@ export const PLANOS = {
     ],
   },
   equilibrado: {
-    nome: 'Alimentação Equilibrada', fator: 1, pessoas: '4 pessoas', capa: 'cap/cap-veg.jpg',
+    nome: 'Alimentação Equilibrada', fator: 1, pessoas: '4 pessoas', capa: 'rec/mm-frango-legumes-integral.jpg',
     resumo: 'Pratos leves e nutritivos, com proteína, legumes e menos gordura, montados para você comer bem sem depender de força de vontade.',
     foco: ['Mais proteína e legumes', 'Menos fritura', 'Marmitas montadas'],
     semanas: [
@@ -257,13 +257,60 @@ const chipCat = (id) => {
 
 const linhaRec = (id, extra = '') => `<li>${chipCat(id)}<span class="cp-t">${esc(curto(id))}${extra}</span></li>`;
 
+function paginasAjustes(P, meia, n0) {
+  const pratos = P.semanas.flatMap((s) => [...s.al, ...s.ja]);
+  const conta = (k) => pratos.filter((id) => trocasReais(id).some(([kk]) => kk === k)).length;
+  const qtd = (k) => { const c = conta(k); return c ? `Neste cardápio, **${c} ${c === 1 ? 'prato tem' : 'pratos têm'} troca** na página "Trocas para a sua casa" da semana.` : 'Neste cardápio, nenhum prato precisa de troca.'; };
+  const pess = meia
+    ? [['1 pessoa', 'Meia receita', '4 potes de 1 porção', 'Só as Semanas 1 e 2 neste mês*'], ['2 pessoas', 'Meia receita', '2 potes de 2 porções', 'Como está'], ['3 ou 4', 'Receita inteira', '2 potes de 4 porções', 'Dobre as quantidades'], ['5 ou mais', 'Receita × 1,5', '2 potes de 6 porções', 'Multiplique por 3']]
+    : [['1 pessoa', 'Meia receita', '4 potes de 1 porção', 'Só as Semanas 1 e 2, pela metade*'], ['2 pessoas', 'Meia receita', '2 potes de 2 porções', 'Divida por 2'], ['3 ou 4', 'Receita inteira', '2 potes de 4 porções', 'Como está'], ['5 ou mais', 'Receita × 1,5', '2 potes de 6 porções', 'Multiplique por 1,5']];
+  const p1 = pagina(`
+    ${cabeca('Feito para a sua casa', 'Ajustes conforme o seu quiz', 'O seu cardápio foi escolhido pelo perfil da sua casa. Aqui estão os ajustes finos de cada resposta do quiz: ache a sua linha e siga.')}
+    <div><p class="rt">${icone('pessoas', C.teal)} Quantas pessoas comem</p>
+    ${tabela(['Sua casa', 'Faça', 'Congele em', 'Lista de compras'], pess.map(([a, b, c, d]) => [`<b>${a}</b>`, b, c, d]))}
+    <p class="small" style="margin-top:1.2mm">* Para 1 pessoa, cada prato rende 4 refeições: faça as Semanas 1 e 2 neste mês e as Semanas 3 e 4 no próximo. Arroz, óleo e temperos de pacote quase nunca mudam: confira em casa antes de comprar a mais.</p></div>
+    <div><p class="rt">${icone('check', C.teal)} O que alguém em casa não come</p>
+    <div class="aj">
+      <div><span class="chip k-teal">Sem lactose</span><p>${md(qtd('lactose'))} Leite, creme e queijos sem lactose funcionam na mesma medida.</p></div>
+      <div><span class="chip k-lar">Sem carne vermelha</span><p>${md(qtd('vermelha'))} Frango na mesma quantidade, cozinhando um pouco menos.</p></div>
+      <div><span class="chip k-lar">Sem porco</span><p>${md(qtd('porco'))} Bacon, linguiça e calabresa saem ou viram frango defumado ou peito de peru.</p></div>
+      <div><span class="chip k-mel">Sem pimenta</span><p>Toda pimenta das receitas é opcional: deixe de fora, sem trocar nada. Sirva à parte para quem gosta.</p></div>
+      <div><span class="chip k-suave">Cebola aparente</span><p>Bata a cebola no liquidificador com 2 colheres de água ou rale fino. Ela some no molho e o sabor fica.</p></div>
+      <div><span class="chip k-escuro">Alergias</span><p>Confira o rodapé de cada receita no livro e o <b>Guia de Substituições</b> (bônus).</p></div>
+    </div></div>`, { n: n0, cls: 'cd' });
+  const p2 = pagina(`
+    ${cabeca('Feito para a sua casa', 'Freezer, rotina e experiência')}
+    <div><p class="rt">${icone('floco', C.teal)} Tamanho do freezer</p>
+    <div class="aj aj3">
+      <div><span class="chip k-teal">Pequeno</span><p>Congele em <b>sacos achatados</b> e guarde de pé, como livros. Se não couber, divida o preparo em 2 dias (veja a página do dia de preparo).</p></div>
+      <div><span class="chip k-teal">Médio</span><p>A semana inteira cabe: <b>${meia ? '14 potes de 2 porções' : '14 potes de 4 porções'}</b> mais as bases. Siga o cardápio como está.</p></div>
+      <div><span class="chip k-teal">Grande</span><p>Pode <b>adiantar 2 semanas</b> num só dia: faça o preparo da Semana 1 e da Semana 2 juntos e ganhe um fim de semana livre.</p></div>
+    </div>
+    <p class="small" style="margin-top:1.2mm">O <b>Guia do Freezer Organizado</b> (bônus) tem o mapa de gavetas para cada tamanho.</p></div>
+    <div><p class="rt">${icone('calendario', C.teal)} Sua rotina</p>
+    <div class="aj aj3">
+      <div><span class="chip k-lar">Cozinha no fim de semana</span><p>É o plano padrão: <b>1 dia de preparo</b> antes de cada semana.</p></div>
+      <div><span class="chip k-lar">Cozinha em alguns dias</span><p>Use o <b>Dia A e Dia B</b> de cada dia de preparo: duas sessões menores no lugar de uma longa.</p></div>
+      <div><span class="chip k-lar">Quase sem tempo</span><p>Comece pelos pratos marcados <b>Muito fácil</b> no livro e, com freezer grande, adiante 2 semanas de uma vez.</p></div>
+    </div></div>
+    <div><p class="rt">${icone('estrela', C.teal)} Experiência e gostos</p>
+    <div class="aj">
+      <div><span class="chip k-mel">Iniciante na cozinha</span><p>Leia a receita inteira antes, separe tudo na bancada e siga a <b>ordem sugerida</b>. O Guia de Preparo tem uma manhã inteira cronometrada.</p></div>
+      <div><span class="chip k-mel">Quer mais de um tipo de prato</span><p>Troque <b>até 2 pratos por semana</b> por outro do mesmo capítulo do livro (frango, carne, massas, sopas, marmitas ou vegetarianas). Só esses itens mudam na lista.</p></div>
+    </div></div>
+    <div><p class="rt">${icone('pote', C.teal)} Antes do primeiro preparo, tenha à mão</p>
+    <div class="chk">${[`${meia ? '14 potes de 500 ml' : '14 potes de 1 litro'} com tampa`, 'Sacos tipo zip para molhos, feijão e caldos', '2 assadeiras grandes para esfriar rápido', 'Etiquetas (bônus) e caneta permanente', 'Formas de alumínio para lasanha e escondidinho', 'Espaço livre no freezer (tire o gelo acumulado)'].map((t) => `<p><i></i>${t}</p>`).join('')}</div></div>
+    <div class="opc" data-p="1">${chefDiz('Recado da Chef Ju', 'O cardápio é um mapa, não uma regra. Ajuste ao que a sua casa come e repita o que deu certo.')}</div>`, { n: n0 + 1, cls: 'cd' });
+  return [p1, p2];
+}
+
 export function cardapio(pid) {
   const P = PLANOS[pid];
   const pags = [];
   let n = 1;
   const meia = P.fator === 0.5;
 
-  pags.push(capaLivro({ titulo: 'Cardápio<br>de 30 Dias', sub: `${P.nome}. Almoço e jantar do mês inteiro, com os dias de preparo, o que tirar do freezer e as trocas para a sua casa.`, foto: P.capa, faixa: `Menu no Freezer · ${P.nome}`, selo: ['30', 'DIAS'] }));
+  pags.push(capaLivro({ titulo: 'Cardápio<br>de [30 Dias]', sub: `Almoço e jantar do mês inteiro, com os dias de preparo, o que tirar do freezer e as trocas para a sua casa.`, foto: P.capa, faixa: `Cardápio Sob Medida · ${P.nome}`, selo: ['30', 'DIAS'], kicker: P.nome.toLowerCase(), cor: C.laranja, itens: [['calendario', '4 dias de preparo no mês'], ['pote', '56 refeições prontas'], ['troca', 'Trocas para a sua casa']] }));
   n++;
 
   // como funciona
@@ -283,7 +330,18 @@ export function cardapio(pid) {
       <li><span><b>Dias 29 e 30 são de repescagem:</b> potes que sobraram, acompanhamentos e o prato favorito do mês.</span></li>
     </ol>
     ${callout('dica', meia ? 'Mora sozinha ou sozinho?' : 'Sua casa tem outro tamanho?', meia ? 'Faça a mesma meia receita e congele em **4 potes de 1 porção**. O cardápio dura o dobro: siga as semanas 1 e 2 neste mês e as semanas 3 e 4 no próximo.' : 'Para **2 pessoas**, faça meia receita. Para **5 ou 6 pessoas**, multiplique por 1,5. O tempo de preparo quase não muda.')}
-    <p class="small">Os números em cada prato (<span class="cp-n" style="background:${C.cremeCl};color:${C.teal}">12</span>) são os números das receitas no livro <b>150 Receitas para Congelar</b>.</p>`, { n: n++, cls: 'cd' }));
+    <p class="small">Os números em cada prato (<span class="cp-n" style="background:${C.cremeCl};color:${C.teal}">12</span>) são os números das receitas no livro <b>150 Receitas para Congelar</b>.</p>
+    <div><p class="rt">Seu kit, na ordem de uso</p>
+    <div class="kit">${[
+      ['1', 'Lista de Compras', 'Leve a lista da Semana 1 ao mercado'],
+      ['2', 'Guia de Preparo', 'Veja como montar a manhã na cozinha'],
+      ['3', 'Este cardápio', 'Siga a ordem do dia de preparo'],
+      ['4', 'Livro de receitas', 'Quantidades e passo a passo de cada prato'],
+    ].map(([k, t, d]) => `<div><span>${k}</span><b>${t}</b><p>${d}</p></div>`).join('')}</div></div>`, { n: n++, cls: 'cd' }));
+
+  // ajustes conforme o quiz
+  pags.push(...paginasAjustes(P, meia, n));
+  n += 2;
 
   // mês num olhar
   pags.push(pagina(`
@@ -317,9 +375,11 @@ export function cardapio(pid) {
         const r = porId[id];
         const sopa = r.cat === 'sopas';
         const nota = /^feijao-(carioca|preto)/.test(id) ? 'comece por ele: vai para a pressão e cozinha sozinho' : /^arroz/.test(id) ? 'enquanto o resto cozinha; esfrie espalhado na assadeira' : sopa ? 'fica no fogo baixo enquanto você monta o resto' : /forno|escondidinho|torta|lasanha|empad|canelone|rondelli|conchiglione|pizza|esfiha|pastel/i.test(r.nome) ? 'monte e congele cru ou assado, como diz a receita' : '';
-        return `<li>${chipCat(id)}<div><b>${esc(curto(id))}</b><span class="small"> · ${fmtTempo(r.t)}${meia ? ' · meia receita' : ''}${nota ? ` · ${nota}` : ''}</span></div></li>`;
+        const ab = [s.al[2], s.ja[2], s.al[3]].includes(id) ? '<span class="ab b">B</span>' : '<span class="ab">A</span>';
+        return `<li>${chipCat(id)}<div>${ab}<b>${esc(curto(id))}</b><span class="small"> · ${fmtTempo(r.t)}${meia ? ' · meia receita' : ''}${nota ? ` · ${nota}` : ''}</span></div></li>`;
       }).join('')}</ol></div>
-      ${chefDiz('Segredo do preparo', 'Lave e pique **todas** as cebolas, alhos e legumes da semana logo no começo. Depois é só ir pegando: corta o tempo pela metade.')}`, { n: n++, cls: 'cd' }));
+      <div class="divide"><p class="tt">Prefere dividir em 2 dias?</p><p>Faça os itens <span class="ab">A</span> antes do Dia ${dia0 + 1} e os itens <span class="ab b">B</span> na noite do Dia ${dia0 + 2}. Os pratos do Dia ${dia0 + 3} ficam na geladeira, sem congelar.</p></div>
+      <div class="opc" data-p="1">${chefDiz('Segredo do preparo', 'Lave e pique **todas** as cebolas, alhos e legumes da semana logo no começo. Depois é só ir pegando: corta o tempo pela metade.')}</div>`, { n: n++, cls: 'cd' }));
 
     // cardápio da semana
     const g = grade(s);
@@ -370,7 +430,7 @@ export function listaCompras(pid) {
   const meia = P.fator === 0.5;
   const pags = [];
   let n = 1;
-  pags.push(capaLivro({ titulo: 'Lista de<br>Compras', sub: `${P.nome}. Uma lista por semana e a lista do mês, organizadas por seção do mercado, com as quantidades calculadas das receitas.`, foto: 'cap/cap-acomp.jpg', faixa: `Menu no Freezer · ${P.nome}`, selo: ['4', 'SEMANAS'] }));
+  pags.push(capaLivro({ titulo: 'Lista de<br>[Compras]', sub: `Uma lista por semana e a lista do mês, organizadas por seção do mercado, com as quantidades calculadas das receitas.`, foto: 'cap/compras.jpg', faixa: `Cardápio Sob Medida · ${P.nome}`, selo: ['4', 'SEMANAS'], kicker: P.nome.toLowerCase(), cor: C.teal, itens: [['carrinho', 'Por seção do mercado'], ['check', 'Quantidades calculadas'], ['lista', 'Semana a semana e mês']] }));
   n++;
 
   pags.push(pagina(`
@@ -406,6 +466,24 @@ export function listaCompras(pid) {
 }
 
 export const CSS_PLANO = /* css */ `
+.kit{display:grid;grid-template-columns:repeat(4,1fr);gap:1.8mm}
+.kit>div{position:relative;background:${C.cremeCl};border-radius:2.6mm;padding:2.4mm 2.4mm 2.2mm;border-top:.9mm solid ${C.teal}}
+.kit>div:nth-child(2){border-color:${C.laranja}}.kit>div:nth-child(3){border-color:${C.mel}}.kit>div:nth-child(4){border-color:${C.petroleo}}
+.kit span{display:inline-grid;place-items:center;width:5mm;height:5mm;border-radius:50%;background:${C.petroleo};color:#fff;font-weight:900;font-size:7pt}
+.kit b{display:block;font-size:8pt;line-height:1.15;margin-top:1.2mm}
+.kit p{font-size:6.9pt;line-height:1.3;margin-top:.6mm}
+.aj{display:grid;grid-template-columns:1fr 1fr;gap:1.8mm}
+.aj.aj3{grid-template-columns:1fr 1fr 1fr}
+.aj>div{background:#fff;border:.3mm solid ${C.cremeEsc};border-radius:2.6mm;padding:2mm 2.4mm}
+.aj p{font-size:7.6pt;line-height:1.38;margin-top:1mm}
+.divide{border:.35mm dashed ${C.teal};border-radius:2.8mm;padding:2mm 3mm;font-size:7.6pt;line-height:1.38;background:${C.tealCl}66}
+.divide .tt{font-weight:900;font-size:6.6pt;letter-spacing:.14em;text-transform:uppercase;color:${C.tealEsc};margin-bottom:.6mm}
+.divide p+p{margin-top:.5mm}
+.ab{display:inline-grid;place-items:center;width:3.6mm;height:3.6mm;border-radius:1mm;background:${C.teal};color:#fff;font-weight:900;font-size:5.8pt;margin-right:1.2mm;vertical-align:.2mm}
+.ab.b{background:${C.laranja}}
+.chk{display:grid;grid-template-columns:1fr 1fr;gap:1.2mm 3mm}
+.chk p{display:flex;align-items:center;gap:1.8mm;font-size:7.8pt;padding:1.3mm 0;border-bottom:.3mm dotted ${C.cremeEsc}}
+.chk i{flex-shrink:0;width:3.2mm;height:3.2mm;border:.4mm solid ${C.teal};border-radius:.8mm}
 .cp{list-style:none;display:flex;flex-direction:column;gap:.9mm}
 .cp li{display:flex;gap:1.6mm;align-items:flex-start;font-size:8pt;line-height:1.3}
 .cp-n{display:inline-grid;place-items:center;min-width:6mm;height:4.4mm;padding:0 1mm;border-radius:1.4mm;font-weight:900;font-size:6.6pt;flex-shrink:0;vertical-align:.2mm}
