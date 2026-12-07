@@ -1,7 +1,7 @@
 // Gera os PDFs (A5) dos materiais. Uso: node build.mjs [livro|cardapio-economica|...] [--png] [--so=12,13]
 // Saída: ../public/<PASTA>/ (os nomes batem com src/config/entrega.ts).
 import { createRequire } from 'node:module';
-import { mkdirSync, writeFileSync, copyFileSync } from 'node:fs';
+import { mkdirSync, writeFileSync, copyFileSync, rmSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { CSS } from './src/base.mjs';
@@ -24,7 +24,8 @@ try {
   if (e.code !== 'ERR_MODULE_NOT_FOUND') throw e;
 }
 
-const errosDados = validar();
+const { validarPlanos } = await import('./src/plano.mjs');
+const errosDados = [...validar(), ...validarPlanos()];
 if (errosDados.length) {
   console.log('✗ dados das receitas:\n  ' + errosDados.join('\n  '));
   process.exit(1);
@@ -86,6 +87,7 @@ for (const id of lista) {
   copyFileSync(arqPdf, join(SAIDA, `${nome}.pdf`));
   console.log(`✓ ${id}: ${paginas.length} páginas`);
   if (png) {
+    rmSync(join(BUILD, 'png', id), { recursive: true, force: true });
     mkdirSync(join(BUILD, 'png', id), { recursive: true });
     const secs = await page.$$('.pg');
     for (let i = 0; i < secs.length; i++) {
