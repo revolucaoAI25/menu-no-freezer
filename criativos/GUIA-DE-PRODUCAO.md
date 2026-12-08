@@ -154,7 +154,7 @@ A pasta tem 21 vídeos, a maioria em inglês ou espanhol, só com música. **Usa
 
 > **Atenção (direitos):** esses vídeos são de outras pessoas. Usar em anúncio pago pode gerar denúncia de direitos autorais e reprovação do anúncio. Os cortes curtos, sem rosto, sem áudio e misturados com cenas próprias reduzem o problema, mas não o eliminam. Se um anúncio for denunciado ou reprovado, troque os cortes daquele vídeo pelas cenas de IA equivalentes da seção 7, que fazem o mesmo papel em todos os roteiros. O ideal, sempre que der, é pedir autorização ao criador.
 
-As folhas com quadros a cada ~2 s, com o tempo marcado, estão em `referencias/tiktok-folhas/` (folha_1 a folha_7). Use-as para achar o trecho exato.
+Os vídeos estão em `videos-tiktok/`, com o nome começando pelo código (V01 a V21). As folhas com quadros a cada ~2 s, com o tempo marcado, estão em `referencias/tiktok-folhas/` (folha_1 a folha_7). Use-as para achar o trecho exato.
 
 | Código | Arquivo | Trechos bons (s) | Evitar | Mostra | Combina com (receita do livro) |
 |---|---|---|---|---|---|
