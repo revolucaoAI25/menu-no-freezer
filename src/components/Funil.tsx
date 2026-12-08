@@ -7,7 +7,7 @@ import { createPortal } from 'react-dom';
 import { ICONES, Logo, Pote } from './Marca';
 import { AvatarChef, Depoimentos, Estrelas, Oferta } from './Oferta';
 import { Livro } from './Livro';
-import { avaliacao, chef, ebooks, garantiaDias } from '@/config/oferta';
+import { avaliacao, chef, ebookGeral, ebooks, garantiaDias, PROPORCAO_EBOOK, PROPORCAO_GERAL } from '@/config/oferta';
 import { PERGUNTAS, economiaMes, numPessoas, perfilDe, um, varios, type Pergunta, type Respostas } from '@/lib/quiz';
 import { track, trackCustom } from '@/lib/tracking';
 
@@ -364,9 +364,9 @@ function Vitrine() {
   return (
     <div className="relative mx-auto mt-6 h-[305px] w-full max-w-[360px]">
       <div aria-hidden className="absolute inset-x-8 bottom-10 h-7 rounded-[50%]" style={{ background: 'radial-gradient(closest-side, rgba(31,51,66,.32), transparent)' }} />
-      <Livro src={ebooks.cardapio} alt="Cardápio de 30 dias" largura="37%" inclinar={16} className="absolute bottom-14 left-[1%] -rotate-[5deg]" prioridade />
-      <Livro src={ebooks.congelamento} alt="Manual do Congelamento Perfeito" largura="37%" inclinar={-16} className="absolute bottom-14 right-[1%] rotate-[5deg]" prioridade />
-      <Livro src={ebooks.receitas} alt="Livro com 150 receitas para congelar" largura="50%" inclinar={-8} className="absolute bottom-9 left-1/2 z-10 -translate-x-1/2" prioridade />
+      <Livro src={ebooks.receitas!} proporcao={PROPORCAO_EBOOK} alt="Livro com 150 receitas para congelar" largura="37%" inclinar={16} className="absolute bottom-14 left-[1%] -rotate-[5deg]" prioridade />
+      <Livro src={ebooks.cardapio!} proporcao={PROPORCAO_EBOOK} alt="Cardápio personalizado de 30 dias" largura="37%" inclinar={-16} className="absolute bottom-14 right-[1%] rotate-[5deg]" prioridade />
+      <Livro src={ebookGeral} proporcao={PROPORCAO_GERAL} alt="E-book Menu no Freezer" largura="47%" inclinar={-8} className="absolute bottom-9 left-1/2 z-10 -translate-x-1/2" prioridade />
       <span className="absolute -bottom-1 left-1/2 z-20 flex -translate-x-1/2 items-center gap-1.5 whitespace-nowrap rounded-full bg-laranja px-3.5 py-1.5 text-[13px] font-black text-white shadow-laranja">
         <ChefHat size={15} strokeWidth={2.6} /> 150 receitas para congelar
       </span>

@@ -11,7 +11,7 @@ import { Livro } from './Livro';
 import { Logo } from './Marca';
 import {
   bonus, brl, checkout, depoimentos, depoimentosAviso, depoimentosPrints, entregaveis, faq, garantiaDias, marca, preco, prova,
-  capas, capaCardapio, ebooks, ebookCardapio, chef, fotos, reservaMinutos, valorTotal, type Item,
+  capas, capaCardapio, ebooks, ebookCardapio, ebookGeral, PROPORCAO_EBOOK, PROPORCAO_GERAL, chef, fotos, reservaMinutos, valorTotal, type Item,
 } from '@/config/oferta';
 import { CATS, PERFIS, PERGUNTAS, ajustes, economiaMes, feitoPara, mapaDoMes, numPessoas, porcoesMes, type Cat, type PerfilId, type Respostas } from '@/lib/quiz';
 import { comPerfil, destinoCheckout, track } from '@/lib/tracking';
@@ -210,7 +210,7 @@ export function Oferta({ r, perfil }: { r: Respostas; perfil: PerfilId }) {
           <div className="mt-6 grid grid-cols-2 gap-3">
             {bonus.map((b, i) => (
               <div key={b.id} className="flex flex-col rounded-[20px] bg-white p-4 shadow-cartao">
-                <Livro src={ebooks[b.id as keyof typeof ebooks] ?? b.img!} alt="" largura={92} inclinar={-14} className="mx-auto mb-3.5 mt-0.5" />
+                <Livro src={ebooks[b.id] ?? b.img!} proporcao={ebooks[b.id] ? PROPORCAO_EBOOK : undefined} alt="" largura={92} inclinar={-14} className="mx-auto mb-3.5 mt-0.5" />
                 <span className="text-[11px] font-black uppercase tracking-[.1em] text-laranja">Bônus {i + 1}</span>
                 <p className="mt-1 font-display text-[15.5px] font-black leading-tight">{b.titulo}</p>
                 <p className="mt-1.5 flex-1 text-[13px] leading-snug text-petroleo/65">{b.desc}</p>
@@ -603,12 +603,13 @@ function PopupSaida({ perfil, onFechar, comprar }: { perfil: string; onFechar: (
 function KitPronto({ perfil, id, compacto = false }: { perfil: string; id: PerfilId; compacto?: boolean }) {
   return (
     <div className={`padrao relative overflow-hidden rounded-[24px] px-3 ${compacto ? 'pb-4 pt-5' : 'pb-5 pt-6'}`}>
-      <div className="relative mx-auto h-[205px] w-full max-w-[340px] min-[400px]:h-[225px]">
+      <div className="relative mx-auto h-[205px] w-full max-w-[340px] min-[360px]:h-[228px] min-[400px]:h-[248px]">
         <div aria-hidden className="absolute inset-x-6 bottom-1 h-6 rounded-[50%]" style={{ background: 'radial-gradient(closest-side, rgba(31,51,66,.32), transparent)' }} />
-        <Livro src={ebooks.lista} alt="Lista de compras" largura="27%" inclinar={14} className="absolute bottom-3 left-0 -rotate-[7deg]" />
-        <Livro src={ebooks.congelamento} alt="Manual do congelamento" largura="27%" inclinar={-14} className="absolute bottom-3 right-0 rotate-[7deg]" />
-        <Livro src={ebooks.receitas} alt="150 receitas" largura="33%" inclinar={10} className="absolute bottom-2 left-[15%] z-10 -rotate-[2deg]" />
-        <Livro src={ebookCardapio(id)} alt={`Cardápio ${perfil}`} largura="38%" inclinar={-8} className="absolute bottom-0 right-[13%] z-20" />
+        <Livro src={ebooks.lista!} proporcao={PROPORCAO_EBOOK} alt="Lista de compras" largura="27%" inclinar={14} className="absolute bottom-7 left-0 -rotate-[8deg]" />
+        <Livro src={ebooks.congelamento!} proporcao={PROPORCAO_EBOOK} alt="Manual do congelamento" largura="27%" inclinar={-14} className="absolute bottom-7 right-0 rotate-[8deg]" />
+        <Livro src={ebooks.receitas!} proporcao={PROPORCAO_EBOOK} alt="150 receitas" largura="32%" inclinar={12} className="absolute bottom-3.5 left-[12%] z-10 -rotate-[3deg]" />
+        <Livro src={ebookCardapio(id)} proporcao={PROPORCAO_EBOOK} alt={`Cardápio ${perfil}`} largura="32%" inclinar={-12} className="absolute bottom-3.5 right-[12%] z-10 rotate-[3deg]" />
+        <Livro src={ebookGeral} proporcao={PROPORCAO_GERAL} alt="Menu no Freezer" largura="41%" inclinar={-6} className="absolute bottom-0 left-1/2 z-20 -translate-x-1/2" />
       </div>
       {!compacto && (
         <div className="mt-4 text-center">

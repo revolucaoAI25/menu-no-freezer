@@ -12,6 +12,7 @@ export function Livro({
   style,
   inclinar = -12,
   prioridade = false,
+  proporcao = 907 / 640,
 }: {
   src: string;
   alt: string;
@@ -20,6 +21,8 @@ export function Livro({
   style?: React.CSSProperties;
   inclinar?: number;
   prioridade?: boolean;
+  /** altura ÷ largura da capa (PDF A5 = 1,417; capas da página = 1,25) */
+  proporcao?: number;
 }) {
   const px = typeof largura === 'number' ? largura : 220;
   const paginasDireita = inclinar <= 0;
@@ -36,7 +39,7 @@ export function Livro({
           className={`relative overflow-hidden ${paginasDireita ? 'rounded-l-[2px] rounded-r-[5px]' : 'rounded-l-[5px] rounded-r-[2px]'}`}
           style={{ boxShadow: `${paginasDireita ? 10 : -10}px 20px 28px -12px rgba(21,36,48,.5), 0 4px 10px -4px rgba(21,36,48,.3)` }}
         >
-          <Image src={src} alt={alt} width={640} height={907} sizes={`${Math.round(px * 1.1)}px`} priority={prioridade} loading={prioridade ? undefined : 'lazy'} className="block h-auto w-full" />
+          <Image src={src} alt={alt} width={800} height={Math.round(800 * proporcao)} sizes={`${Math.round(px * 1.1)}px`} priority={prioridade} loading={prioridade ? undefined : 'lazy'} className="block h-auto w-full" />
           {/* lombada */}
           <div
             aria-hidden

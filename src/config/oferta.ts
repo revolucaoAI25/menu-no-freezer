@@ -35,8 +35,12 @@ export const capas = {
   temperos: '/img/capas/temperos.webp',
   freezer: '/img/capas/freezer.webp',
 };
-/** Capas de e-book feitas para a página (topo, kit da oferta e bônus). Fonte: materiais/site-capas/ebooks.html */
-export const ebooks = {
+/**
+ * Capas de e-book feitas para a página (topo, kit da oferta e bônus), 4:5. Fonte: geradas com IA pela equipe.
+ * Bônus sem capa nova usam a capa do PDF (capas.*).
+ */
+export const PROPORCAO_EBOOK = 1402 / 1122;
+export const ebooks: Partial<Record<string, string>> = {
   receitas: '/img/ebooks/receitas.webp',
   cardapio: '/img/ebooks/cardapio.webp',
   lista: '/img/ebooks/lista.webp',
@@ -46,7 +50,10 @@ export const ebooks = {
   temperos: '/img/ebooks/temperos.webp',
   freezer: '/img/ebooks/freezer.webp',
 };
-export const ebookCardapio = (perfil?: string) => (perfil ? `/img/ebooks/cardapio-${perfil}.webp` : ebooks.cardapio);
+/** Capa principal "Menu no Freezer" (3:4): fica na frente quando mostramos o kit inteiro. */
+export const ebookGeral = '/img/ebooks/geral.webp';
+export const PROPORCAO_GERAL = 1448 / 1086;
+export const ebookCardapio = (_perfil?: string) => ebooks.cardapio!;
 export const capaCardapio = (perfil?: string) => (perfil ? `/img/capas/cardapio-${perfil}.webp` : capas.cardapio);
 
 export type Item = { id: string; titulo: string; desc: string; valor: number; img?: string; itens?: string[] };
