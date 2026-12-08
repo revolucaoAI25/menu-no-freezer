@@ -1,0 +1,256 @@
+<title>Calculadora de Macros</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday tool for Menu no Freezer buyers, warm and clear
+   IDEA a marmita label: the day's plan written like the sticker on a freezer pot
+   PICTURE a large plate drawn as a donut of protein / carbs / fat, kcal in the centre
+   COLOUR cream ground, petróleo ink, teal leads, orange accent, green and amber for macros
+   TYPE Nunito 900 display + Nunito text (brand face)
+   LAYOUT laptop: inputs left, plate + numbers right; phone: title, plate, inputs, sticky kcal bar */
+:root{color-scheme:light dark;--bg:light-dark(#FBF7F0,#121B22);--card:light-dark(#fff,#1A2630);--ink:light-dark(#1F3342,#EAF1F4);--mut:light-dark(#566A78,#9FB2BE);--line:light-dark(#EADFCF,#2B3A45);--teal:light-dark(#008A76,#2FC0A6);--tealBg:light-dark(#E4F3EE,#173832);--lar:light-dark(#D9712A,#F59A55);--larBg:light-dark(#FDEEDF,#3A2818);--p:light-dark(#008A76,#2FC0A6);--c:light-dark(#E0A21B,#F2C14E);--g:light-dark(#D9712A,#F59A55);--field:light-dark(#fff,#13202A)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;margin:0;overflow-x:clip}
+.band{padding-block:clamp(20px,3vw,40px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+header{display:flex;align-items:center;gap:14px}
+header img{width:58px;height:auto}
+h1{font-size:clamp(30px,4.4vw,46px);line-height:1.05;letter-spacing:-.02em;font-weight:900;margin:0}
+.lead{color:var(--mut);margin:8px 0 0;max-width:62ch}
+.grid{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;margin-top:22px}
+@media(min-width:860px){.grid{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px}
+h2{font-size:22px;font-weight:900;margin:0 0 4px;letter-spacing:-.01em}
+.hint{color:var(--mut);font-size:14px;margin:0 0 14px}
+label.f{display:block;font-weight:800;font-size:14px;margin:14px 0 6px}
+.row2{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.inp{position:relative}
+.inp input{width:100%;font:700 17px Nunito,sans-serif;color:var(--ink);background:var(--field);border:1.5px solid var(--line);border-radius:12px;padding:11px 40px 11px 12px;min-height:46px}
+.inp span{position:absolute;right:12px;top:50%;transform:translateY(-50%);color:var(--mut);font-weight:700;font-size:14px;pointer-events:none}
+input:focus,select:focus,button:focus-visible{outline:3px solid color-mix(in srgb,var(--teal) 40%,transparent);outline-offset:1px;border-color:var(--teal)}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{flex:1 1 auto;font:800 14.5px Nunito,sans-serif;color:var(--ink);background:var(--field);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;min-height:44px;cursor:pointer}
+.seg button:hover{border-color:var(--teal)}
+.seg button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.seg.col button{flex:1 1 100%;text-align:left;display:flex;justify-content:space-between;gap:10px}
+.seg.col small{font-weight:600;opacity:.8}
+.res{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;align-items:center}
+@media(min-width:560px){.res{grid-template-columns:minmax(0,260px) minmax(0,1fr)}}
+.fig{position:relative;aspect-ratio:1;max-width:300px;width:100%;margin:0 auto}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.big{font-size:clamp(46px,7vw,64px);font-weight:900;line-height:1;letter-spacing:-.03em}
+.macros{display:grid;gap:10px;margin-top:8px}
+.mac{display:grid;grid-template-columns:14px minmax(0,1fr) auto;gap:10px;align-items:center;font-weight:800}
+.mac i{width:14px;height:14px;border-radius:4px}
+.mac b{font-size:22px;font-weight:900;white-space:nowrap}
+.mac small{display:block;color:var(--mut);font-weight:600;font-size:13px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{background:var(--tealBg);color:var(--teal);border-radius:10px;padding:6px 10px;font-weight:800;font-size:14px;white-space:nowrap}
+.chip.o{background:var(--larBg);color:var(--lar)}
+.warn{margin-top:14px;background:var(--larBg);color:var(--ink);border-radius:12px;padding:10px 12px;font-size:14px}
+.warn[hidden]{display:none}
+.meals{display:grid;gap:8px;margin-top:6px}
+.meal{display:grid;grid-template-columns:minmax(0,1.3fr) auto repeat(3,minmax(0,auto));gap:6px 14px;align-items:center;padding:10px 0;border-top:1px solid var(--line);font-variant-numeric:tabular-nums}
+.meal:first-child{border-top:0}
+.meal .n{font-weight:900}
+.meal .k{font-weight:900;font-size:19px;white-space:nowrap}
+.meal .m{font-weight:700;font-size:14px;white-space:nowrap;color:var(--mut)}
+.meal .m b{color:var(--ink)}
+@media(max-width:520px){.meal{grid-template-columns:repeat(3,minmax(0,1fr))}.meal .n{grid-column:span 2}.meal .k{text-align:right}}
+.two{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;margin-top:20px}
+@media(min-width:860px){.two{grid-template-columns:minmax(0,6fr) minmax(0,5fr)}}
+table{width:100%;border-collapse:collapse;font-size:15px}
+.scroll{overflow-x:auto}
+td,th{padding:7px 6px;text-align:left;border-top:1px solid var(--line);vertical-align:middle}
+th{font-size:13px;color:var(--mut);font-weight:800;border-top:0}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+select{font:700 15px Nunito,sans-serif;color:var(--ink);background:var(--field);border:1.5px solid var(--line);border-radius:10px;padding:8px;min-height:42px;width:100%}
+.g input{width:78px;font:700 16px Nunito,sans-serif;color:var(--ink);background:var(--field);border:1.5px solid var(--line);border-radius:10px;padding:8px;min-height:42px;text-align:right}
+.x{background:none;border:0;color:var(--mut);font-size:22px;cursor:pointer;min-width:36px;min-height:40px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.btn{font:800 15px Nunito,sans-serif;border-radius:12px;padding:10px 14px;min-height:44px;cursor:pointer;border:1.5px solid var(--teal);background:var(--teal);color:#fff}
+.btn.s{background:transparent;color:var(--teal)}
+.bar{display:grid;grid-template-columns:96px minmax(0,1fr) auto;gap:10px;align-items:center;font-size:14px;font-weight:800;margin-top:8px}
+.bar .t{height:12px;border-radius:6px;background:var(--line);overflow:hidden}
+.bar .t i{display:block;height:100%;border-radius:6px}
+.bar span{white-space:nowrap;font-variant-numeric:tabular-nums}
+.how p{margin:0 0 10px}
+.how code{font-family:inherit;font-weight:800;background:var(--tealBg);color:var(--teal);border-radius:6px;padding:1px 6px}
+.foot{color:var(--mut);font-size:14px}
+@media(max-width:600px){#tab thead{display:none}#tab tr{display:grid;grid-template-columns:auto 1fr 1fr auto;gap:6px 10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}#tab td{border:0;padding:0}#tab td:first-child{grid-column:1/-1}#tab td.num:nth-child(3)::after{content:" kcal"}#tab td.num:nth-child(4)::after{content:" prot."}}
+.sticky{position:sticky;bottom:0;z-index:5;background:var(--teal);color:#fff;padding:10px max(5vw,16px) calc(10px + env(safe-area-inset-bottom,0px));display:flex;justify-content:space-between;gap:10px;font-weight:800}
+@media(min-width:860px){.sticky{display:none}}
+@media(prefers-reduced-motion:no-preference){.arc{transition:stroke-dasharray .5s,stroke-dashoffset .5s}}
+</style>
+
+<div class="band"><div class="wrap">
+<header><img src="data:image/webp;base64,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" alt="Menu no Freezer"><div><h1>Calculadora de calorias e macros</h1></div></header>
+<p class="lead">Descubra quantas calorias e quanto de proteína, carboidrato e gordura você precisa por dia, e quanto vai em cada marmita. Tudo é calculado aqui no seu aparelho: nada é enviado nem salvo.</p>
+
+<div class="grid">
+ <form class="panel" id="form" autocomplete="off">
+  <h2>Seus dados</h2>
+  <p class="hint">Altere qualquer campo e o resultado muda na hora.</p>
+  <label class="f">Sexo</label>
+  <div class="seg" data-k="sexo"><button type="button" data-v="F">Feminino</button><button type="button" data-v="M">Masculino</button></div>
+  <div class="row2">
+   <div><label class="f" for="idade">Idade</label><div class="inp"><input id="idade" type="number" inputmode="numeric" min="18" max="90" value="34"><span>anos</span></div></div>
+   <div><label class="f" for="peso">Peso</label><div class="inp"><input id="peso" type="number" inputmode="decimal" min="35" max="250" step="0.1" value="72"><span>kg</span></div></div>
+   <div><label class="f" for="altura">Altura</label><div class="inp"><input id="altura" type="number" inputmode="numeric" min="130" max="220" value="164"><span>cm</span></div></div>
+  </div>
+  <label class="f">Como é a sua rotina?</label>
+  <div class="seg col" data-k="ativ">
+   <button type="button" data-v="1.2">Parada <small>trabalho sentado, quase sem exercício</small></button>
+   <button type="button" data-v="1.375">Levemente ativa <small>exercício 1 a 3× por semana</small></button>
+   <button type="button" data-v="1.55">Ativa <small>exercício 3 a 5× por semana</small></button>
+   <button type="button" data-v="1.725">Muito ativa <small>treino quase todo dia ou trabalho braçal</small></button>
+  </div>
+  <label class="f">Objetivo</label>
+  <div class="seg" data-k="obj"><button type="button" data-v="perder">Emagrecer</button><button type="button" data-v="manter">Manter</button><button type="button" data-v="ganhar">Ganhar massa</button></div>
+  <div id="ritmoBox"><label class="f">Ritmo</label>
+  <div class="seg" data-k="ritmo"><button type="button" data-v="leve">Leve (−10%)</button><button type="button" data-v="mod">Moderado (−20%)</button></div></div>
+  <label class="f">Refeições por dia</label>
+  <div class="seg" data-k="ref"><button type="button" data-v="3">3</button><button type="button" data-v="4">4</button><button type="button" data-v="5">5</button></div>
+  <div class="btns"><button type="button" class="btn s" id="reset">Voltar ao exemplo</button></div>
+ </form>
+
+ <section class="panel" aria-live="polite">
+  <h2>Sua meta diária</h2>
+  <p class="hint" id="resumo"></p>
+  <div class="res">
+   <div class="fig"><svg id="plate" viewBox="0 0 300 300" role="img" aria-label="Divisão das calorias entre proteína, carboidrato e gordura"></svg></div>
+   <div>
+    <div class="macros" id="macros"></div>
+    <div class="chips" id="chips"></div>
+   </div>
+  </div>
+  <p class="warn" id="warn" hidden></p>
+  <h2 style="margin-top:20px">Por refeição</h2>
+  <div class="meals" id="meals"></div>
+ </section>
+</div>
+
+<div class="two">
+ <section class="panel">
+  <h2>Monte sua marmita</h2>
+  <p class="hint">Escolha os alimentos e as quantidades (já cozidos) e compare com a meta da refeição.</p>
+  <label class="f" for="alvo">Comparar com</label>
+  <select id="alvo"></select>
+  <div class="scroll" style="margin-top:10px"><table id="tab"><thead><tr><th>Alimento</th><th class="num">Gramas</th><th class="num">kcal</th><th class="num">Prot.</th><th></th></tr></thead><tbody id="itens"></tbody></table></div>
+  <div class="btns"><button type="button" class="btn s" id="add">+ Alimento</button><button type="button" class="btn" id="ajustar">Ajustar as quantidades à meta</button></div>
+  <div id="bars" style="margin-top:14px"></div>
+ </section>
+ <section class="panel how">
+  <h2>Como a conta é feita</h2>
+  <div id="conta"></div>
+  <p class="foot">É uma estimativa para orientar as porções, não uma prescrição. Gestantes, lactantes, menores de 18 anos e quem tem diabetes, doença renal ou outra condição de saúde devem seguir a orientação de um nutricionista ou médico.</p>
+  <p class="foot">Valores dos alimentos: médias da Tabela TACO (Unicamp) e da USDA para preparos simples, sem óleo extra. Variam um pouco de marca para marca.</p>
+ </section>
+</div>
+</div></div>
+<div class="sticky" id="sticky"></div>
+
+<script>
+{
+const FOODS=[
+ ['Arroz branco',128,2.5,28.1,0.2],['Arroz integral',124,2.6,25.8,1.0],['Feijão carioca',76,4.8,13.6,0.5],['Lentilha',93,6.3,16.3,0.5],
+ ['Macarrão',158,5.8,30.9,0.9],['Batata cozida',52,1.2,11.9,0.1],['Batata-doce cozida',77,0.6,18.4,0.1],['Mandioca cozida',125,0.6,30.1,0.3],
+ ['Purê de batata',90,1.8,14.0,3.0],['Frango desfiado (peito)',163,31.5,0,3.2],['Frango grelhado (peito)',159,32.0,0,2.5],['Carne moída (patinho)',219,35.9,0,7.3],
+ ['Carne de panela (acém)',215,27.3,0,10.9],['Peixe grelhado (tilápia)',128,26.2,0,2.7],['Ovo cozido',146,13.3,0.6,9.5],['Grão-de-bico cozido',164,8.9,27.4,2.6],
+ ['Brócolis cozido',25,2.1,4.4,0.5],['Cenoura cozida',30,0.8,6.7,0.2],['Legumes refogados (mix)',45,1.5,6.5,1.5],['Salada de folhas',15,1.2,2.5,0.2],
+ ['Queijo muçarela',330,22.6,3.0,25.2],['Azeite (1 colher = 13 g)',884,0,0,100],['Molho de tomate caseiro',45,1.4,7.0,1.5]];
+const SPLITS={3:[['Café da manhã',.25],['Almoço',.40],['Jantar',.35]],4:[['Café da manhã',.20],['Almoço',.35],['Lanche',.15],['Jantar',.30]],5:[['Café da manhã',.20],['Lanche da manhã',.10],['Almoço',.30],['Lanche da tarde',.15],['Jantar',.25]]};
+const DEF={sexo:'F',idade:34,peso:72,altura:164,ativ:'1.375',obj:'perder',ritmo:'leve',ref:'4'};
+const DEF_ITENS=[[0,150],[2,100],[9,120],[18,80]];
+let st={...DEF},itens=DEF_ITENS.map(a=>[...a]),R=null;
+const $=id=>document.getElementById(id);
+const f0=n=>Math.round(n).toLocaleString('pt-BR');
+const f1=n=>(Math.round(n*10)/10).toLocaleString('pt-BR');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+function syncUI(){
+ document.querySelectorAll('.seg').forEach(s=>s.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(st[s.dataset.k]===b.dataset.v))));
+ ['idade','peso','altura'].forEach(k=>{if(document.activeElement!==$(k))$(k).value=st[k]});
+ $('ritmoBox').hidden=st.obj!=='perder';
+}
+function calc(){
+ const w=+st.peso,h=+st.altura,a=+st.idade,m=st.sexo==='M',fa=+st.ativ;
+ if(!(w>=35&&w<=250&&h>=130&&h<=220&&a>=18&&a<=90))return null;
+ const hm=h/100,imc=w/(hm*hm);
+ const tmb=10*w+6.25*h-5*a+(m?5:-161);
+ const get=tmb*fa;
+ const pct=st.obj==='perder'?(st.ritmo==='mod'?-.20:-.10):st.obj==='ganhar'?.10:0;
+ let kcal=get*(1+pct);const piso=m?1500:1200;let pisou=false;
+ if(kcal<piso){kcal=piso;pisou=true}
+ const refPeso=imc>30?27*hm*hm:w;
+ const gkg=st.obj==='perder'?2.0:st.obj==='ganhar'?1.8:1.6;
+ const prot=refPeso*gkg;
+ const gord=Math.max(kcal*.28/9,refPeso*.6);
+ const carb=Math.max(0,(kcal-prot*4-gord*9)/4);
+ return{w,h,a,m,imc,tmb,fa,get,pct,kcal,piso,pisou,refPeso,gkg,prot,gord,carb,agua:w*35,fibra:kcal/1000*14};
+}
+function plate(r){
+ const s=$('plate'),cx=150,cy=150,rad=118,sw=34,C=2*Math.PI*rad;
+ const parts=[['p',r.prot*4],['c',r.carb*4],['g',r.gord*9]];const tot=parts.reduce((t,p)=>t+p[1],0);
+ let off=0,arcs='';
+ for(const [k,v] of parts){const L=v/tot*C;arcs+=`<circle class="arc" cx="${cx}" cy="${cy}" r="${rad}" fill="none" stroke="var(--${k})" stroke-width="${sw}" stroke-dasharray="${Math.max(0,L-3)} ${C}" stroke-dashoffset="${-off}" transform="rotate(-90 ${cx} ${cy})"/>`;off+=L}
+ s.innerHTML=`<circle cx="${cx}" cy="${cy}" r="${rad+sw/2+8}" fill="var(--card)" stroke="var(--line)" stroke-width="2"/>`+arcs+
+ `<circle cx="${cx}" cy="${cy}" r="${rad-sw/2-6}" fill="var(--bg)"/>`+
+ `<text x="${cx}" y="${cy+4}" text-anchor="middle" font-size="54" font-weight="900" fill="var(--ink)" font-family="Nunito,sans-serif">${f0(r.kcal)}</text>`+
+ `<text x="${cx}" y="${cy+32}" text-anchor="middle" font-size="17" font-weight="800" fill="var(--mut)" font-family="Nunito,sans-serif">kcal por dia</text>`;
+}
+function render(){
+ syncUI();R=calc();
+ if(!R){$('resumo').textContent='Confira idade (18 a 90), peso (35 a 250 kg) e altura (130 a 220 cm).';return}
+ const r=R,objTxt=r.pct<0?`déficit de ${Math.round(-r.pct*100)}%`:r.pct>0?'superávit de 10%':'manutenção';
+ $('resumo').textContent=`Gasto diário estimado de ${f0(r.get)} kcal, com ${objTxt}.`;
+ plate(r);
+ const tk=r.prot*4+r.carb*4+r.gord*9;
+ $('macros').innerHTML=[['p','Proteína',r.prot,4],['c','Carboidrato',r.carb,4],['g','Gordura',r.gord,9]].map(([k,n,g,f])=>`<div class="mac"><i style="background:var(--${k})"></i><span>${n}<small>${Math.round(g*f/tk*100)}% das calorias</small></span><b>${f0(g)} g</b></div>`).join('');
+ $('chips').innerHTML=`<span class="chip">Água: ${f1(r.agua/1000)} L/dia</span><span class="chip">Fibras: ${f0(r.fibra)} g</span><span class="chip o">IMC ${f1(r.imc)}</span>`;
+ const w=$('warn');w.hidden=!r.pisou;if(r.pisou)w.textContent=`A conta deu abaixo de ${f0(r.piso)} kcal, o mínimo seguro sem acompanhamento. Mantivemos ${f0(r.piso)} kcal.`;
+ const sp=SPLITS[st.ref];
+ $('meals').innerHTML=sp.map(([n,q])=>`<div class="meal"><span class="n">${n}</span><span class="k">${f0(r.kcal*q)} kcal</span><span class="m"><b>${f0(r.prot*q)} g</b> prot.</span><span class="m"><b>${f0(r.carb*q)} g</b> carb.</span><span class="m"><b>${f0(r.gord*q)} g</b> gord.</span></div>`).join('');
+ const prev=$('alvo').value;
+ $('alvo').innerHTML=sp.map(([n,q],i)=>`<option value="${i}">${n} · ${f0(r.kcal*q)} kcal</option>`).join('');
+ const almoco=sp.findIndex(x=>x[0]==='Almoço');$('alvo').value=prev&&+prev<sp.length?prev:String(almoco);
+ $('sticky').innerHTML=`<span>${f0(r.kcal)} kcal/dia</span><span>P ${f0(r.prot)} · C ${f0(r.carb)} · G ${f0(r.gord)} g</span>`;
+ $('conta').innerHTML=`<p><b>1. Metabolismo basal</b> (Mifflin-St Jeor): <code>10 × ${f1(r.w)} + 6,25 × ${r.h} − 5 × ${r.a} ${r.m?'+ 5':'− 161'} = ${f0(r.tmb)} kcal</code></p>
+ <p><b>2. Gasto do dia</b>: basal × fator da rotina <code>${f0(r.tmb)} × ${String(r.fa).replace('.',',')} = ${f0(r.get)} kcal</code></p>
+ <p><b>3. Objetivo</b>: ${objTxt} <code>= ${f0(r.kcal)} kcal</code>${r.pisou?' (ajustado ao mínimo)':''}</p>
+ <p><b>4. Proteína</b>: ${String(r.gkg).replace('.',',')} g por kg${r.imc>30?` do peso de referência (${f1(r.refPeso)} kg, equivalente a IMC 27, porque o IMC passa de 30)`:''} <code>= ${f0(r.prot)} g</code>. <b>Gordura</b>: 28% das calorias <code>= ${f0(r.gord)} g</code>. <b>Carboidrato</b>: o restante <code>= ${f0(r.carb)} g</code>.</p>`;
+ renderItens();
+}
+function renderItens(){
+ $('itens').innerHTML=itens.map(([fi,g],i)=>{const F=FOODS[fi];return`<tr><td><select data-i="${i}" class="fsel" aria-label="Alimento">${FOODS.map((x,j)=>`<option value="${j}"${j===fi?' selected':''}>${esc(x[0])}</option>`).join('')}</select></td><td class="num g"><input data-i="${i}" class="gin" type="number" inputmode="numeric" min="0" max="1000" value="${g}" aria-label="Gramas"></td><td class="num">${f0(F[1]*g/100)}</td><td class="num">${f0(F[2]*g/100)} g</td><td><button type="button" class="x" data-i="${i}" aria-label="Remover">×</button></td></tr>`}).join('');
+ bars();
+}
+function tot(){return itens.reduce((t,[fi,g])=>{const F=FOODS[fi];return[t[0]+F[1]*g/100,t[1]+F[2]*g/100,t[2]+F[3]*g/100,t[3]+F[4]*g/100]},[0,0,0,0])}
+function bars(){
+ if(!R){$('bars').innerHTML='';return}
+ const q=SPLITS[st.ref][+$('alvo').value||0][1],T=tot();
+ const rows=[['Calorias',T[0],R.kcal*q,'kcal','var(--teal)'],['Proteína',T[1],R.prot*q,'g','var(--p)'],['Carboidrato',T[2],R.carb*q,'g','var(--c)'],['Gordura',T[3],R.gord*q,'g','var(--g)']];
+ $('bars').innerHTML=rows.map(([n,v,m,u,c])=>{const pc=m?v/m*100:0;return`<div class="bar"><span>${n}</span><div class="t"><i style="width:${Math.min(100,pc)}%;background:${pc>115?'var(--lar)':c}"></i></div><span>${f0(v)} / ${f0(m)} ${u}</span></div>`}).join('')+
+ `<p class="hint" style="margin-top:10px">${Math.abs(T[0]/(R.kcal*q)-1)<=.1?'Marmita dentro da meta (±10%).':T[0]>R.kcal*q?'Acima da meta: reduza o carboidrato ou a gordura, ou toque em “Ajustar”.':'Abaixo da meta: aumente as porções ou toque em “Ajustar”.'}</p>`;
+}
+document.querySelectorAll('.seg').forEach(s=>s.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st[s.dataset.k]=b.dataset.v;render()}));
+['idade','peso','altura'].forEach(k=>$(k).addEventListener('input',e=>{st[k]=e.target.value.replace(',','.');render()}));
+$('form').addEventListener('submit',e=>e.preventDefault());
+$('reset').addEventListener('click',()=>{st={...DEF};itens=DEF_ITENS.map(a=>[...a]);render()});
+$('alvo').addEventListener('change',bars);
+$('itens').addEventListener('change',e=>{const i=+e.target.dataset.i;if(e.target.classList.contains('fsel')){itens[i][0]=+e.target.value;renderItens()}});
+$('itens').addEventListener('input',e=>{if(!e.target.classList.contains('gin'))return;const i=+e.target.dataset.i;itens[i][1]=Math.max(0,+e.target.value||0);const tr=e.target.closest('tr'),F=FOODS[itens[i][0]];tr.children[2].textContent=f0(F[1]*itens[i][1]/100);tr.children[3].textContent=f0(F[2]*itens[i][1]/100)+' g';bars()});
+$('itens').addEventListener('click',e=>{const b=e.target.closest('.x');if(!b)return;itens.splice(+b.dataset.i,1);renderItens()});
+$('add').addEventListener('click',()=>{itens.push([16,80]);renderItens()});
+$('ajustar').addEventListener('click',()=>{if(!R)return;const q=SPLITS[st.ref][+$('alvo').value||0][1],T=tot();if(!T[0])return;
+ // proteína primeiro: escala as fontes de proteína para a meta de proteína; depois o resto para fechar as calorias
+ const isP=([fi])=>FOODS[fi][2]>=13;const pT=itens.filter(isP).reduce((t,[fi,g])=>t+FOODS[fi][2]*g/100,0),pAll=T[1];
+ const restoP=pAll-pT;if(pT>0){const k=Math.max(.5,Math.min(2,(R.prot*q-restoP)/pT));itens.forEach(it=>{if(isP(it))it[1]=Math.round(it[1]*k/5)*5})}
+ const T2=tot(),kP=itens.filter(isP).reduce((t,[fi,g])=>t+FOODS[fi][1]*g/100,0),kO=T2[0]-kP;
+ if(kO>0){const k=Math.max(.3,Math.min(3,(R.kcal*q-kP)/kO));itens.forEach(it=>{if(!isP(it))it[1]=Math.round(it[1]*k/5)*5})}
+ renderItens()});
+render();
+}
+</script>

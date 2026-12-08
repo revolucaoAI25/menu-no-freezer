@@ -42,7 +42,7 @@ export const ARQUIVOS: Arquivo[] = [
   { id: 'x-snacks', grupo: 'extra', bump: 'snacks', titulo: 'Snacks e Lanches de Freezer', desc: '100 receitas de lanches para congelar (PDF)', arquivo: 'Extra - Snacks e Lanches de Freezer.pdf' },
   { id: 'x-sobremesas', grupo: 'extra', bump: 'sobremesas', titulo: 'Sobremesas Express', desc: '60 sobremesas práticas (PDF)', arquivo: 'Extra - Sobremesas Express.pdf' },
   // A calculadora é um link (planilha ou página). Preencha `url` com o endereço dela.
-  { id: 'x-calculadora', grupo: 'extra', bump: 'calculadora', titulo: 'Calculadora Inteligente de Calorias e Macros', desc: 'Abrir a calculadora', arquivo: 'Extra - Calculadora de Calorias e Macros.pdf', url: process.env.CALCULADORA_URL || undefined },
+  { id: 'x-calculadora', grupo: 'extra', bump: 'calculadora', titulo: 'Calculadora Inteligente de Calorias e Macros', desc: 'Abrir a calculadora', arquivo: 'Extra - Calculadora de Calorias e Macros.pdf', url: process.env.CALCULADORA_URL || 'https://claude.ai/artifact/T2c4mgLTczBSHYCSMuJ8gh' },
   { id: 'x-proteicas', grupo: 'extra', bump: 'proteicas', titulo: 'Refeições Proteicas Express', desc: '60 receitas ricas em proteína (PDF)', arquivo: 'Extra - Refeicoes Proteicas Express.pdf' },
 ];
 

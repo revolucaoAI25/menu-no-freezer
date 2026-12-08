@@ -42,7 +42,7 @@ The PDFs go in `public/m-8f3c1a7e52d94b06/`, using the exact names in `src/confi
 - 150 recipes, the Guia de Preparo, the Manual do Congelamento and the 4 bonuses.
 - Bumps:
   - Snacks, Sobremesas, Proteicas.
-  - Calculadora: this is a link, set in `CALCULADORA_URL`.
+  - Calculadora: this is a link, set in `CALCULADORA_URL` (default: the Artifact at https://claude.ai/artifact/T2c4mgLTczBSHYCSMuJ8gh, built from `materiais/calculadora/calculadora.html`). In the Artifact's Share menu, turn on public access so buyers can open it.
 
 ## Kiwify setup
 
