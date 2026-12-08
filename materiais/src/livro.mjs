@@ -75,7 +75,7 @@ export const CSS_CAPA = /* css */ `
 .cv-uso{font-size:5.8pt;line-height:1.35;text-align:right;letter-spacing:.06em;text-transform:uppercase;color:#ffffff88;font-weight:800}
 `;
 
-function paginaReceita(r, n) {
+export function paginaReceita(r, n) {
   const cat = CAT[r.cat];
   const vars = `--ac:${cat.cor};--tx:${cat.tx};--cl:${cat.cl}`;
   const ing = r.ing.map((i) => (i[0].startsWith('#') ? `<li class="gr">${esc(i[0].slice(1).trim())}</li>` : `<li><span>${md(esc(i[0]))}</span></li>`)).join('');
@@ -93,6 +93,7 @@ function paginaReceita(r, n) {
       <span class="chip">${icone('pessoas')} ${porcoes(r)}</span>
       <span class="chip">${icone('floco')} ${meses(r.fz)} no freezer</span>
       <span class="chip">${icone('nivel')} ${r.n}</span>
+      ${r.prot ? `<span class="chip" style="background:var(--ac);color:#fff">≈ ${r.prot} g de proteína/porção</span>` : ''}
     </div>
     <div class="rc-cols">
       <div><p class="rc-tit">Ingredientes</p><ul class="ing">${ing}</ul></div>
@@ -106,7 +107,7 @@ function paginaReceita(r, n) {
   return pagina(conteudo, { n, cls: 'rc', estilo: vars, marca: `${cat.nome}` });
 }
 
-function aberturaCapitulo(cap, recs, n, idx) {
+export function aberturaCapitulo(cap, recs, n, idx) {
   const cat = CAT[cap.id];
   return `<section class="pg" style="background:${cat.cor}">
     <img src="${img('cap/' + cap.foto)}" style="position:absolute;left:0;top:0;width:148mm;height:104mm;object-fit:cover"/>

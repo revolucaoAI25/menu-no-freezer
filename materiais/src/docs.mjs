@@ -19,3 +19,9 @@ DOCS.substituicoes = ['Bonus 1 - Guia de Substituicoes Economicas', substituicoe
 DOCS.etiquetas = ['Bonus 2 - Kit de Etiquetas para Freezer', etiquetas, CSS_LIVRO + CSS_BONUS];
 DOCS.temperos = ['Bonus 3 - 20 Temperos e Marinadas', temperos, CSS_LIVRO + CSS_BONUS];
 DOCS.freezer = ['Bonus 4 - Guia do Freezer Organizado', freezerOrganizado, CSS_LIVRO + CSS_BONUS];
+
+// extras (order bumps)
+import { livroExtra } from './extras.mjs';
+DOCS['x-snacks'] = ['Extra - Snacks e Lanches de Freezer', () => livroExtra('snacks'), CSS_LIVRO];
+DOCS['x-sobremesas'] = ['Extra - Sobremesas Express', () => livroExtra('sobremesas'), CSS_LIVRO];
+DOCS['x-proteicas'] = ['Extra - Refeicoes Proteicas Express', () => livroExtra('proteicas'), CSS_LIVRO];

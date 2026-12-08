@@ -149,7 +149,7 @@ export function guiaPreparo() {
       ['Durante a semana', 'Terça à noite', 'Quinta à noite'],
       ['Freezer pequeno', 'Domingo: pratos dos dias 1 a 4', 'Quarta: pratos dos dias 5 a 7'],
     ])}
-    ${callout('dica', 'Freezer pequeno', 'Com congelador de geladeira comum, cozinhe os pratos da semana em 2 vezes, como na última linha. Os saquinhos achatados ocupam até 40% menos espaço que os potes.')}
+    ${callout('dica', 'Freezer pequeno', 'Com congelador de geladeira comum, cozinhe os pratos da semana em 2 vezes, como na última linha. Saquinhos achatados guardados de pé ocupam bem menos espaço que potes.')}
     ${chefDiz('Da Ju para você', 'No começo eu também dividia. Não tem medalha para quem faz tudo num dia só: o que importa é chegar na segunda-feira com o freezer cheio.')}`, { n: n++ }));
 
   // erros comuns

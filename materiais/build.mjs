@@ -25,7 +25,8 @@ try {
 }
 
 const { validarPlanos } = await import('./src/plano.mjs');
-const errosDados = [...validar(), ...validarPlanos()];
+const { validarExtras } = await import('./src/extras.mjs');
+const errosDados = [...validar(), ...validarPlanos(), ...validarExtras()];
 if (errosDados.length) {
   console.log('✗ dados das receitas:\n  ' + errosDados.join('\n  '));
   process.exit(1);
