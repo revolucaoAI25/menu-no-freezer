@@ -235,8 +235,8 @@ function Inicio({ onComecar }: { onComecar: () => void }) {
         <Botao onClick={comecar} className="mt-6 animate-pulso">
           Quero minhas receitas
         </Botao>
-        <p className="mt-2.5 flex items-center justify-center gap-1.5 text-[13.5px] font-bold text-petroleo/55">
-          <Timer size={14} /> Responda 10 perguntas rápidas · 1 minuto
+        <p className="mt-2.5 flex items-center justify-center gap-1.5 text-center text-[13.5px] font-bold text-petroleo/55">
+          <Timer size={14} className="shrink-0" /> <span>Algumas perguntas rápidas · <span className="whitespace-nowrap">menos de 1 minuto</span></span>
         </p>
         <Confianca />
 
