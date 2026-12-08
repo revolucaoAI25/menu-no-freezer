@@ -124,6 +124,7 @@ async function enviar(to: string, subject: string, corpo: string, chave?: string
 /** E-mail com o acesso. `chave` evita e-mail repetido quando a Kiwify manda o mesmo aviso de novo. */
 export async function enviarAcesso(a: Acesso, chave?: string): Promise<{ ok: boolean; erro?: string }> {
   if (!process.env.RESEND_API_KEY || !process.env.EMAIL_FROM) return { ok: false, erro: 'RESEND_API_KEY ou EMAIL_FROM não configurados' };
+  if (!segredo()) return { ok: false, erro: 'ENTREGA_SECRET não configurado' };
   const assunto = a.p ? `Suas 150 receitas + Cardápio ${PERFIS[a.p].nome} chegaram ❄️` : 'Suas 150 receitas + Cardápio Personalizado chegaram ❄️';
   return enviar(a.e, assunto, html(a, criarToken(a)), chave);
 }
@@ -134,6 +135,8 @@ export async function enviarBump(a: Acesso, bumpId: string, chave?: string): Pro
   const arqs = arquivosDoBump(bumpId);
   if (!bump) return { ok: false, erro: 'bump desconhecido' };
   if (!arqs.length) return { ok: false, erro: `material do bump "${bump.nome}" não cadastrado em src/config/entrega.ts` };
+  if (!process.env.RESEND_API_KEY || !process.env.EMAIL_FROM) return { ok: false, erro: 'RESEND_API_KEY ou EMAIL_FROM não configurados' };
+  if (!segredo()) return { ok: false, erro: 'ENTREGA_SECRET não configurado' };
   const t = criarToken({ ...a, b: [bumpId] });
   const primeiro = (a.n || '').trim().split(/\s+/)[0] || '';
   const corpo =

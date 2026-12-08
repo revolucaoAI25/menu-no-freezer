@@ -1,12 +1,13 @@
 'use client';
 
 import Image from 'next/image';
-import { ArrowLeft, ArrowRight, Check, ChefHat, ClipboardList, Lock, ShoppingCart, Snowflake, Sparkles, Timer, Wallet, Boxes } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Check, ChefHat, ClipboardList, Lock, ShoppingCart, Snowflake, Sparkles, Timer, Wallet, Boxes, ShieldCheck, Zap } from 'lucide-react';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { ICONES, Logo, Pote } from './Marca';
-import { AvatarChef, Depoimentos, Oferta } from './Oferta';
-import { capas, chef } from '@/config/oferta';
+import { AvatarChef, Depoimentos, Estrelas, Oferta } from './Oferta';
+import { Livro } from './Livro';
+import { avaliacao, capas, chef, garantiaDias } from '@/config/oferta';
 import { PERGUNTAS, economiaMes, numPessoas, perfilDe, um, varios, type Pergunta, type Respostas } from '@/lib/quiz';
 import { track, trackCustom } from '@/lib/tracking';
 
@@ -144,7 +145,7 @@ function SaidaQuiz({ pct }: { pct: number }) {
   }, []);
   if (!aberto) return null;
   return (
-    <div className="fixed inset-0 z-50 grid place-items-center bg-petroleo/60 p-3 backdrop-blur-sm" onClick={() => setAberto(false)}>
+    <div className="fixed inset-0 z-50 grid place-items-center bg-petroleo/70 p-3" onClick={() => setAberto(false)}>
       <div className="wrap animate-entra !px-0" onClick={(e) => e.stopPropagation()}>
         <div className="rounded-[24px] bg-white p-5 text-center shadow-suave">
           <p className="font-display text-[22px] font-black leading-tight">Suas receitas já estão {pct}% prontas!</p>
@@ -162,7 +163,7 @@ function SaidaQuiz({ pct }: { pct: number }) {
 
 function Topo({ pct, onVoltar }: { pct: number; onVoltar: () => void }) {
   return (
-    <header className="sticky top-0 z-30 border-b border-petroleo/[.06] bg-creme-claro/95 backdrop-blur">
+    <header className="sticky top-0 z-30 border-b border-petroleo/[.06] bg-creme-claro">
       <div className="wrap flex h-14 items-center justify-between">
         <button onClick={onVoltar} aria-label="Voltar" className="grid h-10 w-10 place-items-center rounded-full text-petroleo/70 transition hover:bg-petroleo/5">
           <ArrowLeft size={21} />
@@ -191,7 +192,7 @@ function BarraFixa({ children }: { children: React.ReactNode }) {
   useEffect(() => setEl(document.body), []);
   if (!el) return null;
   return createPortal(
-    <div className="fixed inset-x-0 bottom-0 z-30 border-t border-petroleo/[.06] bg-creme-claro/95 pb-[max(14px,env(safe-area-inset-bottom))] pt-3 backdrop-blur">
+    <div className="fixed inset-x-0 bottom-0 z-30 border-t border-petroleo/[.06] bg-creme-claro pb-[max(14px,env(safe-area-inset-bottom))] pt-3">
       <div className="wrap">{children}</div>
     </div>,
     el,
@@ -221,10 +222,10 @@ function Inicio({ onComecar }: { onComecar: () => void }) {
             <ClipboardList size={14} /> Método do Cardápio Sob Medida
           </span>
           <h1 className="mt-3 font-display text-[29px] font-black leading-[1.1] tracking-[-.02em] text-petroleo">
-            Pare de cozinhar todo dia: receba seu <span className="text-teal">cardápio de congelados sob medida</span>
+            Pare de cozinhar todo dia: <span className="text-teal">150 receitas para congelar</span> num cardápio sob medida
           </h1>
           <p className="mt-3 text-[16.5px] leading-relaxed text-petroleo/75">
-            <b className="text-petroleo">150 receitas caseiras e saudáveis</b> para congelar, organizadas num cardápio para a sua rotina e o seu bolso. Comida pronta sempre à mão, com mais tempo livre e até{' '}
+            <b className="text-petroleo">Receitas caseiras e saudáveis</b>, organizadas para a sua rotina e o seu bolso. Comida pronta sempre à mão, mais tempo livre e até{' '}
             <span className="grifo font-extrabold text-petroleo">R$ 500 a menos</span> de gasto por mês.
           </p>
         </div>
@@ -237,12 +238,12 @@ function Inicio({ onComecar }: { onComecar: () => void }) {
         <p className="mt-2.5 flex items-center justify-center gap-1.5 text-[13.5px] font-bold text-petroleo/55">
           <Timer size={14} /> Responda 10 perguntas rápidas · 1 minuto
         </p>
+        <Confianca />
 
         <div className="mt-6 overflow-hidden rounded-[20px] bg-white shadow-cartao">
           {chef.capa && (
             <div className="relative">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={chef.capa} alt={`${chef.nome} com o caderno de receitas`} width={720} height={900} className="aspect-[5/4] w-full object-cover object-[center_30%]" loading="lazy" />
+              <Image src={chef.capa} alt={`${chef.nome} com o caderno de receitas`} width={720} height={900} sizes="(max-width: 520px) 100vw, 480px" className="aspect-[5/4] w-full object-cover object-[center_30%]" />
               <span className="absolute bottom-3 left-3 rounded-full bg-white/95 px-3 py-1 text-[12.5px] font-extrabold text-teal-escuro shadow">
                 {chef.nome} · {chef.curto.split(' · ')[1] ?? chef.curto}
               </span>
@@ -324,7 +325,7 @@ function Inicio({ onComecar }: { onComecar: () => void }) {
 
         <section className="mt-9 -mx-4">
           <h2 className="px-4 text-center font-display text-[22px] font-black leading-tight">Quem já tem o freezer cheio</h2>
-          <Depoimentos />
+          <Depoimentos escritos />
         </section>
 
         <Botao onClick={comecar} className="mt-5">
@@ -338,18 +339,34 @@ function Inicio({ onComecar }: { onComecar: () => void }) {
   );
 }
 
+/** Selos de confiança. A nota só aparece quando preenchida com números reais (config/oferta.ts → avaliacao). */
+function Confianca() {
+  return (
+    <div className="mt-4 space-y-2.5">
+      {avaliacao.nota > 0 && avaliacao.total > 0 && (
+        <div className="flex items-center justify-center gap-2 text-[14px] font-extrabold">
+          <Estrelas size={16} />
+          <span>
+            {avaliacao.nota.toFixed(1).replace('.', ',')} de 5 · <span className="text-petroleo/60">{avaliacao.total.toLocaleString('pt-BR')} avaliações</span>
+          </span>
+        </div>
+      )}
+      <ul className="flex flex-wrap justify-center gap-x-3.5 gap-y-1.5 text-[12.5px] font-extrabold text-petroleo/65">
+        <li className="flex items-center gap-1"><ShieldCheck size={14} className="text-teal" /> Garantia de {garantiaDias} dias</li>
+        <li className="flex items-center gap-1"><Zap size={14} className="text-teal" /> Acesso na hora</li>
+        <li className="flex items-center gap-1"><Lock size={13} className="text-teal" /> Compra segura</li>
+      </ul>
+    </div>
+  );
+}
+
 function Vitrine() {
   return (
-    <div className="relative mx-auto mt-6 h-[300px] max-w-[360px]">
-      <div className="absolute left-0 top-9 w-[38%] -rotate-6 overflow-hidden rounded-2xl shadow-livro ring-4 ring-white">
-        <Image src={capas.cardapio} alt="Cardápio personalizado" width={300} height={420} className="aspect-[3/4.2] w-full object-cover object-top" priority />
-      </div>
-      <div className="absolute right-0 top-9 w-[38%] rotate-6 overflow-hidden rounded-2xl shadow-livro ring-4 ring-white">
-        <Image src={capas.congelamento} alt="Potes etiquetados no freezer" width={300} height={420} className="aspect-[3/4.2] w-full object-cover object-top" priority />
-      </div>
-      <div className="absolute left-1/2 top-0 z-10 w-[52%] -translate-x-1/2 overflow-hidden rounded-2xl shadow-livro ring-4 ring-white">
-        <Image src={capas.receitas} alt="Livro com 150 receitas para o freezer" width={380} height={530} className="aspect-[3/4.2] w-full object-cover object-top" priority />
-      </div>
+    <div className="relative mx-auto mt-6 h-[305px] w-full max-w-[360px]">
+      <div aria-hidden className="absolute inset-x-8 bottom-10 h-7 rounded-[50%]" style={{ background: 'radial-gradient(closest-side, rgba(31,51,66,.32), transparent)' }} />
+      <Livro src={capas.cardapio} alt="Cardápio de 30 dias" largura="37%" inclinar={16} className="absolute bottom-14 left-[1%] -rotate-[5deg]" prioridade />
+      <Livro src={capas.congelamento} alt="Manual do Congelamento Perfeito" largura="37%" inclinar={-16} className="absolute bottom-14 right-[1%] rotate-[5deg]" prioridade />
+      <Livro src={capas.receitas} alt="Livro com 150 receitas para congelar" largura="50%" inclinar={-8} className="absolute bottom-9 left-1/2 z-10 -translate-x-1/2" prioridade />
       <span className="absolute -bottom-1 left-1/2 z-20 flex -translate-x-1/2 items-center gap-1.5 whitespace-nowrap rounded-full bg-laranja px-3.5 py-1.5 text-[13px] font-black text-white shadow-laranja">
         <ChefHat size={15} strokeWidth={2.6} /> 150 receitas para congelar
       </span>

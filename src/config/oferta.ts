@@ -21,15 +21,21 @@ export const valorBR = (n: number) => (Number.isInteger(n) ? String(n) : n.toFix
 export const brl = (n: number) => `R$ ${valorBR(n)}`;
 
 /**
- * Capas ilustrativas da página (retrato 3:4.2, 900×1260). Fonte: materiais/site-capas/capas.html
- * (regerar: node materiais/site-capas/render.cjs public/img/ilustra). As capas reais ficam só nos PDFs.
+ * Capas reais (página 1 de cada PDF, 640×907), mostradas como e-book 3D pelo componente <Livro>.
+ * O cardápio tem uma capa por perfil do quiz: capaCardapio(perfil).
  */
 export const capas = {
-  receitas: '/img/ilustra/receitas.webp',
-  cardapio: '/img/ilustra/cardapio.webp',
-  lista: '/img/ilustra/lista.webp',
-  congelamento: '/img/ilustra/congelamento.webp',
+  receitas: '/img/capas/receitas.webp',
+  cardapio: '/img/capas/cardapio-corrida.webp',
+  lista: '/img/capas/lista.webp',
+  preparo: '/img/capas/preparo.webp',
+  congelamento: '/img/capas/congelamento.webp',
+  substituicoes: '/img/capas/substituicoes.webp',
+  etiquetas: '/img/capas/etiquetas.webp',
+  temperos: '/img/capas/temperos.webp',
+  freezer: '/img/capas/freezer.webp',
 };
+export const capaCardapio = (perfil?: string) => (perfil ? `/img/capas/cardapio-${perfil}.webp` : capas.cardapio);
 
 export type Item = { id: string; titulo: string; desc: string; valor: number; img?: string; itens?: string[] };
 
@@ -61,6 +67,7 @@ export const entregaveis: Item[] = [
     titulo: 'Guia de Preparo Otimizado',
     desc: 'A ordem certa para cozinhar várias receitas no mesmo dia, aproveitando panela, forno e ingredientes.',
     valor: 19,
+    img: capas.preparo,
   },
   {
     id: 'congelamento',
@@ -72,10 +79,10 @@ export const entregaveis: Item[] = [
 ];
 
 export const bonus: Item[] = [
-  { id: 'substituicoes', titulo: 'Guia de Substituições Econômicas', desc: 'Ingrediente caro, em falta ou que alguém não come? Troque sem errar a receita.', valor: 17 },
-  { id: 'etiquetas', titulo: 'Kit de Etiquetas para Freezer', desc: 'Etiquetas prontas para imprimir: nome do prato, data e validade. Nada de pote misterioso.', valor: 12 },
-  { id: 'temperos', titulo: '20 Temperos e Marinadas Caseiras', desc: 'Temperos prontos para congelar em porções e dar sabor de restaurante em minutos.', valor: 19 },
-  { id: 'freezer', titulo: 'Guia do Freezer Organizado', desc: 'Como arrumar o freezer, mesmo pequeno, para caber o mês e achar tudo rápido.', valor: 15 },
+  { id: 'substituicoes', titulo: 'Guia de Substituições Econômicas', desc: 'Ingrediente caro, em falta ou que alguém não come? Troque sem errar a receita.', valor: 17, img: capas.substituicoes },
+  { id: 'etiquetas', titulo: 'Kit de Etiquetas para Freezer', desc: 'Etiquetas prontas para imprimir: nome do prato, data e validade. Nada de pote misterioso.', valor: 12, img: capas.etiquetas },
+  { id: 'temperos', titulo: '20 Temperos e Marinadas Caseiras', desc: 'Temperos prontos para congelar em porções e dar sabor de restaurante em minutos.', valor: 19, img: capas.temperos },
+  { id: 'freezer', titulo: 'Guia do Freezer Organizado', desc: 'Como arrumar o freezer, mesmo pequeno, para caber o mês e achar tudo rápido.', valor: 15, img: capas.freezer },
 ];
 
 export const valorTotal = [...entregaveis, ...bonus].reduce((s, i) => s + i.valor, 0);
@@ -84,6 +91,15 @@ export const valorTotal = [...entregaveis, ...bonus].reduce((s, i) => s + i.valo
  * Depoimentos. Use prints reais (depoimentosPrints) assim que existirem.
  * Aviso "Depoimentos ilustrativos": desligado por padrão (NEXT_PUBLIC_DEPOIMENTOS_AVISO=1 liga).
  */
+/**
+ * Nota média das avaliações, mostrada no topo da página de entrada. Só aparece quando preenchida
+ * com números reais (ex.: avaliações da Kiwify ou de uma pesquisa com clientes).
+ * Vercel: NEXT_PUBLIC_AVALIACAO_NOTA=4.9 e NEXT_PUBLIC_AVALIACAO_TOTAL=1493
+ */
+export const avaliacao = {
+  nota: Number(process.env.NEXT_PUBLIC_AVALIACAO_NOTA || 0),
+  total: Number(process.env.NEXT_PUBLIC_AVALIACAO_TOTAL || 0),
+};
 export const depoimentosAviso = process.env.NEXT_PUBLIC_DEPOIMENTOS_AVISO === '1';
 export const depoimentos: { nome: string; info: string; txt: string; foto?: string }[] = [
   { nome: 'Camila R.', info: 'mãe de 2, trabalha fora', txt: 'Domingo eu cozinho, segunda a sexta eu só esquento. Parei de chegar em casa e pedir lanche porque não tinha nada pronto. Só no delivery já sobrou dinheiro.' },

@@ -7,10 +7,11 @@ import {
   ShieldCheck, ShoppingCart, Snowflake, Sparkles, Star, Tag, Users, Wallet, X, Boxes, Flame, Leaf,
 } from 'lucide-react';
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { Livro } from './Livro';
 import { Logo } from './Marca';
 import {
   bonus, brl, checkout, depoimentos, depoimentosAviso, depoimentosPrints, entregaveis, faq, garantiaDias, marca, preco, prova,
-  capas, chef, fotos, reservaMinutos, valorTotal, type Item,
+  capas, capaCardapio, chef, fotos, reservaMinutos, valorTotal, type Item,
 } from '@/config/oferta';
 import { CATS, PERFIS, PERGUNTAS, ajustes, economiaMes, feitoPara, mapaDoMes, numPessoas, porcoesMes, type Cat, type PerfilId, type Respostas } from '@/lib/quiz';
 import { comPerfil, destinoCheckout, track } from '@/lib/tracking';
@@ -106,7 +107,7 @@ export function Oferta({ r, perfil }: { r: Respostas; perfil: PerfilId }) {
       </section>
 
       <section className="wrap pt-5">
-        <KitPronto perfil={P.nome} />
+        <KitPronto perfil={P.nome} id={perfil} />
       </section>
 
       {/* 2. Números do plano */}
@@ -176,7 +177,7 @@ export function Oferta({ r, perfil }: { r: Respostas; perfil: PerfilId }) {
           ))}
         </ul>
         <div className="mt-5 overflow-hidden rounded-[22px] bg-teal text-white">
-          {fotos.marmitas && <Image src={fotos.marmitas} alt="Marmitas prontas para congelar" width={1000} height={625} className="aspect-[16/10] w-full object-cover" />}
+          {fotos.marmitas && <Image src={fotos.marmitas} alt="Marmitas prontas para congelar" width={1000} height={625} sizes="(max-width: 520px) 100vw, 480px" className="aspect-[16/10] w-full object-cover" />}
           <div className="p-5">
           <p className="font-display text-[19px] font-black leading-snug">O problema não é falta de vontade. É falta de um plano feito para a sua casa.</p>
           <p className="mt-2 text-[15px] leading-relaxed text-white/85">
@@ -193,7 +194,7 @@ export function Oferta({ r, perfil }: { r: Respostas; perfil: PerfilId }) {
           <h2 className="mt-1.5 text-center titulo">150 receitas e um plano para o mês inteiro</h2>
           <div className="mt-6 space-y-4">
             {entregaveis.map((it, i) => (
-              <Entregavel key={it.id} it={it} n={i + 1} perfil={it.id === 'cardapio' ? P.nome : undefined} />
+              <Entregavel key={it.id} it={it} n={i + 1} perfil={it.id === 'cardapio' ? P.nome : undefined} perfilId={perfil} />
             ))}
           </div>
         </div>
@@ -209,6 +210,7 @@ export function Oferta({ r, perfil }: { r: Respostas; perfil: PerfilId }) {
           <div className="mt-6 grid grid-cols-2 gap-3">
             {bonus.map((b, i) => (
               <div key={b.id} className="flex flex-col rounded-[20px] bg-white p-4 shadow-cartao">
+                {b.img && <Livro src={b.img} alt="" largura={92} inclinar={-14} className="mx-auto mb-3.5 mt-0.5" />}
                 <span className="text-[11px] font-black uppercase tracking-[.1em] text-laranja">Bônus {i + 1}</span>
                 <p className="mt-1 font-display text-[15.5px] font-black leading-tight">{b.titulo}</p>
                 <p className="mt-1.5 flex-1 text-[13px] leading-snug text-petroleo/65">{b.desc}</p>
@@ -271,7 +273,7 @@ export function Oferta({ r, perfil }: { r: Respostas; perfil: PerfilId }) {
       <section className="wrap pt-12">
         <p className="rotulo text-center text-laranja">{marca.metodo}</p>
         <h2 className="mt-1.5 text-center titulo">Como o seu mês fica resolvido</h2>
-        {fotos.freezer && <Image src={fotos.freezer} alt="Freezer organizado com potes etiquetados" width={1000} height={625} className="mt-5 aspect-[16/10] w-full rounded-[22px] object-cover shadow-suave" />}
+        {fotos.freezer && <Image src={fotos.freezer} alt="Freezer organizado com potes etiquetados" width={1000} height={625} sizes="(max-width: 520px) 100vw, 480px" className="mt-5 aspect-[16/10] w-full rounded-[22px] object-cover shadow-suave" />}
         <div className="relative mt-6 space-y-3 before:absolute before:bottom-6 before:left-[21px] before:top-6 before:w-0.5 before:bg-teal/20">
           {[
             [ClipboardList, 'Personalização', 'As receitas e o cardápio foram escolhidos com as suas respostas: porções, gostos, rotina e orçamento.'],
@@ -327,7 +329,7 @@ export function Oferta({ r, perfil }: { r: Respostas; perfil: PerfilId }) {
       <section className="wrap pt-12">
         <h2 className="text-center titulo">Recapitulando o que você leva hoje</h2>
         <div className="mt-5">
-          <KitPronto perfil={P.nome} compacto />
+          <KitPronto perfil={P.nome} id={perfil} compacto />
         </div>
         <div className="cartao mt-5 p-4">
           <ul className="space-y-2">
@@ -385,7 +387,7 @@ export function Oferta({ r, perfil }: { r: Respostas; perfil: PerfilId }) {
       </footer>
 
       {/* Barra fixa */}
-      <div className={`fixed inset-x-0 bottom-0 z-40 border-t border-petroleo/10 bg-white/95 pb-[max(10px,env(safe-area-inset-bottom))] pt-2.5 backdrop-blur transition-transform duration-300 ${barra ? 'translate-y-0' : 'translate-y-full'}`}>
+      <div className={`fixed inset-x-0 bottom-0 z-40 border-t border-petroleo/10 bg-white pb-[max(10px,env(safe-area-inset-bottom))] pt-2.5 shadow-[0_-8px_24px_-12px_rgba(31,51,66,.25)] transition-transform duration-300 ${barra ? 'translate-y-0' : 'translate-y-full'}`}>
         <div className="wrap flex items-center gap-3">
           <div className="shrink-0 leading-tight">
             <p className="text-[11.5px] font-bold text-petroleo/45 line-through">{brl(valorTotal)}</p>
@@ -490,12 +492,12 @@ function CaixaPreco({ refEl, comprar }: { refEl?: React.RefObject<HTMLDivElement
   );
 }
 
-function Entregavel({ it, n, perfil }: { it: Item; n: number; perfil?: string }) {
+function Entregavel({ it, n, perfil, perfilId }: { it: Item; n: number; perfil?: string; perfilId?: PerfilId }) {
   return (
     <div className="flex gap-3.5 rounded-[20px] bg-creme-claro p-3.5 ring-1 ring-petroleo/[.05]">
       <div className="relative w-[92px] shrink-0">
         {it.img ? (
-          <Image src={it.img} alt="" width={184} height={280} className="h-[132px] w-full rounded-xl object-cover object-top shadow-livro" />
+          <Livro src={it.id === 'cardapio' && perfilId ? capaCardapio(perfilId) : it.img} alt="" largura={88} inclinar={-14} className="mt-1" />
         ) : (
           <div className="grid h-[132px] w-full place-items-center rounded-xl bg-gradient-to-br from-teal to-teal-escuro p-2 text-center shadow-livro">
             <div>
@@ -523,7 +525,7 @@ function Entregavel({ it, n, perfil }: { it: Item; n: number; perfil?: string })
   );
 }
 
-function Estrelas({ size = 15 }: { size?: number }) {
+export function Estrelas({ size = 15 }: { size?: number }) {
   return (
     <span className="flex text-laranja">
       {Array.from({ length: 5 }, (_, i) => (
@@ -533,8 +535,8 @@ function Estrelas({ size = 15 }: { size?: number }) {
   );
 }
 
-export function Depoimentos() {
-  if (depoimentosPrints.length) {
+export function Depoimentos({ escritos = false }: { escritos?: boolean }) {
+  if (depoimentosPrints.length && !escritos) {
     const lista = [...depoimentosPrints, ...depoimentosPrints];
     return (
       <div className="carrossel mt-6" style={{ ['--dur' as string]: `${depoimentosPrints.length * 7}s` }}>
@@ -549,10 +551,13 @@ export function Depoimentos() {
     );
   }
   return (
-    <div className="wrap mt-6 space-y-3">
+    <div className="wrap mt-5 space-y-3">
       {depoimentos.map((d) => (
-        <figure key={d.nome} className="rounded-[20px] bg-creme-claro p-4 ring-1 ring-petroleo/[.05]">
-          <Estrelas />
+        <figure key={d.nome} className="rounded-[20px] bg-white p-4 shadow-cartao ring-1 ring-petroleo/[.04]">
+          <div className="flex items-center gap-2">
+            <Estrelas />
+            <span className="text-[13px] font-black text-petroleo/70">5,0</span>
+          </div>
           <blockquote className="mt-2 text-[15px] leading-relaxed">“{d.txt}”</blockquote>
           <figcaption className="mt-3 flex items-center gap-2.5">
             <span className="grid h-9 w-9 place-items-center rounded-full bg-teal font-display text-[15px] font-black text-white">{d.nome[0]}</span>
@@ -570,7 +575,7 @@ export function Depoimentos() {
 
 function PopupSaida({ perfil, onFechar, comprar }: { perfil: string; onFechar: () => void; comprar: Comprar }) {
   return (
-    <div className="fixed inset-0 z-50 grid place-items-end bg-petroleo/60 p-3 backdrop-blur-sm sm:place-items-center" onClick={onFechar}>
+    <div className="fixed inset-0 z-50 grid place-items-end bg-petroleo/70 p-3 sm:place-items-center" onClick={onFechar}>
       <div className="wrap animate-entra !px-0" onClick={(e) => e.stopPropagation()}>
         <div className="relative rounded-[24px] bg-white p-5 text-center shadow-suave">
           <button onClick={onFechar} aria-label="Fechar" className="absolute right-3 top-3 grid h-9 w-9 place-items-center rounded-full text-petroleo/50 hover:bg-petroleo/5">
@@ -595,24 +600,15 @@ function PopupSaida({ perfil, onFechar, comprar }: { perfil: string; onFechar: (
 
 /* ----------------------------------------------------- kit, mapa, chef */
 
-function KitPronto({ perfil, compacto = false }: { perfil: string; compacto?: boolean }) {
-  const itens: [string, string][] = [
-    [capas.cardapio, 'Cardápio'],
-    [capas.receitas, '150 receitas'],
-    [capas.lista, 'Lista de compras'],
-    [capas.congelamento, 'Congelamento'],
-  ];
+function KitPronto({ perfil, id, compacto = false }: { perfil: string; id: PerfilId; compacto?: boolean }) {
   return (
     <div className={`padrao relative overflow-hidden rounded-[24px] px-3 ${compacto ? 'pb-4 pt-5' : 'pb-5 pt-6'}`}>
-      <div className="flex items-end justify-center">
-        {itens.map(([img, t], i) => (
-          <div
-            key={t}
-            className={`relative overflow-hidden rounded-xl bg-white shadow-livro ring-2 ring-white ${i === 1 ? 'z-10 w-[34%]' : 'w-[24%]'} ${i === 0 ? 'translate-x-3 -rotate-6' : i === 2 ? '-translate-x-2 rotate-3' : i === 3 ? '-translate-x-4 rotate-6' : ''}`}
-          >
-            <Image src={img} alt={t} width={300} height={440} className="aspect-[3/4.4] w-full object-cover object-top" />
-          </div>
-        ))}
+      <div className="relative mx-auto h-[205px] w-full max-w-[340px] min-[400px]:h-[225px]">
+        <div aria-hidden className="absolute inset-x-6 bottom-1 h-6 rounded-[50%]" style={{ background: 'radial-gradient(closest-side, rgba(31,51,66,.32), transparent)' }} />
+        <Livro src={capas.lista} alt="Lista de compras" largura="27%" inclinar={14} className="absolute bottom-3 left-0 -rotate-[7deg]" />
+        <Livro src={capas.congelamento} alt="Manual do congelamento" largura="27%" inclinar={-14} className="absolute bottom-3 right-0 rotate-[7deg]" />
+        <Livro src={capas.receitas} alt="150 receitas" largura="33%" inclinar={10} className="absolute bottom-2 left-[15%] z-10 -rotate-[2deg]" />
+        <Livro src={capaCardapio(id)} alt={`Cardápio ${perfil}`} largura="38%" inclinar={-8} className="absolute bottom-0 right-[13%] z-20" />
       </div>
       {!compacto && (
         <div className="mt-4 text-center">
@@ -695,7 +691,7 @@ const negrito = (t: string) => t.split(/\*\*(.+?)\*\*/g).map((x, i) => (i % 2 ? 
 
 export function AvatarChef({ tamanho = 44, className = '' }: { tamanho?: number; className?: string }) {
   return chef.foto ? (
-    <Image src={chef.foto} alt={chef.nome} width={tamanho * 2} height={tamanho * 2} className={`shrink-0 rounded-full object-cover ring-2 ring-white ${className}`} style={{ width: tamanho, height: tamanho }} />
+    <Image src={chef.foto} alt={chef.nome} width={tamanho * 2} height={tamanho * 2} sizes={`${tamanho}px`} className={`shrink-0 rounded-full object-cover ring-2 ring-white ${className}`} style={{ width: tamanho, height: tamanho }} />
   ) : (
     <span className={`grid shrink-0 place-items-center rounded-full bg-teal font-display font-black text-white ring-2 ring-white ${className}`} style={{ width: tamanho, height: tamanho, fontSize: tamanho * 0.36 }}>
       {chef.nome.replace(/^Chef\s+/i, '').slice(0, 2)}
@@ -706,7 +702,7 @@ export function AvatarChef({ tamanho = 44, className = '' }: { tamanho?: number;
 function Chef() {
   return (
     <div className="overflow-hidden rounded-[24px] bg-white shadow-suave ring-1 ring-petroleo/[.06]">
-      {chef.destaque && <Image src={chef.destaque} alt={`${chef.nome} na cozinha`} width={800} height={1000} className="aspect-[4/5] w-full object-cover" />}
+      {chef.destaque && <Image src={chef.destaque} alt={`${chef.nome} na cozinha`} width={800} height={1000} sizes="(max-width: 520px) 100vw, 480px" className="aspect-[4/5] w-full object-cover" />}
       <div className="p-5">
         <p className="rotulo text-laranja">Quem criou o método</p>
         <div className="mt-2 flex items-center gap-3">
