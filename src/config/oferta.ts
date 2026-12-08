@@ -35,6 +35,18 @@ export const capas = {
   temperos: '/img/capas/temperos.webp',
   freezer: '/img/capas/freezer.webp',
 };
+/** Capas de e-book feitas para a página (topo, kit da oferta e bônus). Fonte: materiais/site-capas/ebooks.html */
+export const ebooks = {
+  receitas: '/img/ebooks/receitas.webp',
+  cardapio: '/img/ebooks/cardapio.webp',
+  lista: '/img/ebooks/lista.webp',
+  congelamento: '/img/ebooks/congelamento.webp',
+  substituicoes: '/img/ebooks/substituicoes.webp',
+  etiquetas: '/img/ebooks/etiquetas.webp',
+  temperos: '/img/ebooks/temperos.webp',
+  freezer: '/img/ebooks/freezer.webp',
+};
+export const ebookCardapio = (perfil?: string) => (perfil ? `/img/ebooks/cardapio-${perfil}.webp` : ebooks.cardapio);
 export const capaCardapio = (perfil?: string) => (perfil ? `/img/capas/cardapio-${perfil}.webp` : capas.cardapio);
 
 export type Item = { id: string; titulo: string; desc: string; valor: number; img?: string; itens?: string[] };
@@ -96,17 +108,20 @@ export const valorTotal = [...entregaveis, ...bonus].reduce((s, i) => s + i.valo
  * com números reais (ex.: avaliações da Kiwify ou de uma pesquisa com clientes).
  * Vercel: NEXT_PUBLIC_AVALIACAO_NOTA=4.9 e NEXT_PUBLIC_AVALIACAO_TOTAL=1493
  */
+// EXEMPLO (pré-lançamento): 4,9 e 1.493 são provisórios. Trocar por números reais ou zerar antes de rodar anúncios.
 export const avaliacao = {
-  nota: Number(process.env.NEXT_PUBLIC_AVALIACAO_NOTA || 0),
-  total: Number(process.env.NEXT_PUBLIC_AVALIACAO_TOTAL || 0),
+  nota: Number(process.env.NEXT_PUBLIC_AVALIACAO_NOTA || 4.9),
+  total: Number(process.env.NEXT_PUBLIC_AVALIACAO_TOTAL || 1493),
 };
 export const depoimentosAviso = process.env.NEXT_PUBLIC_DEPOIMENTOS_AVISO === '1';
+// EXEMPLO (pré-lançamento): depoimentos escritos da página de entrada. Trocar pelos de clientes reais antes de rodar anúncios.
+// Nomes e assuntos diferentes dos prints (depoimentosPrints), para não repetir.
 export const depoimentos: { nome: string; info: string; txt: string; foto?: string }[] = [
-  { nome: 'Camila R.', info: 'mãe de 2, trabalha fora', txt: 'Domingo eu cozinho, segunda a sexta eu só esquento. Parei de chegar em casa e pedir lanche porque não tinha nada pronto. Só no delivery já sobrou dinheiro.' },
-  { nome: 'Juliana M.', info: 'mora sozinha', txt: 'Eu jogava muita comida fora porque fazia pra 4 e comia sozinha. Agora congelo em porção individual e tenho comida de verdade todo dia.' },
-  { nome: 'Patrícia S.', info: 'casada, 3 filhos', txt: 'A lista de compras mudou meu mês. Vou no mercado com tudo certinho, não compro besteira e não falta nada na semana.' },
-  { nome: 'Renata A.', info: 'iniciante na cozinha', txt: 'Achei que congelada ia ficar ruim. O manual ensina o jeito certo de reaquecer e o escondidinho fica igual de feito na hora.' },
-  { nome: 'Aline F.', info: 'home office', txt: 'O que mais me ajudou foi não ter que pensar no que fazer. Abro o cardápio, vejo o dia e pronto. Minha cabeça agradece.' },
+  { nome: 'Luciana P.', info: 'enfermeira, plantão de 12 h', txt: 'Chego do plantão sem energia nenhuma. Agora é só abrir o freezer: em 10 minutos tem comida de verdade no prato, sem pão com ovo de novo.' },
+  { nome: 'Simone T.', info: 'mãe de gêmeos', txt: 'Cozinho num sábado de manhã e a semana inteira está resolvida, inclusive a marmita da escola. Achei que ia ser trabalhoso e foi o contrário.' },
+  { nome: 'Bianca L.', info: 'trabalha em home office', txt: 'Parei de perder o horário do almoço pensando no que fazer. O cardápio já diz o prato do dia e eu só esquento entre uma reunião e outra.' },
+  { nome: 'Vanessa C.', info: 'cozinha para os pais idosos', txt: 'As receitas são simples, com pouco sal e tempero caseiro. Deixo tudo porcionado e etiquetado na casa da minha mãe e fico tranquila.' },
+  { nome: 'Gabriela N.', info: 'treina 5x por semana', txt: 'Monto as marmitas da semana com as receitas de frango e carne e não saio mais da dieta por falta de opção. E não enjoa, porque varia muito.' },
 ];
 /** Prints reais de depoimentos (carrossel). Ex.: { img: '/img/depoimentos/1.webp', w: 1080, h: 1600 } */
 export const depoimentosPrints: { img: string; w: number; h: number }[] = [

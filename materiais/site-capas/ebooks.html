@@ -1,0 +1,87 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<!-- Capas de e-book só para a página (mostradas em 3D pelo componente Livro). Regerar: node materiais/site-capas/render-ebooks.cjs -->
+<script src="icones.js"></script>
+<style>
+@font-face{font-family:N;src:url(../fontes/nunito.woff2);font-weight:200 1000}
+@font-face{font-family:K;src:url(../fontes/kaushan.woff2)}
+:root{--pet:#1F3342;--teal:#008A76;--tealE:#006F5F;--lar:#F08A3C;--larE:#D9712A;--sv:#B9D9A7;--verde:#5E9E4A;--mel:#F6C453;--cr:#FBF4E8;--azul:#5B93C4}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:N,sans-serif;background:#ccc;display:flex;flex-wrap:wrap;gap:10px;padding:10px}
+.eb{width:320px;height:453px;position:relative;overflow:hidden;color:var(--pet);background:linear-gradient(160deg,var(--b1),var(--b2))}
+.eb>*{position:absolute}
+/* decoração de fundo */
+.blob1{width:250px;height:250px;border-radius:50%;right:-110px;top:-90px;background:var(--a1)}
+.blob2{width:180px;height:180px;border-radius:50%;left:-80px;bottom:30px;background:var(--a2)}
+.rings{right:-60px;top:-40px;width:230px;height:230px;border-radius:50%;box-shadow:0 0 0 14px rgba(255,255,255,.07),0 0 0 28px rgba(255,255,255,.05),0 0 0 42px rgba(255,255,255,.035)}
+.dots{inset:0;background-image:radial-gradient(rgba(255,255,255,.22) 1.3px,transparent 1.5px);background-size:12px 12px;-webkit-mask-image:radial-gradient(70% 45% at 100% 100%,#000,transparent);mask-image:radial-gradient(70% 45% at 100% 100%,#000,transparent)}
+.stripe{left:-40px;bottom:118px;width:420px;height:16px;transform:rotate(-8deg);background:repeating-linear-gradient(90deg,var(--a1) 0 18px,transparent 18px 30px);opacity:.35}
+/* painel do título */
+.panel{left:18px;right:18px;top:58px;background:var(--cr);border-radius:20px;padding:40px 16px 16px;text-align:center;box-shadow:0 18px 30px -18px rgba(0,0,0,.55)}
+.panel:after{content:"";position:absolute;left:14px;right:14px;bottom:-7px;height:14px;border-radius:0 0 16px 16px;background:rgba(255,255,255,.35);z-index:-1}
+.pill{left:50%;top:18px;transform:translateX(-50%);background:#fff;border-radius:999px;padding:6px 14px;box-shadow:0 8px 16px -8px rgba(0,0,0,.45);z-index:3}
+.pill img{width:58px;display:block}
+.kick{font-size:9px;font-weight:900;letter-spacing:.2em;text-transform:uppercase;color:var(--k)}
+.kick:before,.kick:after{content:"";display:inline-block;width:14px;height:2px;background:currentColor;vertical-align:middle;margin:0 6px;border-radius:2px;opacity:.6}
+h1{font-weight:900;letter-spacing:-.025em;line-height:1;font-size:27px;margin-top:6px}
+h1 em{font-style:normal;color:var(--k);position:relative;z-index:0}
+h1 em:after{content:"";position:absolute;left:-2px;right:-2px;bottom:1px;height:9px;background:var(--mel);opacity:.55;border-radius:4px;z-index:-1}
+h1 .n{display:block;font-size:58px;line-height:.9;color:var(--k)}
+.brush{font-family:K,cursive;font-size:15px;color:var(--larE);margin-top:5px}
+.sub{margin:7px 8px 0;font-size:10.5px;font-weight:700;color:#5E7080;line-height:1.38}
+.chip{display:inline-block;margin-top:8px;background:var(--k);color:#fff;font-size:10px;font-weight:900;padding:4px 10px;border-radius:999px}
+/* ilustração */
+.art{left:50%;bottom:34px;width:150px;height:150px;margin-left:-75px}
+.art .disc{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 200deg,var(--a1),var(--a2),var(--a3),var(--a1));box-shadow:0 14px 26px -12px rgba(0,0,0,.5)}
+.art .disc:after{content:"";position:absolute;inset:9px;border-radius:50%;background:var(--b2);box-shadow:inset 0 0 0 2px rgba(255,255,255,.25)}
+.art .ico{position:absolute;inset:0;display:grid;place-items:center;z-index:2}
+.art .ico svg{width:74px;height:74px;stroke:#fff;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.st{position:absolute;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;box-shadow:0 8px 14px -8px rgba(0,0,0,.55);z-index:3}
+.st svg{width:19px;height:19px;stroke:#fff;fill:none;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
+.st.a{left:-30px;top:18px;transform:rotate(-10deg)}.st.b{right:-30px;top:52px;transform:rotate(9deg)}.st.c{left:-6px;bottom:-6px;width:30px;height:30px;border-radius:50%}
+.st.c svg{width:15px;height:15px}
+.spark{width:14px;height:14px;stroke:var(--mel);fill:none;stroke-width:2.6;stroke-linecap:round;z-index:3}
+.seal{right:10px;top:236px;width:56px;height:56px;border-radius:50%;background:var(--mel);color:var(--pet);display:grid;place-content:center;text-align:center;font-weight:900;line-height:1;box-shadow:0 6px 14px -6px rgba(0,0,0,.5);transform:rotate(-12deg);outline:1.5px dashed rgba(31,51,66,.4);outline-offset:-5px;z-index:4}
+.seal b{font-size:18px;display:block}.seal small{font-size:7px;letter-spacing:.08em;text-transform:uppercase}
+.foot{left:0;right:0;bottom:0;height:22px;background:var(--pet);font-size:8px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.82);display:flex;align-items:center;justify-content:center;gap:8px}
+.foot i{width:5px;height:5px;border-radius:50%;background:var(--lar)}
+</style></head><body>
+<div id="out"></div>
+<script>
+const PERFIS={economica:'Família Econômica',corrida:'Família com Rotina Corrida',pratico:'Prático para 1 ou 2 Pessoas',equilibrado:'Alimentação Equilibrada',caseira:'Comida Caseira Tradicional'};
+// b1,b2 = fundo; a1,a2,a3 = acentos; k = cor do destaque no título
+const P={
+ laranja:{b1:'#F7A35C',b2:'#E2772A',a1:'#008A76',a2:'#F6C453',a3:'#B9D9A7',k:'#008A76'},
+ teal:{b1:'#13A58D',b2:'#006F5F',a1:'#F08A3C',a2:'#F6C453',a3:'#B9D9A7',k:'#008A76'},
+ verde:{b1:'#86C06F',b2:'#4E8E3F',a1:'#F08A3C',a2:'#008A76',a3:'#F6C453',k:'#3E7A2E'},
+ petroleo:{b1:'#3A5A70',b2:'#1A2C3A',a1:'#008A76',a2:'#5B93C4',a3:'#F08A3C',k:'#2F6F9E'},
+ tealE:{b1:'#0B8F7B',b2:'#00574A',a1:'#F08A3C',a2:'#B9D9A7',a3:'#F6C453',k:'#006F5F'},
+ laranjaE:{b1:'#EF8F45',b2:'#C25E1C',a1:'#1F3342',a2:'#008A76',a3:'#F6C453',k:'#C25E1C'},
+ azul:{b1:'#2F5F84',b2:'#1F3342',a1:'#F08A3C',a2:'#008A76',a3:'#B9D9A7',k:'#008A76'},
+};
+const cardapio=(id,chip)=>({id,c:'teal',kick:'Cardápio sob medida',h:'Cardápio<br>de <em>30 Dias</em>',sub:'Almoço e jantar do mês, no ritmo da sua casa.',chip,ic:'calendar-check',s:[['utensils','lar'],['clock','mel'],['check','verde']],seal:['30','dias']});
+const L=[
+ {id:'receitas',c:'laranja',kick:'Livro de receitas',h:'<span class="n">150</span>Receitas para <em>Congelar</em>',brush:'o caderno da Chef Ju',ic:'cooking-pot',s:[['chef-hat','teal'],['snowflake','pet'],['leaf','verde']],seal:null},
+ cardapio('cardapio','Feito para a sua rotina'),
+ ...Object.entries(PERFIS).map(([k,n])=>cardapio('cardapio-'+k,n)),
+ {id:'lista',c:'verde',kick:'Lista de compras',h:'Lista de Compras<br><em>Inteligente</em>',sub:'Só o que vai usar, separado por seção do mercado.',ic:'clipboard-list',s:[['shopping-cart','lar'],['leaf','teal'],['check','pet']],seal:['4','listas']},
+ {id:'congelamento',c:'petroleo',kick:'Manual',h:'Congelamento<br><em>Perfeito</em>',sub:'Congelar, descongelar e reaquecer com gosto de feito na hora.',ic:'snowflake',s:[['flame','lar'],['clock','teal'],['check','verde']],seal:['−18','°C']},
+ {id:'substituicoes',c:'tealE',kick:'Bônus 1',h:'Guia de <em>Substituições</em> Econômicas',sub:'Faltou ou está caro? Troque sem errar a receita.',ic:'arrow-left-right',s:[['leaf','verde'],['shopping-cart','lar'],['check','pet']],seal:['B1','bônus']},
+ {id:'etiquetas',c:'laranjaE',kick:'Bônus 2',h:'Kit de <em>Etiquetas</em><br>para Freezer',sub:'Imprima, recorte e cole: nada de pote misterioso.',ic:'tag',s:[['calendar-check','teal'],['snowflake','pet'],['check','verde']],seal:['B2','bônus']},
+ {id:'temperos',c:'verde',kick:'Bônus 3',h:'20 Temperos<br>e <em>Marinadas</em>',sub:'Caldos, bases e temperos congelados em porções.',ic:'leaf',s:[['flame','lar'],['soup','teal'],['sparkles','pet']],seal:['B3','bônus']},
+ {id:'freezer',c:'azul',kick:'Bônus 4',h:'Guia do Freezer<br><em>Organizado</em>',sub:'Cabe o mês inteiro, até no freezer pequeno.',ic:'refrigerator',s:[['package','lar'],['tag','teal'],['snowflake','verde']],seal:['B4','bônus']},
+];
+const COR={lar:'#F08A3C',teal:'#008A76',verde:'#5E9E4A',pet:'#1F3342',mel:'#E0A21B'};
+const svg=(n)=>`<svg viewBox="0 0 24 24">${IC[n]}</svg>`;
+const sp=`<path d="M8 1v4M8 11v4M1 8h4M11 8h4"/>`;
+document.getElementById('out').outerHTML=L.map(x=>{const p=P[x.c];const v=Object.entries(p).map(([k,c])=>`--${k}:${c}`).join(';');return`<div class="eb" id="${x.id}" style="${v}">
+<div class="blob1"></div><div class="rings"></div><div class="blob2"></div><div class="dots"></div>
+<span class="pill"><img src="../../public/img/marca/logo-completo.png"></span>
+<div class="panel"><p class="kick">${x.kick}</p><h1>${x.h}</h1>${x.brush?`<p class="brush">${x.brush}</p>`:''}${x.sub?`<p class="sub">${x.sub}</p>`:''}${x.chip?`<span class="chip">${x.chip}</span>`:''}</div>
+<div class="art"><div class="disc"></div><div class="ico">${svg(x.ic)}</div>
+${x.s.map(([n,c],i)=>`<div class="st ${'abc'[i]}" style="background:${COR[c]}">${svg(n)}</div>`).join('')}
+<svg class="spark" style="position:absolute;right:-8px;bottom:6px" viewBox="0 0 16 16">${sp}</svg><svg class="spark" style="position:absolute;left:20px;top:-14px;width:10px;height:10px" viewBox="0 0 16 16">${sp}</svg></div>
+${x.seal?`<div class="seal"><b>${x.seal[0]}</b><small>${x.seal[1]}</small></div>`:''}
+<div class="foot">por Chef Ju <i></i> Menu no Freezer</div>
+</div>`}).join('');
+</script></body></html>
