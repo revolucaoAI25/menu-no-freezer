@@ -20,15 +20,20 @@ export const reservaMinutos = 15;
 export const valorBR = (n: number) => (Number.isInteger(n) ? String(n) : n.toFixed(2).replace('.', ','));
 export const brl = (n: number) => `R$ ${valorBR(n)}`;
 
-/**
- * Capas dos materiais (retrato 3:4). Enquanto não existirem, usa as imagens da identidade visual.
- * Quando os PDFs ficarem prontos, troque pelas capas reais (public/img/capas/...).
- */
+/** Capas reais dos materiais (página 1 dos PDFs, A5). Regerar: ver materiais/LEIA-ME. */
 export const capas = {
-  receitas: '/img/marca/livro.webp',
-  cardapio: '/img/marca/cardapio.webp',
-  lista: '/img/marca/lista.webp',
-  congelamento: '/img/marca/potes.webp',
+  receitas: '/img/capas/receitas.webp',
+  cardapio: '/img/capas/cardapio.webp',
+  lista: '/img/capas/lista.webp',
+  preparo: '/img/capas/preparo.webp',
+  congelamento: '/img/capas/congelamento.webp',
+  substituicoes: '/img/capas/substituicoes.webp',
+  etiquetas: '/img/capas/etiquetas.webp',
+  temperos: '/img/capas/temperos.webp',
+  freezer: '/img/capas/freezer.webp',
+  snacks: '/img/capas/snacks.webp',
+  sobremesas: '/img/capas/sobremesas.webp',
+  proteicas: '/img/capas/proteicas.webp',
 };
 
 export type Item = { id: string; titulo: string; desc: string; valor: number; img?: string; itens?: string[] };
@@ -61,6 +66,7 @@ export const entregaveis: Item[] = [
     titulo: 'Guia de Preparo Otimizado',
     desc: 'A ordem certa para cozinhar várias receitas no mesmo dia, aproveitando panela, forno e ingredientes.',
     valor: 19,
+    img: capas.preparo,
   },
   {
     id: 'congelamento',
@@ -72,10 +78,10 @@ export const entregaveis: Item[] = [
 ];
 
 export const bonus: Item[] = [
-  { id: 'substituicoes', titulo: 'Guia de Substituições Econômicas', desc: 'Ingrediente caro, em falta ou que alguém não come? Troque sem errar a receita.', valor: 17 },
-  { id: 'etiquetas', titulo: 'Kit de Etiquetas para Freezer', desc: 'Etiquetas prontas para imprimir: nome do prato, data e validade. Nada de pote misterioso.', valor: 12 },
-  { id: 'temperos', titulo: '20 Temperos e Marinadas Caseiras', desc: 'Temperos prontos para congelar em porções e dar sabor de restaurante em minutos.', valor: 19 },
-  { id: 'freezer', titulo: 'Guia do Freezer Organizado', desc: 'Como arrumar o freezer, mesmo pequeno, para caber o mês e achar tudo rápido.', valor: 15 },
+  { id: 'substituicoes', titulo: 'Guia de Substituições Econômicas', desc: 'Ingrediente caro, em falta ou que alguém não come? Troque sem errar a receita.', valor: 17, img: capas.substituicoes },
+  { id: 'etiquetas', titulo: 'Kit de Etiquetas para Freezer', desc: 'Etiquetas prontas para imprimir: nome do prato, data e validade. Nada de pote misterioso.', valor: 12, img: capas.etiquetas },
+  { id: 'temperos', titulo: '20 Temperos e Marinadas Caseiras', desc: 'Temperos prontos para congelar em porções e dar sabor de restaurante em minutos.', valor: 19, img: capas.temperos },
+  { id: 'freezer', titulo: 'Guia do Freezer Organizado', desc: 'Como arrumar o freezer, mesmo pequeno, para caber o mês e achar tudo rápido.', valor: 15, img: capas.freezer },
 ];
 
 export const valorTotal = [...entregaveis, ...bonus].reduce((s, i) => s + i.valor, 0);

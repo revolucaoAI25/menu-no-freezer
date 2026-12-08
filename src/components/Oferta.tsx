@@ -209,6 +209,7 @@ export function Oferta({ r, perfil }: { r: Respostas; perfil: PerfilId }) {
           <div className="mt-6 grid grid-cols-2 gap-3">
             {bonus.map((b, i) => (
               <div key={b.id} className="flex flex-col rounded-[20px] bg-white p-4 shadow-cartao">
+                {b.img && <Image src={b.img} alt="" width={240} height={340} sizes="160px" className="mb-3 aspect-[3/4.2] w-full rounded-xl object-cover object-top shadow-livro" loading="lazy" />}
                 <span className="text-[11px] font-black uppercase tracking-[.1em] text-laranja">Bônus {i + 1}</span>
                 <p className="mt-1 font-display text-[15.5px] font-black leading-tight">{b.titulo}</p>
                 <p className="mt-1.5 flex-1 text-[13px] leading-snug text-petroleo/65">{b.desc}</p>
