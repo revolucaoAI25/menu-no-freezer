@@ -31,7 +31,7 @@ The rules are in `perfilDe()`. **Each profile's "Semana 1" appears in the previe
   - **Main product:** sends the e-mail with **that profile's** menu and shopping list, the recipes, the guides and the 4 bonuses.
   - **Order bump:** sends a separate e-mail with the extra material and forwards the sale to Utmify through the API.
 - `/acesso?t=…` is the permanent download area. If the order has no profile (e.g. a manual resend), the person confirms their profile on that page.
-- `/obrigado` is the page Kiwify sends the buyer to after payment. It shows the downloads straight away; set `OBRIGADO_DOWNLOADS=0` to show only the e-mail notice. It uses the profile from the quiz taken on that device.
+- `/kit-liberado-7q4x` (hard to guess on purpose, do not link it anywhere) is the page Kiwify sends the buyer to after payment. It shows the downloads straight away; set `OBRIGADO_DOWNLOADS=0` to show only the e-mail notice. It uses the profile from the quiz taken on that device.
 - `/admin` (`ADMIN_PASSWORD`): checks the configuration and resends access, choosing the menu.
 
 ### Files (PDFs)
@@ -48,7 +48,7 @@ The PDFs go in `public/m-8f3c1a7e52d94b06/`, using the exact names in `src/confi
 
 1. **Main product**
    - Product: "Menu no Freezer", R$ 19,90.
-   - Thank-you page: `https://SEU-SITE/obrigado`.
+   - Thank-you page: `https://SEU-SITE/kit-liberado-7q4x`.
 2. **The 4 order bumps** (R$ 9,90 each). Their names must contain the keys from `BUMPS` in `src/config/entrega.ts`: "Snacks e Lanches de Freezer", "Sobremesas Express", "Calculadora Inteligente de Calorias e Macros", "Refeições Proteicas Express".
 3. **Webhook** (Apps → Webhooks)
    - URL: `https://SEU-SITE/api/kiwify`.

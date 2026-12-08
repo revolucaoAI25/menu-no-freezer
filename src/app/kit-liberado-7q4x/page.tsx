@@ -9,10 +9,10 @@ export const metadata = { title: 'Compra confirmada · Menu no Freezer', robots:
 export const dynamic = 'force-dynamic';
 
 /**
- * Página para onde a Kiwify manda depois do pagamento (configure em Produto → Página de obrigado).
+ * Página para onde a Kiwify manda depois do pagamento (configure em Produto → Página de obrigado: https://SEU-SITE/kit-liberado-7q4x). Endereço difícil de adivinhar de propósito; não linke em lugar nenhum.
  * Mostra os arquivos na hora (o e-mail chega também). Para não mostrar, OBRIGADO_DOWNLOADS=0.
  */
-export default function Obrigado() {
+export default function KitLiberado() {
   const mostrar = process.env.OBRIGADO_DOWNLOADS !== '0';
   const href = (id: string) => {
     const a = ARQUIVOS.find((x) => x.id === id);
