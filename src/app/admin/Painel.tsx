@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { Logo } from '@/components/Marca';
 import { ORDEM_PERFIS, PERFIS } from '@/lib/quiz';
+import { ETAPAS_FUNIL } from '@/lib/funil';
 
 const KEY = 'mnf:pv';
 const AUTH = 'mnf:admin';
@@ -77,6 +78,8 @@ export function Painel({ status }: { status: Status }) {
             </ul>
             <p className="mt-3 text-[13px] text-petroleo/55">Essas variáveis ficam na Vercel (Settings → Environment Variables) e valem depois de um novo deploy.</p>
           </section>
+
+          <FunilPainel />
 
           <Entrega status={status} />
 
@@ -200,6 +203,82 @@ function Entrega({ status }: { status: Status }) {
             </p>
           )}
         </div>
+      )}
+    </section>
+  );
+}
+
+type Origem = { utm_campaign: string; utm_content: string; sessoes: number; checkouts: number };
+
+function FunilPainel() {
+  const [p, setP] = useState('hoje');
+  const [anuncio, setAnuncio] = useState('');
+  const [d, setD] = useState<{ etapas?: Record<string, number>; origens?: Origem[]; erro?: string } | null>(null);
+
+  useEffect(() => {
+    let senha = '';
+    try {
+      senha = sessionStorage.getItem(SENHA) || '';
+    } catch {
+      /* ignore */
+    }
+    setD(null);
+    const q = new URLSearchParams({ p });
+    if (anuncio) q.set('anuncio', anuncio);
+    fetch(`/api/admin/funil?${q}`, { headers: { 'x-senha': senha } })
+      .then((r) => r.json())
+      .then(setD)
+      .catch(() => setD({ erro: 'Não foi possível carregar.' }));
+  }, [p, anuncio]);
+
+  const et = d?.etapas || {};
+  const topo = et.abertura || 0;
+  return (
+    <section className="cartao p-5">
+      <h2 className="text-[18px] font-bold">Funil: onde as pessoas param</h2>
+      <p className="mt-1 text-[13.5px] text-petroleo/60">Visitantes únicos que chegaram em cada etapa. A % é sobre quem abriu a página; o número em vermelho é a queda em relação à etapa anterior.</p>
+      <div className="mt-3 flex flex-wrap gap-1.5">
+        {[['hoje', 'Hoje'], ['ontem', 'Ontem'], ['7d', '7 dias'], ['30d', '30 dias']].map(([v, t]) => (
+          <button key={v} type="button" onClick={() => setP(v)} className={`rounded-full px-3 py-1 text-[13px] font-bold ${p === v ? 'bg-teal text-white' : 'bg-petroleo/5'}`}>
+            {t}
+          </button>
+        ))}
+      </div>
+      {d?.origens && d.origens.length > 0 && (
+        <select value={anuncio} onChange={(e) => setAnuncio(e.target.value)} className="mt-3 w-full rounded-xl border border-petroleo/15 bg-white px-3 py-2 text-[14px]">
+          <option value="">Todos os anúncios</option>
+          {d.origens.map((o) => (
+            <option key={o.utm_campaign + o.utm_content} value={o.utm_content === '(sem anúncio)' ? '' : o.utm_content}>
+              {o.utm_content.split('|')[0]} · {o.sessoes} visitas · {o.checkouts} checkouts
+            </option>
+          ))}
+        </select>
+      )}
+      {!d ? (
+        <p className="mt-4 text-[14px] text-petroleo/50">Carregando…</p>
+      ) : d.erro ? (
+        <p className="mt-4 rounded-xl bg-alerta-claro p-3 text-[13.5px]">{d.erro}</p>
+      ) : (
+        <ul className="mt-4 space-y-1.5">
+          {ETAPAS_FUNIL.map(([k, t], i) => {
+            const n = et[k] || 0;
+            const ant = i ? et[ETAPAS_FUNIL[i - 1][0]] || 0 : 0;
+            const queda = i && ant ? Math.round((1 - n / ant) * 100) : 0;
+            const pct = topo ? Math.round((n / topo) * 100) : 0;
+            return (
+              <li key={k} className="relative overflow-hidden rounded-lg bg-petroleo/[.04] px-3 py-1.5 text-[13.5px]">
+                <span className="absolute inset-y-0 left-0 bg-teal/15" style={{ width: `${pct}%` }} />
+                <span className="relative flex items-center justify-between gap-2">
+                  <span className="font-bold">{t}</span>
+                  <span className="shrink-0 tabular-nums">
+                    <b>{n}</b> <span className="text-petroleo/50">· {pct}%</span>
+                    {queda > 0 && <span className="ml-1.5 font-bold text-red-700">−{queda}%</span>}
+                  </span>
+                </span>
+              </li>
+            );
+          })}
+        </ul>
       )}
     </section>
   );

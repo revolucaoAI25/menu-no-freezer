@@ -4,6 +4,7 @@ import { CAPITULOS, RECEITAS } from './receitas/index.mjs';
 
 const TROCA = { lactose: 'Sem lactose', vermelha: 'Sem carne vermelha', porco: 'Sem porco', pimenta: 'Sem pimenta', cebola: 'Cebola aparente', outros: 'Outras trocas' };
 const meses = (m) => (m === 1 ? '1 mês' : `${m} meses`);
+import { nutriReceita } from './nutri.mjs';
 const porcoes = (r) => r.rend || `${r.p} porções`;
 
 /**
@@ -93,7 +94,7 @@ export function paginaReceita(r, n) {
       <span class="chip">${icone('pessoas')} ${porcoes(r)}</span>
       <span class="chip">${icone('floco')} ${meses(r.fz)} no freezer</span>
       <span class="chip">${icone('nivel')} ${r.n}</span>
-      ${r.prot ? `<span class="chip" style="background:var(--ac);color:#fff">≈ ${r.prot} g de proteína/porção</span>` : ''}
+      ${(() => { const nu = r.prot ? { prot: r.prot, kcal: r.kcal } : nutriReceita(r); return `<span class="chip" style="background:var(--ac);color:#fff">≈ ${nu.prot} g de proteína${nu.kcal ? ` · ${nu.kcal} kcal` : ''} por porção</span>`; })()}
     </div>
     <div class="rc-cols">
       <div><p class="rc-tit">Ingredientes</p><ul class="ing">${ing}</ul></div>

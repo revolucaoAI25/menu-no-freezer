@@ -13,10 +13,10 @@ const pixelId = utmifyPixel ? '' : (process.env.NEXT_PUBLIC_META_PIXEL_ID || '')
 export const metadata: Metadata = {
   metadataBase: new URL(site),
   title: 'Menu no Freezer · Receba seu cardápio de congelados sob medida',
-  description: 'Pare de cozinhar todo dia: 150 receitas caseiras e saudáveis para congelar, organizadas num cardápio para a sua rotina e o seu bolso.',
+  description: 'Emagreça comendo comida de verdade: 150 receitas saudáveis para congelar, com proteína e calorias por porção, num cardápio sob medida.',
   openGraph: {
     title: 'Menu no Freezer',
-    description: 'Mais praticidade, mais economia, mais sabor. 150 receitas para congelar e um cardápio sob medida.',
+    description: 'Comida saudável pronta no freezer para não furar a dieta. 150 receitas e um cardápio sob medida.',
     images: ['/img/og.jpg'],
     locale: 'pt_BR',
     type: 'website',

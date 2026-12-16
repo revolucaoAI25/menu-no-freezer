@@ -31,12 +31,12 @@ export const PERGUNTAS: Pergunta[] = [
   },
   {
     id: 'objetivo',
-    titulo: 'O que você mais quer mudar na alimentação da sua casa?',
+    titulo: 'O que você mais quer mudar na sua alimentação?',
     opcoes: [
+      { v: 'emagrecer', t: 'Emagrecer sem passar fome', d: 'comida de verdade, na quantidade certa', icone: 'leaf' },
+      { v: 'saude', t: 'Parar de furar a dieta na correria', d: 'ter comida saudável pronta na hora da fome', icone: 'dumbbell' },
       { v: 'economia', t: 'Gastar menos no mercado e no delivery', icone: 'wallet' },
       { v: 'tempo', t: 'Parar de cozinhar todo santo dia', icone: 'clock' },
-      { v: 'saude', t: 'Comer de forma mais saudável', icone: 'leaf' },
-      { v: 'mental', t: 'Parar de pensar "o que eu faço hoje?"', icone: 'brain' },
     ],
   },
   {
@@ -236,7 +236,7 @@ export function perfilDe(r: Respostas): PerfilId {
   const objetivo = um(r, 'objetivo');
   const estilo = um(r, 'estilo');
   const orc = um(r, 'orcamento');
-  if (estilo === 'leve' || estilo === 'fit' || (objetivo === 'saude' && estilo !== 'caseira')) return 'equilibrado';
+  if (objetivo === 'emagrecer' || estilo === 'leve' || estilo === 'fit' || (objetivo === 'saude' && estilo !== 'caseira')) return 'equilibrado';
   if (pessoas === '1' || pessoas === '2') return 'pratico';
   if (objetivo === 'economia' || orc === 'ate500') return 'economica';
   if (objetivo === 'tempo' || objetivo === 'mental') return 'corrida';

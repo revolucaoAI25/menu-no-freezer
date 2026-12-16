@@ -62,7 +62,7 @@ export const entregaveis: Item[] = [
   {
     id: 'receitas',
     titulo: '150 Receitas Práticas, Saudáveis e Econômicas para Congelar',
-    desc: 'Todas testadas para congelar e continuar gostosas, com rendimento, tempo de freezer e como reaquecer.',
+    desc: 'Todas testadas para congelar e continuar gostosas, com proteína e calorias por porção, rendimento, tempo de freezer e como reaquecer.',
     valor: 37,
     img: capas.receitas,
     itens: ['30 de frango', '25 de carne', '20 massas', '25 marmitas', '15 sopas e caldos', '15 acompanhamentos', '10 vegetarianas', '10 tradicionais'],
@@ -162,23 +162,23 @@ export const faq: { p: string; r: string }[] = [
 
 /**
  * Especialista (personagem da marca). Fotos em /public/img/chef/ (prompts em docs/PROMPTS-IMAGENS.md).
- * Autoridade pela experiência. Não atribua formação que ela não tem (nutricionista, escola de gastronomia).
+ * PILOTO: apresentada como nutricionista (mockup). Trocar nome, foto, registro e história pela nutricionista real antes de escalar.
  * Foto vazia = a página mostra as iniciais no lugar (nada quebra).
  */
 export const chef = {
   nome: 'Chef Ju',
   completo: 'Juliana Prado',
-  papel: 'Criadora do Método do Cardápio Sob Medida',
-  curto: 'Cozinheira e mãe de 2 · 12 anos cozinhando para congelar',
+  papel: 'Nutricionista e criadora do Método do Cardápio Sob Medida',
+  curto: 'Nutricionista e mãe de 2 · 12 anos montando cardápios para congelar',
   foto: '/img/chef/retrato.webp', // retrato 1:1 (avatar)
   destaque: '/img/chef/destaque.webp', // vertical 4:5, na cozinha com os potes
   capa: '/img/chef/livro.webp', // vertical 4:5, com o caderno de receitas (início do funil)
-  citacao: 'Ninguém precisa cozinhar todo dia. Precisa de um plano que caiba na própria casa.',
+  citacao: 'Dieta não falha por falta de força de vontade. Falha quando não tem comida certa pronta na hora da fome.',
   historia: [
-    'Durante anos eu fui aquela mãe que chegava em casa às 19h, cansada, abria a geladeira e não tinha nada pronto. **O delivery virava rotina** e o dinheiro ia embora sem eu perceber.',
-    'Comecei a cozinhar aos domingos e congelar. No começo errei muito: arroz empapado, molho que talhava, pote misterioso no fundo do freezer. Fui testando **receita por receita**, anotando o que congelava bem, quanto tempo durava e o jeito certo de reaquecer.',
-    'Depois vieram as encomendas de marmitas congeladas para vizinhas e amigas, cada casa com uma rotina, um orçamento e um gosto diferente. Foi aí que nasceu o **Método do Cardápio Sob Medida**: um plano montado para a casa de cada pessoa, e não um cardápio genérico.',
-    'Hoje eu cozinho poucos dias no mês e tenho comida de verdade todos os dias. **É isso que eu quero para você.**',
+    'No consultório, eu via sempre a mesma cena: a paciente saía com o plano alimentar perfeito e na quarta-feira já tinha furado. Não era falta de vontade. Ela **chegava às 19h, cansada, sem nada pronto**, e o delivery ganhava.',
+    'Em casa eu vivia o mesmo. Então comecei a cozinhar aos domingos e congelar. No começo errei muito: arroz empapado, molho que talhava, pote misterioso no fundo do freezer. Fui testando **receita por receita**, anotando o que congelava bem, quanto tempo durava e o jeito certo de reaquecer.',
+    'Depois vieram as encomendas de marmitas congeladas para vizinhas e amigas, cada casa com uma rotina, um orçamento e um gosto diferente. Foi aí que nasceu o **Método do Cardápio Sob Medida**: receitas com proteína e calorias calculadas, num plano montado para a casa de cada pessoa, e não um cardápio genérico.',
+    'Hoje eu cozinho poucos dias no mês e tenho comida saudável pronta todos os dias, sem passar fome e sem furar a dieta. **É isso que eu quero para você.**',
   ],
 };
 

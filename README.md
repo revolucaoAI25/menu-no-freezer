@@ -33,6 +33,7 @@ The rules are in `perfilDe()`. **Each profile's "Semana 1" appears in the previe
 - `/acesso?t=…` is the permanent download area. If the order has no profile (e.g. a manual resend), the person confirms their profile on that page.
 - `/kit-liberado-7q4x` (hard to guess on purpose, do not link it anywhere) is the page Kiwify sends the buyer to after payment. It shows the downloads straight away; set `OBRIGADO_DOWNLOADS=0` to show only the e-mail notice. It uses the profile from the quiz taken on that device.
 - `/admin` (`ADMIN_PASSWORD`): checks the configuration and resends access, choosing the menu.
+- **Funnel tracking** (`/admin` → "Funil"): each quiz step, the price and the checkout click are counted per visitor (`/api/eventos`, only the step name and the UTMs, never the answers). It needs `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` (the secret key, `sb_secret_…` or the legacy service_role) and `supabase/schema.sql` run once in the SQL Editor. It can share the ID Pet / Casa dos Números project (tables `mnf_*`). Without these variables the site works normally and just doesn't count.
 
 ### Files (PDFs)
 

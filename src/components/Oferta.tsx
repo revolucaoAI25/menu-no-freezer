@@ -15,6 +15,7 @@ import {
 } from '@/config/oferta';
 import { CATS, PERFIS, PERGUNTAS, ajustes, economiaMes, feitoPara, mapaDoMes, numPessoas, porcoesMes, type Cat, type PerfilId, type Respostas } from '@/lib/quiz';
 import { comPerfil, destinoCheckout, track } from '@/lib/tracking';
+import { etapa } from '@/lib/funil';
 
 const DIAS = ['S', 'T', 'Q', 'Q', 'S', 'S', 'D'];
 const fmt = (n: number) => n.toLocaleString('pt-BR');
@@ -35,7 +36,10 @@ export function Oferta({ r, perfil }: { r: Respostas; perfil: PerfilId }) {
   useEffect(() => {
     const el = precoRef.current;
     if (!el) return;
-    const io = new IntersectionObserver(([e]) => setBarra(!e.isIntersecting && e.boundingClientRect.top < 0));
+    const io = new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) etapa('preco');
+      setBarra(!e.isIntersecting && e.boundingClientRect.top < 0);
+    });
     io.observe(el);
     return () => io.disconnect();
   }, []);
@@ -71,6 +75,7 @@ export function Oferta({ r, perfil }: { r: Respostas; perfil: PerfilId }) {
         return;
       }
       e.preventDefault();
+      etapa('checkout');
       track('InitiateCheckout', { value: preco, currency: 'BRL', content_name: 'Menu no Freezer', content_category: perfil });
       location.href = comPerfil(destinoCheckout(checkout, e.currentTarget.href), perfil);
     },
@@ -113,7 +118,7 @@ export function Oferta({ r, perfil }: { r: Respostas; perfil: PerfilId }) {
       {/* 2. Números do plano */}
       <section className="wrap pt-5">
         <div className="grid grid-cols-2 gap-2.5">
-          <Numero icone={ChefHat} n="150 receitas" t="caseiras, para congelar" />
+          <Numero icone={ChefHat} n="150 receitas" t="com proteína e kcal por porção" />
           <Numero icone={Users} n={`${fmt(porcoesMes(r))} porções`} t={`para ${numPessoas(r) === 1 ? 'você' : `${numPessoas(r) >= 5 ? '5+' : numPessoas(r)} pessoas`}`} />
           <Numero icone={Wallet} n={`até R$ ${fmt(eco)}`} t="de economia por mês*" destaque />
           <Numero icone={CalendarDays} n={`${mapaDoMes(r, perfil).preparo.length} dias`} t="de preparo no mês inteiro" />
@@ -166,7 +171,8 @@ export function Oferta({ r, perfil }: { r: Respostas; perfil: PerfilId }) {
             'Você chega cansada e acaba pedindo delivery ou fazendo miojo, ovo, lanche...',
             'Vai ao mercado sem lista, gasta mais do que devia e ainda falta coisa na semana.',
             'Compra verdura e carne que estragam na geladeira antes de virar comida.',
-            'Quer comer melhor, mas não tem tempo nem cabeça para planejar.',
+            'Começa a dieta na segunda e na quarta já furou, porque na hora da fome não tinha nada saudável pronto.',
+            'Quer emagrecer e comer melhor, mas não tem tempo nem cabeça para planejar.',
           ].map((t) => (
             <li key={t} className="flex gap-3 rounded-2xl bg-white p-3.5 shadow-cartao">
               <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-alerta-claro text-alerta">
@@ -179,7 +185,7 @@ export function Oferta({ r, perfil }: { r: Respostas; perfil: PerfilId }) {
         <div className="mt-5 overflow-hidden rounded-[22px] bg-teal text-white">
           {fotos.marmitas && <Image src={fotos.marmitas} alt="Marmitas prontas para congelar" width={1000} height={625} sizes="(max-width: 520px) 100vw, 480px" className="aspect-[16/10] w-full object-cover" />}
           <div className="p-5">
-          <p className="font-display text-[19px] font-black leading-snug">O problema não é falta de vontade. É falta de um plano feito para a sua casa.</p>
+          <p className="font-display text-[19px] font-black leading-snug">O problema não é falta de força de vontade. É não ter comida certa pronta na hora da fome.</p>
           <p className="mt-2 text-[15px] leading-relaxed text-white/85">
             Com o {marca.metodo}, você decide o mês inteiro de uma vez, compra só o necessário, cozinha em poucos dias e tem comida de verdade sempre à mão.
           </p>

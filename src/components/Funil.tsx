@@ -10,6 +10,7 @@ import { Livro } from './Livro';
 import { avaliacao, chef, ebookGeral, ebooks, garantiaDias, PROPORCAO_EBOOK, PROPORCAO_GERAL } from '@/config/oferta';
 import { PERGUNTAS, economiaMes, numPessoas, perfilDe, um, varios, type Pergunta, type Respostas } from '@/lib/quiz';
 import { track, trackCustom } from '@/lib/tracking';
+import { etapa } from '@/lib/funil';
 
 const SEQ = ['inicio', 'pessoas', 'objetivo', 'delivery', 'economia', 'orcamento', 'estilo', 'gosta', 'receitas', 'evita', 'rotina', 'cozinha', 'freezer', 'analise', 'plano'] as const;
 type Tela = (typeof SEQ)[number];
@@ -47,6 +48,7 @@ export function Funil() {
   const iniciou = useRef(false);
 
   useEffect(() => {
+    etapa('abertura');
     const salvo = ler();
     setR(salvo);
     const h = location.hash.slice(1);
@@ -72,7 +74,10 @@ export function Funil() {
     setTela(t);
     window.scrollTo({ top: 0, behavior: 'instant' });
     const i = SEQ.indexOf(t);
-    if (t !== 'inicio') trackCustom('QuizEtapa', { etapa: i });
+    if (t !== 'inicio') {
+      trackCustom('QuizEtapa', { etapa: i });
+      etapa(t);
+    }
     if (t === 'plano') trackCustom('QuizConcluido');
   }, []);
 
@@ -204,6 +209,7 @@ function BarraFixa({ children }: { children: React.ReactNode }) {
 function Inicio({ onComecar }: { onComecar: () => void }) {
   const comecar = () => {
     track('ViewContent', { content_name: 'Quiz Menu no Freezer' });
+    etapa('inicio');
     onComecar();
   };
   return (
@@ -222,11 +228,11 @@ function Inicio({ onComecar }: { onComecar: () => void }) {
             <ClipboardList size={14} /> Método do Cardápio Sob Medida
           </span>
           <h1 className="mt-3 font-display text-[29px] font-black leading-[1.1] tracking-[-.02em] text-petroleo">
-            Pare de cozinhar todo dia: <span className="text-teal">150 receitas para congelar</span> num cardápio sob medida
+            Emagreça comendo comida de verdade: <span className="text-teal">150 receitas saudáveis para congelar</span> num cardápio sob medida
           </h1>
           <p className="mt-3 text-[16.5px] leading-relaxed text-petroleo/75">
-            <b className="text-petroleo">Receitas caseiras e saudáveis</b>, organizadas para a sua rotina e o seu bolso. Comida pronta sempre à mão, mais tempo livre e até{' '}
-            <span className="grifo font-extrabold text-petroleo">R$ 500 a menos</span> de gasto por mês.
+            <b className="text-petroleo">Proteína e calorias calculadas em cada porção</b>, tudo pronto no freezer para você não furar a dieta na correria. E de quebra até{' '}
+            <span className="grifo font-extrabold text-petroleo">R$ 500 a menos</span> de delivery por mês.
           </p>
         </div>
 
@@ -262,7 +268,7 @@ function Inicio({ onComecar }: { onComecar: () => void }) {
 
         <ul className="mt-7 grid grid-cols-3 gap-2 text-center">
           {[
-            ['Sem ingredientes caros', Wallet],
+            ['Sem passar fome', Sparkles],
             ['Sem receitas complicadas', ChefHat],
             ['Sem cozinhar todo dia', Snowflake],
           ].map(([t, I]) => {
@@ -281,7 +287,7 @@ function Inicio({ onComecar }: { onComecar: () => void }) {
           <h2 className="mt-1.5 text-center font-display text-[22px] font-black leading-tight">Tudo para ter comida pronta no freezer</h2>
           <div className="mt-4 space-y-2.5">
             {[
-              [ChefHat, '150 receitas para congelar', 'caseiras, saudáveis e testadas para continuar gostosas'],
+              [ChefHat, '150 receitas saudáveis para congelar', 'com proteína e calorias calculadas por porção'],
               [ClipboardList, 'Cardápio personalizado', 'almoço e jantar do mês, montado para a sua casa'],
               [ShoppingCart, 'Lista de compras inteligente', 'só o que vai usar, sem desperdício'],
               [Snowflake, 'Guia de preparo e congelamento', 'cozinhe poucos dias, coma bem o mês todo'],
