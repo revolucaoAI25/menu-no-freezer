@@ -239,10 +239,10 @@ function Inicio({ onComecar }: { onComecar: () => void }) {
         <Vitrine />
 
         <Botao onClick={comecar} className="mt-6 animate-pulso">
-          Quero minhas receitas
+          Montar meu cardápio
         </Botao>
         <p className="mt-2.5 flex items-center justify-center gap-1.5 text-center text-[13.5px] font-bold text-petroleo/55">
-          <Timer size={14} className="shrink-0" /> <span>Algumas perguntas rápidas · <span className="whitespace-nowrap">menos de 1 minuto</span></span>
+          <Timer size={14} className="shrink-0" /> <span>Responda algumas perguntas e a gente monta seu cardápio · <span className="whitespace-nowrap">menos de 1 minuto</span></span>
         </p>
         <Confianca />
 
@@ -335,7 +335,7 @@ function Inicio({ onComecar }: { onComecar: () => void }) {
         </section>
 
         <Botao onClick={comecar} className="mt-5">
-          Quero minhas receitas
+          Montar meu cardápio
         </Botao>
         <p className="mt-6 text-center text-[12px] leading-relaxed text-petroleo/45">
           Não é dieta e não substitui orientação de nutricionista. Valores de economia são estimativas ilustrativas.
