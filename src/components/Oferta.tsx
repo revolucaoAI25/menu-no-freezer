@@ -13,7 +13,7 @@ import {
   bonus, brl, checkout, depoimentos, depoimentosAviso, depoimentosPrints, entregaveis, faq, garantiaDias, marca, preco, prova,
   capas, capaCardapio, ebooks, ebookCardapio, ebookGeral, PROPORCAO_EBOOK, PROPORCAO_GERAL, chef, fotos, reservaMinutos, valorTotal, type Item,
 } from '@/config/oferta';
-import { CATS, PERFIS, PERGUNTAS, ajustes, um, economiaMes, feitoPara, mapaDoMes, numPessoas, porcoesMes, type Cat, type PerfilId, type Respostas } from '@/lib/quiz';
+import { CATS, PERFIS, PERGUNTAS, ajustes, economiaMes, feitoPara, mapaDoMes, numPessoas, porcoesMes, type Cat, type PerfilId, type Respostas } from '@/lib/quiz';
 import { comPerfil, destinoCheckout, track } from '@/lib/tracking';
 import { etapa } from '@/lib/funil';
 
@@ -83,7 +83,6 @@ export function Oferta({ r, perfil }: { r: Respostas; perfil: PerfilId }) {
   );
 
   const ajs = ajustes(r);
-  const saude = ['emagrecer', 'saude'].includes(um(r, 'objetivo'));
 
   return (
     <div className="min-h-dvh overflow-x-hidden pb-28">
@@ -97,15 +96,7 @@ export function Oferta({ r, perfil }: { r: Respostas; perfil: PerfilId }) {
           <BadgeCheck size={15} /> Seu kit personalizado está pronto
         </span>
         <h1 className="mt-3 font-display text-[28px] font-black leading-[1.12] tracking-[-.02em]">
-          {saude ? (
-            <>
-              Seu <span className="text-teal">cardápio para emagrecer sem passar fome</span> e suas <span className="text-teal">150 receitas saudáveis</span> estão prontos
-            </>
-          ) : (
-            <>
-              Seu <span className="text-teal">cardápio personalizado</span> e suas <span className="text-teal">150 receitas saudáveis para congelar</span> estão prontos
-            </>
-          )}
+          Seu <span className="text-teal">cardápio personalizado</span> e suas <span className="text-teal">150 receitas para congelar</span> estão prontos
         </h1>
         <p className="mt-2.5 text-[15.5px] leading-relaxed text-petroleo/70">
           Escolhidas e organizadas com as suas {PERGUNTAS.length} respostas, no Cardápio Sob Medida <b className="text-teal-escuro">{P.nome}</b>. {P.resumo}
