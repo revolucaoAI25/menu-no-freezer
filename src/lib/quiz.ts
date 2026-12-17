@@ -21,7 +21,7 @@ export const PERGUNTAS: Pergunta[] = [
   {
     id: 'pessoas',
     titulo: 'Para quantas pessoas você cozinha?',
-    sub: 'Assim calculamos as porções e a lista de compras certinhas.',
+    sub: 'Com as suas respostas, preparamos um cardápio de 30 dias feito para a sua casa.',
     opcoes: [
       { v: '1', t: 'Só para mim', icone: 'user' },
       { v: '2', t: 'Para 2 pessoas', icone: 'users' },
