@@ -147,7 +147,7 @@ export const prova = { pessoas: '', nota: '' };
 export const faq: { p: string; r: string }[] = [
   { p: 'Como recebo o material?', r: 'Logo depois da confirmação do pagamento você recebe um e-mail com o seu cardápio personalizado, as 150 receitas, os guias e os bônus. Tudo em PDF, para abrir no celular, no computador ou imprimir. O acesso é imediato e vale para sempre.' },
   { p: 'Não tenho tempo. Vou conseguir seguir?', r: 'Foi feito justamente para quem não tem tempo. Você cozinha em poucos dias do mês, seguindo o Guia de Preparo Otimizado, e nos outros dias só tira do freezer e esquenta.' },
-  { p: 'Não sei cozinhar muito bem. É para mim?', r: 'Sim. As receitas são simples, com passo a passo, ingredientes de mercado comum e sem técnica complicada. Se você respondeu que é iniciante, o seu cardápio prioriza as receitas mais fáceis.' },
+  { p: 'Não sei cozinhar muito bem. É para mim?', r: 'Sim. As receitas são simples, com passo a passo, ingredientes de mercado comum e sem técnica complicada. Cada receita tem o modo de preparo explicado e o tempo de freezer.' },
   { p: 'Comida congelada fica gostosa mesmo?', r: 'Fica, quando é feita para congelar. Todas as receitas foram escolhidas por isso e o Manual do Congelamento Perfeito mostra o ponto de cozimento, a embalagem e o jeito certo de reaquecer para manter textura e sabor.' },
   { p: 'Meu freezer é pequeno. Funciona?', r: 'Funciona. O plano usa porções planas e empilháveis e o Guia do Freezer Organizado mostra como dividir o mês em etapas para caber em congelador de geladeira comum.' },
   { p: 'Moro sozinha. Serve para mim?', r: 'Serve, e é onde mais se economiza: você para de jogar comida fora. O cardápio para 1 ou 2 pessoas usa porções individuais e receitas que não sobram.' },
@@ -155,7 +155,8 @@ export const faq: { p: string; r: string }[] = [
   { p: 'Vou enjoar de comer sempre a mesma coisa?', r: 'Não. São 30 dias de cardápio com variedade de proteínas e preparos, e você tem 150 receitas para trocar qualquer prato quando quiser.' },
   { p: 'Quanto tempo a comida dura no freezer?', r: 'Cada receita informa o tempo de freezer. A maioria dura de 1 a 3 meses. O Kit de Etiquetas ajuda a marcar a data e saber o que usar primeiro.' },
   { p: 'O cardápio é rígido? Posso trocar os dias?', r: 'Pode. O cardápio é um guia, não uma regra: dá para trocar a ordem dos dias, repetir um prato que a família amou ou trocar por outra receita do livro.' },
-  { p: 'É uma dieta?', r: 'Não. É um plano de refeições caseiras, práticas e equilibradas. Não substitui orientação de nutricionista ou médico. Se você tem alguma restrição de saúde, siga a orientação do seu profissional.' },
+  { p: 'Serve para quem quer emagrecer?', r: 'Serve. Cada uma das 150 receitas mostra quantos gramas de proteína e quantas calorias tem a porção, e a comida vai para o freezer já porcionada. Assim você come comida de verdade, na quantidade certa, sem passar fome e sem depender do delivery na hora da fome. Não é uma dieta restritiva e não substitui o acompanhamento individual de um nutricionista ou médico.' },
+  { p: 'Dá para usar se eu treino e preciso de proteína?', r: 'Dá. As receitas trazem a proteína por porção calculada a partir dos ingredientes, então fica fácil montar o dia para bater a sua meta com comida, sem depender de suplemento.' },
   { p: 'Tem mensalidade?', r: `Não. É pagamento único de ${brl(preco)}, sem mensalidade e sem renovação automática. O acesso é para sempre.` },
   { p: 'E se eu não gostar?', r: `Você tem ${garantiaDias} dias de garantia. Se achar que não é para você, pede o reembolso dentro desse prazo e recebe 100% do valor de volta, sem perguntas.` },
 ];
@@ -169,16 +170,23 @@ export const chef = {
   nome: 'Chef Ju',
   completo: 'Juliana Prado',
   papel: 'Nutricionista e criadora do Método do Cardápio Sob Medida',
-  curto: 'Nutricionista e mãe de 2 · 12 anos montando cardápios para congelar',
+  curto: 'Nutricionista e mãe de 2 · perdeu 14 kg com o próprio método',
   foto: '/img/chef/retrato.webp', // retrato 1:1 (avatar)
   destaque: '/img/chef/destaque.webp', // vertical 4:5, na cozinha com os potes
   capa: '/img/chef/livro.webp', // vertical 4:5, com o caderno de receitas (início do funil)
   citacao: 'Dieta não falha por falta de força de vontade. Falha quando não tem comida certa pronta na hora da fome.',
+  /** três números de autoridade, mostrados como selos na seção da Chef */
+  marcos: [
+    ['14 kg', 'a menos, sem passar fome'],
+    ['12 anos', 'de consultório'],
+    ['150', 'receitas testadas no freezer'],
+  ] as [string, string][],
   historia: [
-    'No consultório, eu via sempre a mesma cena: a paciente saía com o plano alimentar perfeito e na quarta-feira já tinha furado. Não era falta de vontade. Ela **chegava às 19h, cansada, sem nada pronto**, e o delivery ganhava.',
-    'Em casa eu vivia o mesmo. Então comecei a cozinhar aos domingos e congelar. No começo errei muito: arroz empapado, molho que talhava, pote misterioso no fundo do freezer. Fui testando **receita por receita**, anotando o que congelava bem, quanto tempo durava e o jeito certo de reaquecer.',
-    'Depois vieram as encomendas de marmitas congeladas para vizinhas e amigas, cada casa com uma rotina, um orçamento e um gosto diferente. Foi aí que nasceu o **Método do Cardápio Sob Medida**: receitas com proteína e calorias calculadas, num plano montado para a casa de cada pessoa, e não um cardápio genérico.',
-    'Hoje eu cozinho poucos dias no mês e tenho comida saudável pronta todos os dias, sem passar fome e sem furar a dieta. **É isso que eu quero para você.**',
+    'Eu sei o que é furar a dieta sabendo tudo de nutrição. Depois da segunda gravidez, **fiquei 14 kg acima do meu peso**. Passava o dia montando plano alimentar para paciente e, à noite, jantava pão, bolacha ou o que tivesse, porque chegava em casa sem energia nenhuma para cozinhar.',
+    'No consultório, a cena se repetia: a paciente saía com o plano perfeito e na quarta-feira já tinha furado. Não era falta de força de vontade. Era **chegar às 19h cansada, com fome e sem nada pronto**. Nessa hora o delivery e o lanche sempre ganham.',
+    'Então mudei a estratégia, primeiro comigo. Passei a cozinhar uma vez por semana e congelar **porções certas, com proteína em todas as refeições**. Errei muito no começo, com arroz empapado e molho que talhava, até acertar receita por receita: o que congela bem, quanto tempo dura e como reaquecer sem perder o sabor.',
+    'Em alguns meses voltei ao meu peso, comendo comida de verdade e sem passar fome. Levei o método para as pacientes e assim nasceu o **Método do Cardápio Sob Medida**: 150 receitas com proteína e calorias calculadas, num plano montado para a rotina de cada casa.',
+    'Hoje minha regra é simples: na hora da fome, a comida certa já tem que estar pronta. **É isso que eu quero para você.**',
   ],
 };
 

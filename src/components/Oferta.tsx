@@ -4,7 +4,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import {
   AlarmClock, ArrowRight, BadgeCheck, CalendarDays, Check, ChefHat, ChevronDown, ClipboardList, CreditCard, Gift, Lock, Mail, QrCode,
-  ShieldCheck, ShoppingCart, Snowflake, Sparkles, Star, Tag, Users, Wallet, X, Boxes, Flame, Leaf,
+  ShieldCheck, ShoppingCart, Snowflake, Sparkles, Star, Tag, Users, Wallet, X, Boxes, Flame, Leaf, Drumstick, Scale, Clock,
 } from 'lucide-react';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Livro } from './Livro';
@@ -13,7 +13,7 @@ import {
   bonus, brl, checkout, depoimentos, depoimentosAviso, depoimentosPrints, entregaveis, faq, garantiaDias, marca, preco, prova,
   capas, capaCardapio, ebooks, ebookCardapio, ebookGeral, PROPORCAO_EBOOK, PROPORCAO_GERAL, chef, fotos, reservaMinutos, valorTotal, type Item,
 } from '@/config/oferta';
-import { CATS, PERFIS, PERGUNTAS, ajustes, economiaMes, feitoPara, mapaDoMes, numPessoas, porcoesMes, type Cat, type PerfilId, type Respostas } from '@/lib/quiz';
+import { CATS, PERFIS, PERGUNTAS, ajustes, um, economiaMes, feitoPara, mapaDoMes, numPessoas, porcoesMes, type Cat, type PerfilId, type Respostas } from '@/lib/quiz';
 import { comPerfil, destinoCheckout, track } from '@/lib/tracking';
 import { etapa } from '@/lib/funil';
 
@@ -83,6 +83,7 @@ export function Oferta({ r, perfil }: { r: Respostas; perfil: PerfilId }) {
   );
 
   const ajs = ajustes(r);
+  const saude = ['emagrecer', 'saude'].includes(um(r, 'objetivo'));
 
   return (
     <div className="min-h-dvh overflow-x-hidden pb-28">
@@ -96,7 +97,15 @@ export function Oferta({ r, perfil }: { r: Respostas; perfil: PerfilId }) {
           <BadgeCheck size={15} /> Seu kit personalizado está pronto
         </span>
         <h1 className="mt-3 font-display text-[28px] font-black leading-[1.12] tracking-[-.02em]">
-          Seu <span className="text-teal">cardápio personalizado</span> e suas <span className="text-teal">150 receitas para congelar</span> estão prontos
+          {saude ? (
+            <>
+              Seu <span className="text-teal">cardápio para emagrecer sem passar fome</span> e suas <span className="text-teal">150 receitas saudáveis</span> estão prontos
+            </>
+          ) : (
+            <>
+              Seu <span className="text-teal">cardápio personalizado</span> e suas <span className="text-teal">150 receitas saudáveis para congelar</span> estão prontos
+            </>
+          )}
         </h1>
         <p className="mt-2.5 text-[15.5px] leading-relaxed text-petroleo/70">
           Escolhidas e organizadas com as suas {PERGUNTAS.length} respostas, no Cardápio Sob Medida <b className="text-teal-escuro">{P.nome}</b>. {P.resumo}
@@ -151,7 +160,7 @@ export function Oferta({ r, perfil }: { r: Respostas; perfil: PerfilId }) {
       <section className="mt-10 bg-white py-10">
         <div className="wrap">
           <p className="rotulo text-center text-laranja">Quem já usa</p>
-          <h2 className="mt-1.5 text-center titulo">Casas que saíram do sufoco da cozinha</h2>
+          <h2 className="mt-1.5 text-center titulo">Quem parou de furar a dieta (e de cozinhar todo dia)</h2>
           {prova.nota && (
             <p className="mt-2 flex items-center justify-center gap-1.5 text-[14px] font-bold text-petroleo/70">
               <Estrelas /> {prova.nota} {prova.pessoas && `· ${prova.pessoas} pessoas`}
@@ -164,40 +173,93 @@ export function Oferta({ r, perfil }: { r: Respostas; perfil: PerfilId }) {
       {/* 5. Identificação */}
       <section className="wrap pt-12">
         <p className="rotulo text-center text-laranja">Isso parece familiar?</p>
-        <h2 className="mt-1.5 text-center titulo">A pergunta que cansa mais do que cozinhar</h2>
-        <p className="mt-2 text-center texto">“O que eu faço hoje?” Todo dia, duas vezes por dia.</p>
+        <h2 className="mt-1.5 text-center titulo">Por que a dieta sempre fura no meio da semana</h2>
+        <p className="mt-2 text-center texto">Segunda-feira começa com tudo. Na quarta, a rotina ganha.</p>
         <ul className="mt-5 space-y-2.5">
           {[
-            'Você chega cansada e acaba pedindo delivery ou fazendo miojo, ovo, lanche...',
-            'Vai ao mercado sem lista, gasta mais do que devia e ainda falta coisa na semana.',
-            'Compra verdura e carne que estragam na geladeira antes de virar comida.',
-            'Começa a dieta na segunda e na quarta já furou, porque na hora da fome não tinha nada saudável pronto.',
-            'Quer emagrecer e comer melhor, mas não tem tempo nem cabeça para planejar.',
-          ].map((t) => (
+            ['Chega às 19h cansada, com fome e sem nada pronto.', 'Aí é delivery, lanche ou pão com o que tiver.'],
+            ['Faz marmita de frango com batata-doce e enjoa em 3 dias.', 'Comida sem graça não dura uma semana.'],
+            ['Tenta comer pouco, passa fome e desconta no fim de semana.', 'A balança volta para onde estava.'],
+            ['Não sabe quanto está comendo de verdade.', 'Prato montado no olho, sem ideia da proteína nem das calorias.'],
+            ['Gasta com delivery o que pagaria a semana inteira de comida de verdade.', 'E ainda come pior.'],
+          ].map(([t, d]) => (
             <li key={t} className="flex gap-3 rounded-2xl bg-white p-3.5 shadow-cartao">
-              <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-alerta-claro text-alerta">
+              <span className="mt-px grid h-6 w-6 shrink-0 place-items-center rounded-full bg-alerta-claro text-alerta">
                 <X size={14} strokeWidth={3} />
               </span>
-              <span className="text-[15px] font-semibold leading-snug">{t}</span>
+              <span className="leading-snug">
+                <b className="block text-[15px] font-extrabold">{t}</b>
+                <span className="text-[13.5px] text-petroleo/60">{d}</span>
+              </span>
             </li>
           ))}
         </ul>
         <div className="mt-5 overflow-hidden rounded-[22px] bg-teal text-white">
           {fotos.marmitas && <Image src={fotos.marmitas} alt="Marmitas prontas para congelar" width={1000} height={625} sizes="(max-width: 520px) 100vw, 480px" className="aspect-[16/10] w-full object-cover" />}
           <div className="p-5">
-          <p className="font-display text-[19px] font-black leading-snug">O problema não é falta de força de vontade. É não ter comida certa pronta na hora da fome.</p>
-          <p className="mt-2 text-[15px] leading-relaxed text-white/85">
-            Com o {marca.metodo}, você decide o mês inteiro de uma vez, compra só o necessário, cozinha em poucos dias e tem comida de verdade sempre à mão.
-          </p>
+            <p className="font-display text-[19px] font-black leading-snug">O problema não é falta de força de vontade. É não ter comida certa pronta na hora da fome.</p>
+            <p className="mt-2 text-[15px] leading-relaxed text-white/85">
+              Quem tem o freezer cheio de comida de verdade, na porção certa, não depende de força de vontade às 19h. É só esquentar.
+            </p>
           </div>
         </div>
+      </section>
+
+      {/* 5b. Como emagrece sem passar fome */}
+      <section className="wrap pt-12">
+        <p className="rotulo text-center text-laranja">O método</p>
+        <h2 className="mt-1.5 text-center titulo">
+          Como você emagrece <span className="grifo">sem passar fome</span>
+        </h2>
+        <div className="mt-5 space-y-3">
+          {[
+            [Drumstick, 'Proteína em toda refeição', 'Proteína segura a fome por mais tempo e protege os músculos. Cada receita mostra quantos gramas tem na porção.'],
+            [Scale, 'Porção certa, já separada', 'A comida vai para o freezer porcionada, com as calorias do prato. Sem “só mais um pouquinho” e sem contar nada.'],
+            [Clock, 'Pronta na hora da fome', 'É às 19h que a dieta fura. Com o freezer cheio, em 15 minutos tem comida de verdade no prato, antes de abrir o app do delivery.'],
+          ].map(([I, t, d]) => {
+            const Ic = I as typeof Lock;
+            return (
+              <div key={t as string} className="flex gap-3.5 rounded-2xl bg-white p-4 shadow-cartao">
+                <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-teal-bg text-teal">
+                  <Ic size={21} />
+                </span>
+                <div>
+                  <p className="font-display text-[16.5px] font-black leading-tight">{t as string}</p>
+                  <p className="mt-1 text-[14px] leading-snug text-petroleo/70">{d as string}</p>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+        <div className="mt-4 rounded-[22px] bg-petroleo p-4 text-white">
+          <p className="text-center text-[12px] font-extrabold uppercase tracking-[.12em] text-white/60">Exemplos das 150 receitas · por porção</p>
+          <div className="mt-3 grid grid-cols-3 gap-2 text-center">
+            {[
+              ['Frango cremoso', '35 g', '310'],
+              ['Bolo de carne', '30 g', '330'],
+              ['Hambúrguer caseiro', '25 g', '240'],
+            ].map(([n, p, k]) => (
+              <div key={n} className="rounded-xl bg-white/[.08] px-1.5 py-2.5">
+                <p className="text-[12.5px] font-bold leading-tight text-white/80">{n}</p>
+                <p className="mt-1.5 font-display text-[22px] font-black leading-none text-suave">{p}</p>
+                <p className="text-[11px] font-bold text-white/55">de proteína</p>
+                <p className="mt-1 text-[12.5px] font-extrabold text-white/85">{k} kcal</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Chef */}
+      <section className="wrap pt-12">
+        <Chef />
       </section>
 
       {/* 6. Entregáveis */}
       <section className="mt-12 bg-white py-10">
         <div className="wrap">
           <p className="rotulo text-center text-laranja">O que você recebe</p>
-          <h2 className="mt-1.5 text-center titulo">150 receitas e um plano para o mês inteiro</h2>
+          <h2 className="mt-1.5 text-center titulo">150 receitas saudáveis e um plano para o mês inteiro</h2>
           <div className="mt-6 space-y-4">
             {entregaveis.map((it, i) => (
               <Entregavel key={it.id} it={it} n={i + 1} perfil={it.id === 'cardapio' ? P.nome : undefined} perfilId={perfil} />
@@ -231,9 +293,9 @@ export function Oferta({ r, perfil }: { r: Respostas; perfil: PerfilId }) {
 
       {/* 8. Economia */}
       <section className="wrap pt-12">
-        <p className="rotulo text-center text-laranja">Faça as contas</p>
+        <p className="rotulo text-center text-laranja">E de quebra, no seu bolso</p>
         <h2 className="mt-1.5 text-center titulo">
-          O Menu no Freezer se paga na <span className="grifo">primeira refeição</span>
+          Comer melhor ainda sai mais barato: se paga na <span className="grifo">primeira refeição</span>
         </h2>
         <div className="cartao mt-5 overflow-hidden">
           <table className="w-full text-[14.5px]">
@@ -270,11 +332,6 @@ export function Oferta({ r, perfil }: { r: Respostas; perfil: PerfilId }) {
         <p className="mt-1.5 text-center text-[11.5px] text-petroleo/45">*Cenário ilustrativo com preços médios. A economia real depende dos seus hábitos e da sua região.</p>
       </section>
 
-      {/* Chef */}
-      <section className="wrap pt-12">
-        <Chef />
-      </section>
-
       {/* 9. Como funciona */}
       <section className="wrap pt-12">
         <p className="rotulo text-center text-laranja">{marca.metodo}</p>
@@ -282,11 +339,11 @@ export function Oferta({ r, perfil }: { r: Respostas; perfil: PerfilId }) {
         {fotos.freezer && <Image src={fotos.freezer} alt="Freezer organizado com potes etiquetados" width={1000} height={625} sizes="(max-width: 520px) 100vw, 480px" className="mt-5 aspect-[16/10] w-full rounded-[22px] object-cover shadow-suave" />}
         <div className="relative mt-6 space-y-3 before:absolute before:bottom-6 before:left-[21px] before:top-6 before:w-0.5 before:bg-teal/20">
           {[
-            [ClipboardList, 'Personalização', 'As receitas e o cardápio foram escolhidos com as suas respostas: porções, gostos, rotina e orçamento.'],
+            [ClipboardList, 'Personalização', 'As receitas e o cardápio foram escolhidos com as suas respostas: porções, objetivo, gostos e rotina.'],
             [ShoppingCart, 'Compra inteligente', 'Uma lista por semana, por seção do mercado. Sem esquecer nada e sem levar o que não vai usar.'],
             [ChefHat, 'Preparo otimizado', 'Você cozinha várias receitas no mesmo dia, na ordem certa, aproveitando panela e forno.'],
             [Snowflake, 'Congelamento estratégico', 'Porções certas, embalagem certa e etiqueta com data. A comida mantém sabor e textura.'],
-            [Sparkles, 'Comida sempre à mão', 'Nos outros dias é só tirar do freezer e esquentar. Acabou o “o que eu faço hoje?”.'],
+            [Sparkles, 'Comida certa sempre à mão', 'Na hora da fome é só tirar do freezer e esquentar. Acabou o “o que eu como hoje?” e o delivery de emergência.'],
           ].map(([I, t, d]) => {
             const Ic = I as typeof Lock;
             return (
@@ -306,9 +363,9 @@ export function Oferta({ r, perfil }: { r: Respostas; perfil: PerfilId }) {
 
       {/* 11. Para quem é */}
       <section className="wrap pt-12">
-        <h2 className="text-center titulo">Funciona para a sua casa, seja ela como for</h2>
+        <h2 className="text-center titulo">Para quem é o Menu no Freezer</h2>
         <div className="mt-5 flex flex-wrap justify-center gap-2">
-          {['Família econômica', 'Rotina corrida', 'Casal prático', 'Quem mora sozinho', 'Alimentação equilibrada', 'Comida caseira tradicional', 'Família com crianças', 'Iniciante na cozinha'].map((t) => (
+          {['Quem quer emagrecer', 'Quem vive furando a dieta', 'Quem treina e precisa de proteína', 'Rotina corrida', 'Família com crianças', 'Quem mora sozinho', 'Comida caseira', 'Iniciante na cozinha'].map((t) => (
             <span key={t} className="chip !bg-white !text-petroleo shadow-cartao">
               <Check size={14} strokeWidth={3} className="text-teal" /> {t}
             </span>
@@ -592,11 +649,11 @@ function PopupSaida({ perfil, onFechar, comprar }: { perfil: string; onFechar: (
           </span>
           <p className="mt-3 font-display text-[22px] font-black leading-tight">Espera! Suas 150 receitas já estão separadas</p>
           <p className="mt-2 text-[15px] leading-relaxed text-petroleo/70">
-            As 150 receitas para congelar e o cardápio <b className="text-petroleo">{perfil}</b> foram montados com as suas respostas. Se sair agora, nada fica salvo. Por {brl(preco)}, menos que um único delivery, seu mês fica resolvido.
+            As 150 receitas para congelar e o cardápio <b className="text-petroleo">{perfil}</b> foram montados com as suas respostas. Se sair agora, nada fica salvo. Por {brl(preco)}, menos que um único delivery, você começa a semana com a comida certa pronta.
           </p>
           <Cta comprar={comprar} texto="Liberar minhas receitas agora" className="mt-4" />
           <button onClick={onFechar} className="mt-3 text-[13.5px] font-bold text-petroleo/45 underline">
-            Não, prefiro continuar cozinhando todo dia
+            Não, prefiro continuar furando a dieta
           </button>
         </div>
       </div>
@@ -711,13 +768,21 @@ function Chef() {
     <div className="overflow-hidden rounded-[24px] bg-white shadow-suave ring-1 ring-petroleo/[.06]">
       {chef.destaque && <Image src={chef.destaque} alt={`${chef.nome} na cozinha`} width={800} height={1000} sizes="(max-width: 520px) 100vw, 480px" className="aspect-[4/5] w-full object-cover" />}
       <div className="p-5">
-        <p className="rotulo text-laranja">Quem criou o método</p>
+        <p className="rotulo text-laranja">A nutricionista por trás do método</p>
         <div className="mt-2 flex items-center gap-3">
           {!chef.destaque && <AvatarChef tamanho={58} />}
           <div>
             <p className="font-display text-[24px] font-black leading-tight">{chef.nome}</p>
             <p className="text-[13.5px] font-bold text-petroleo/55">{chef.curto}</p>
           </div>
+        </div>
+        <div className="mt-4 grid grid-cols-3 gap-2 text-center">
+          {chef.marcos.map(([n, t]) => (
+            <div key={n} className="rounded-xl bg-teal-bg px-1.5 py-2.5">
+              <p className="font-display text-[20px] font-black leading-none text-teal-escuro">{n}</p>
+              <p className="mt-1 text-[11.5px] font-bold leading-tight text-petroleo/60">{t}</p>
+            </div>
+          ))}
         </div>
         <div className="mt-4 space-y-3 text-[15px] leading-relaxed text-petroleo/75">
           {chef.historia.map((p, i) => (

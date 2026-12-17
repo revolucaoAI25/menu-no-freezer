@@ -51,17 +51,6 @@ export const PERGUNTAS: Pergunta[] = [
     ],
   },
   {
-    id: 'orcamento',
-    titulo: 'Quanto vocês gastam, mais ou menos, com mercado por mês?',
-    sub: 'Suas receitas usam ingredientes que cabem nesse valor.',
-    opcoes: [
-      { v: 'ate500', t: 'Até R$ 500' },
-      { v: '500-900', t: 'De R$ 500 a R$ 900' },
-      { v: '900-1400', t: 'De R$ 900 a R$ 1.400' },
-      { v: '1400+', t: 'Mais de R$ 1.400' },
-    ],
-  },
-  {
     id: 'estilo',
     titulo: 'Qual estilo de comida tem mais a cara da sua casa?',
     opcoes: [
@@ -108,15 +97,6 @@ export const PERGUNTAS: Pergunta[] = [
       { v: 'alguns', t: 'Consigo um pouco em alguns dias', icone: 'clock' },
       { v: 'cansada', t: 'Tenho tempo, mas chego cansada demais', icone: 'battery' },
       { v: 'zero', t: 'Quase não tenho tempo nenhum', icone: 'alert' },
-    ],
-  },
-  {
-    id: 'cozinha',
-    titulo: 'Como você se sente na cozinha?',
-    opcoes: [
-      { v: 'iniciante', t: 'Sou iniciante', d: 'quero receitas bem explicadas', icone: 'sprout' },
-      { v: 'medio', t: 'Me viro bem', d: 'faço o básico do dia a dia', icone: 'chef' },
-      { v: 'ama', t: 'Amo cozinhar', d: 'só falta organização', icone: 'heart' },
     ],
   },
   {
@@ -235,10 +215,9 @@ export function perfilDe(r: Respostas): PerfilId {
   const pessoas = um(r, 'pessoas');
   const objetivo = um(r, 'objetivo');
   const estilo = um(r, 'estilo');
-  const orc = um(r, 'orcamento');
   if (objetivo === 'emagrecer' || estilo === 'leve' || estilo === 'fit' || (objetivo === 'saude' && estilo !== 'caseira')) return 'equilibrado';
   if (pessoas === '1' || pessoas === '2') return 'pratico';
-  if (objetivo === 'economia' || orc === 'ate500') return 'economica';
+  if (objetivo === 'economia') return 'economica';
   if (objetivo === 'tempo' || objetivo === 'mental') return 'corrida';
   return 'caseira';
 }
@@ -319,12 +298,15 @@ export function ajustes(r: Respostas): string[] {
   if (rot === 'fds') out.push('Preparo concentrado no fim de semana');
   if (rot === 'alguns') out.push('Preparo dividido em 2 dias da semana');
   if (rot === 'cansada' || rot === 'zero') out.push('Só esquentar e servir nos dias corridos');
-  if (um(r, 'cozinha') === 'iniciante') out.push('Receitas passo a passo para iniciantes');
   const fz = um(r, 'freezer');
   if (fz === 'pequeno') out.push('Porções planas que cabem em freezer pequeno');
   if (fz === 'grande') out.push('Opção de adiantar 2 semanas num só preparo');
-  const orc = um(r, 'orcamento');
-  if (orc === 'ate500' || orc === '500-900') out.push('Ingredientes baratos e da estação');
+  const obj = um(r, 'objetivo');
+  if (obj === 'emagrecer' || obj === 'saude') {
+    out.unshift('Proteína e calorias calculadas em cada porção');
+    out.splice(1, 0, 'Porções no tamanho certo, já separadas, para não exagerar');
+  }
+  if (obj === 'economia') out.push('Ingredientes baratos e da estação');
   return out;
 }
 
@@ -379,6 +361,7 @@ export function mapaDoMes(r: Respostas, perfil: PerfilId) {
 /** Resumo das respostas: "Feito para..." */
 export function feitoPara(r: Respostas): string[] {
   const p = um(r, 'pessoas');
+  const obj = ({ emagrecer: 'emagrecer sem passar fome', saude: 'não furar a dieta', economia: 'gastar menos', tempo: 'cozinhar menos' } as Record<string, string>)[um(r, 'objetivo')];
   const out = [p === '1' ? '1 pessoa' : p === '2' ? '2 pessoas' : p === '5+' ? '5 ou mais pessoas' : '3 a 4 pessoas'];
   const est = ({ caseira: 'comida caseira', leve: 'comida leve', fit: 'mais proteína', variado: 'cardápio variado' } as Record<string, string>)[um(r, 'estilo')];
   if (est) out.push(est);
@@ -386,6 +369,6 @@ export function feitoPara(r: Respostas): string[] {
   if (rot) out.push(rot);
   const fz = ({ pequeno: 'freezer pequeno', medio: 'freezer médio', grande: 'freezer grande' } as Record<string, string>)[um(r, 'freezer')];
   if (fz) out.push(fz);
-  if (um(r, 'cozinha') === 'iniciante') out.push('iniciante na cozinha');
+  if (obj) out.unshift(obj);
   return out;
 }

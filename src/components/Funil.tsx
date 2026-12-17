@@ -12,7 +12,7 @@ import { PERGUNTAS, economiaMes, numPessoas, perfilDe, um, varios, type Pergunta
 import { track, trackCustom } from '@/lib/tracking';
 import { etapa } from '@/lib/funil';
 
-const SEQ = ['inicio', 'pessoas', 'objetivo', 'delivery', 'economia', 'orcamento', 'estilo', 'gosta', 'receitas', 'evita', 'rotina', 'cozinha', 'freezer', 'analise', 'plano'] as const;
+const SEQ = ['inicio', 'pessoas', 'objetivo', 'delivery', 'economia', 'estilo', 'gosta', 'receitas', 'evita', 'rotina', 'freezer', 'analise', 'plano'] as const;
 type Tela = (typeof SEQ)[number];
 const ehTela = (t: string): t is Tela => (SEQ as readonly string[]).includes(t);
 const PERG = Object.fromEntries(PERGUNTAS.map((p) => [p.id, p])) as Record<string, Pergunta>;
@@ -382,7 +382,7 @@ function Vitrine() {
 
 /* ------------------------------------------------------------ pergunta */
 
-const ANIMO = ['Vamos lá!', 'Ótimo começo', 'Isso ajuda muito', 'Anotado', 'Já está tomando forma', 'Quase na metade', 'Boa!', 'Falta pouco', 'Quase pronto', 'Última pergunta'];
+const ANIMO = ['Vamos lá!', 'Ótimo começo', 'Isso ajuda muito', 'Anotado', 'Já está tomando forma', 'Boa!', 'Quase pronto', 'Última pergunta'];
 
 function PerguntaTela({ p, n, valor, onResponder, onSeguir }: { p: Pergunta; n: number; valor: Respostas[string]; onResponder: (id: string, v: string | string[], avancar: boolean) => void; onSeguir: () => void }) {
   const sel = p.multi ? (Array.isArray(valor) ? valor : []) : typeof valor === 'string' ? [valor] : [];
@@ -546,7 +546,7 @@ function Analise({ r, onFim }: { r: Respostas; onFim: () => void }) {
       `Calculando as porções para ${pessoas === 1 ? '1 pessoa' : `${pessoas >= 5 ? '5+' : pessoas} pessoas`}`,
       'Escolhendo as receitas do seu gosto',
       varios(r, 'evita').some((x) => x !== 'nada') ? 'Aplicando as trocas de ingredientes' : 'Equilibrando proteínas e legumes',
-      'Encaixando a lista de compras no seu orçamento',
+      'Calculando proteína e calorias de cada porção',
       'Organizando os dias de preparo na sua rotina',
       'Distribuindo os 30 dias no seu freezer',
     ],
